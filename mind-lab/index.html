@@ -1,0 +1,1905 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f0e6">
+<meta name="description" content="7초 연구소 · 사주 심리 상담소 — 사주 기질과 오행의 균형을 거울로 삼아, CBT·ACT·호흡법 등 검증된 심리학 기법으로 오늘 할 수 있는 행동 한 가지를 찾아 드립니다. 설치 없이 무료.">
+<meta name="format-detection" content="telephone=no">
+<title>7초 연구소 · 사주 심리 상담소</title>
+<link rel="canonical" href="https://7sec-play.github.io/mind-lab/">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2BRCRZWTDY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2BRCRZWTDY');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2699134953752021" crossorigin="anonymous"></script>
+<style>
+/* ============================================================
+   7초 연구소 · 사주 심리 상담소 — single file, mobile first
+   1 base  2 chrome  3 home  4 result  5 prescription  6 responsive
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+
+:root {
+  --paper: #f5f0e6;
+  --paper-2: #efe8da;
+  --card: #fffdf8;
+  --card-2: #fbf7ee;
+  --ink: #242b26;
+  --ink-2: #46524a;
+  --muted: #78837a;
+  --faint: #9aa396;
+  --line: rgba(36, 43, 38, .13);
+  --line-2: rgba(36, 43, 38, .07);
+  --green: #2f5749;
+  --green-d: #223f35;
+  --green-soft: #e7eee8;
+  --clay: #a4553c;
+  --gold: #a98a46;
+  --mok: #4b7d55;
+  --hwa: #b4523e;
+  --to: #b08a3c;
+  --geum: #6f7681;
+  --su: #3f5f8a;
+  --r: 18px;
+  --serif: "Nanum Myeongjo", "NanumMyeongjo", "Noto Serif KR", "Noto Serif CJK KR", "Songti SC", Batang, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic",
+          "Noto Sans KR", "Noto Sans CJK KR", "Nanum Gothic", "NanumBarunGothic", system-ui, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: #f5f0e6;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.72;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+.bgfx {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(760px 520px at 50% -12%, #fffdf6, transparent 62%),
+    radial-gradient(620px 420px at 104% 6%, rgba(169, 138, 70, .10), transparent 60%),
+    radial-gradient(700px 520px at -10% 92%, rgba(47, 87, 73, .10), transparent 62%),
+    repeating-linear-gradient(94deg, rgba(36, 43, 38, .016) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #f7f3ea 0%, #f2ecdf 54%, #eee6d5 100%);
+}
+button, input, select, textarea { font-family: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+::selection { background: rgba(47, 87, 73, .18); }
+a { color: var(--green); }
+
+/* ---------- 2 chrome ---------- */
+.app { max-width: 480px; margin: 0 auto; padding: 0 18px 40px; }
+
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  display: flex; align-items: center; gap: 10px;
+  height: 54px; padding: 0 18px;
+  background: rgba(245, 240, 230, .88);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  border-bottom: 1px solid var(--line-2);
+}
+.topbar-in { display: flex; align-items: center; gap: 10px; width: 100%; max-width: 480px; margin: 0 auto; }
+.hub-link {
+  display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  font-size: 11.5px; font-weight: 700; letter-spacing: -.02em; color: var(--muted);
+  text-decoration: none; padding: 6px 9px 6px 6px; margin-left: -6px;
+  border-radius: 9px; transition: background .2s, color .2s;
+}
+.hub-link:active { background: rgba(36, 43, 38, .07); color: var(--ink-2); }
+.top-brand {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--serif); font-size: 13px; font-weight: 700; letter-spacing: -.01em; color: var(--ink-2);
+}
+.top-brand b { color: var(--green); font-weight: 700; }
+.top-seal {
+  width: 20px; height: 20px; flex: 0 0 20px; display: grid; place-items: center;
+  border: 1px solid rgba(164, 85, 60, .5); border-radius: 4px;
+  font-family: var(--serif); font-size: 10px; font-weight: 700; color: var(--clay);
+  line-height: 1;
+}
+
+/* ---------- 3 home ---------- */
+main { padding-top: 22px; }
+.screen { display: none; }
+.screen.on { display: block; animation: rise .48s cubic-bezier(.16, .84, .3, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.hero { margin-bottom: 20px; }
+.orn { display: flex; align-items: center; gap: 10px; margin: 0 0 13px;
+  color: var(--gold); font-size: 9.5px; font-weight: 800; letter-spacing: .2em; }
+.orn::before, .orn::after { content: ""; height: 1px; flex: 1; background: linear-gradient(90deg, transparent, rgba(169, 138, 70, .5), transparent); }
+h1 {
+  margin: 0 0 13px; font-family: var(--serif); font-size: 28px; line-height: 1.42;
+  font-weight: 700; letter-spacing: -.035em; color: var(--ink);
+}
+h1 em { font-style: normal; color: var(--green); position: relative; }
+h1 em::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 1px; height: 7px;
+  background: rgba(169, 138, 70, .18); border-radius: 2px; z-index: -1;
+}
+.lede { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--ink-2); }
+.lede b { color: var(--ink); font-weight: 700; }
+
+.trust { display: flex; flex-wrap: wrap; gap: 6px 8px; margin: 14px 0 0; }
+.trust span {
+  font-size: 10.5px; font-weight: 700; color: var(--green);
+  background: var(--green-soft); border: 1px solid rgba(47, 87, 73, .14);
+  padding: 4px 9px; border-radius: 999px; letter-spacing: -.01em;
+}
+
+.card {
+  position: relative; background: var(--card); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 18px;
+  box-shadow: 0 18px 40px -32px rgba(36, 43, 38, .6), inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.card + .card { margin-top: 12px; }
+.card.paper { background: var(--card-2); }
+
+.label { display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+  margin-bottom: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink); letter-spacing: -.01em; }
+.label span { font-size: 10px; font-weight: 600; color: var(--faint); letter-spacing: 0; }
+.field + .field { margin-top: 20px; }
+
+input[type="text"], select {
+  width: 100%; height: 48px; padding: 0 13px; border: 1px solid var(--line);
+  border-radius: 12px; background: #fffef9; color: var(--ink);
+  font-size: 15px; outline: none; transition: border-color .18s, box-shadow .18s;
+  -webkit-appearance: none; appearance: none;
+}
+select {
+  background-image: linear-gradient(45deg, transparent 50%, #8d968b 50%), linear-gradient(135deg, #8d968b 50%, transparent 50%);
+  background-position: calc(100% - 17px) 21px, calc(100% - 12px) 21px;
+  background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; padding-right: 32px;
+}
+input:focus, select:focus { border-color: rgba(47, 87, 73, .55); box-shadow: 0 0 0 3px rgba(47, 87, 73, .10); }
+input::placeholder { color: #a9b0a5; }
+
+.birth-picker { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 7px; }
+.birth-picker select { text-align-last: center; padding: 0 24px 0 4px; font-weight: 600;
+  background-position: calc(100% - 13px) 21px, calc(100% - 8px) 21px; }
+.birth-picker select.is-empty { color: #a9b0a5; }
+.leap-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; font-size: 12px; color: var(--ink-2); }
+.leap-row input { width: 16px; height: 16px; accent-color: var(--green); margin: 0; }
+.leap-row[hidden], .leap-note[hidden] { display: none; }
+.leap-note { margin: 7px 0 0; font-size: 11px; line-height: 1.6; color: var(--faint); }
+
+.seg { display: grid; grid-auto-flow: column; gap: 5px; padding: 4px; border-radius: 12px;
+  background: #f2ecdf; border: 1px solid var(--line-2); margin-bottom: 11px; }
+.seg button {
+  padding: 8px 4px; border: 0; border-radius: 9px; background: none; color: var(--muted);
+  font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all .18s; letter-spacing: -.01em;
+}
+.seg button.on { color: #fff; background: var(--green); box-shadow: 0 6px 14px -10px rgba(34, 63, 53, .9); }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 8px 12px; border-radius: 11px; font-size: 12.5px; font-weight: 600; letter-spacing: -.015em;
+  color: var(--ink-2); background: #faf6ed; border: 1px solid var(--line);
+  cursor: pointer; transition: all .16s; font-family: inherit;
+}
+.chip:active { transform: scale(.97); }
+.chip.on { color: #fff; background: var(--green); border-color: var(--green); }
+.chip.on .dot { background: #fff; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold); flex: 0 0 5px; }
+.chip.mood { font-weight: 500; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  min-height: 52px; padding: 0 16px; border: 0; border-radius: 14px;
+  font-size: 15px; font-weight: 700; letter-spacing: -.01em; cursor: pointer;
+  transition: transform .12s ease, box-shadow .2s ease, background .2s;
+}
+.btn:active { transform: scale(.978); }
+.btn.primary {
+  color: #f7f2e6;
+  background: linear-gradient(160deg, #3a6a58, var(--green) 52%, var(--green-d));
+  box-shadow: 0 16px 30px -18px rgba(34, 63, 53, .85), inset 0 1px 0 rgba(255, 255, 255, .18);
+}
+.btn.ghost {
+  min-height: 46px; color: var(--ink-2); background: transparent;
+  border: 1px solid var(--line); font-size: 13.5px;
+}
+.btn.sub { min-height: 46px; color: var(--green); background: var(--green-soft);
+  border: 1px solid rgba(47, 87, 73, .18); font-size: 13.5px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+
+.hint { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--faint); text-align: center; }
+.hint.left { text-align: left; }
+
+.steps { margin-top: 12px; }
+.step { display: flex; gap: 11px; padding: 12px 0; border-top: 1px dashed var(--line); }
+.step:first-child { border-top: 0; padding-top: 0; }
+.step .n {
+  flex: 0 0 22px; width: 22px; height: 22px; margin-top: 2px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 800;
+  color: var(--green); background: var(--green-soft); border: 1px solid rgba(47, 87, 73, .16);
+}
+.step .t b { display: block; font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 2px; letter-spacing: -.01em; }
+.step .t p { margin: 0; font-size: 12px; line-height: 1.65; color: var(--muted); }
+
+.sect-title {
+  display: flex; align-items: center; gap: 9px; margin: 26px 0 12px;
+  font-family: var(--serif); font-size: 14px; font-weight: 700; color: var(--ink-2); letter-spacing: -.01em;
+}
+.sect-title::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+
+/* ---------- 4 result ---------- */
+.res-head { margin-bottom: 16px; }
+.back {
+  display: inline-flex; align-items: center; gap: 4px; margin: 0 0 12px;
+  padding: 5px 10px 5px 6px; border: 1px solid var(--line); border-radius: 9px;
+  background: #fffdf8; color: var(--muted); font-size: 11.5px; font-weight: 700;
+  cursor: pointer; letter-spacing: -.01em;
+}
+.back:active { background: #f5f0e6; }
+.res-head h2 {
+  margin: 0 0 6px; font-family: var(--serif); font-size: 23px; line-height: 1.42;
+  font-weight: 700; letter-spacing: -.035em;
+}
+.res-meta { margin: 0; font-size: 11.5px; color: var(--faint); letter-spacing: -.005em; }
+
+/* 명식 */
+.chart-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 2px; }
+.pil { text-align: center; padding: 10px 2px 11px; border-radius: 11px; background: #faf6ed; border: 1px solid var(--line-2); }
+.pil .pl { font-size: 9.5px; font-weight: 700; color: var(--faint); letter-spacing: .06em; margin-bottom: 5px; }
+.pil .st { font-family: var(--serif); font-size: 19px; font-weight: 700; line-height: 1.15; }
+.pil .st small { display: block; font-family: var(--sans); font-size: 9.5px; font-weight: 700; opacity: .72; margin-top: 1px; }
+.pil .br { font-family: var(--serif); font-size: 15px; font-weight: 700; margin-top: 3px; opacity: .9; }
+.pil .br small { display: block; font-family: var(--sans); font-size: 9px; font-weight: 700; opacity: .66; margin-top: 1px; }
+.pil.dim .st, .pil.dim .br { color: #b9bdb2; }
+.el-mok { color: var(--mok); } .el-hwa { color: var(--hwa); } .el-to { color: var(--to); }
+.el-geum { color: var(--geum); } .el-su { color: var(--su); }
+
+.dm-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line); }
+.dm-seal {
+  flex: 0 0 46px; width: 46px; height: 46px; display: grid; place-items: center;
+  border-radius: 10px; background: var(--green); color: #f7f2e6;
+  font-family: var(--serif); font-size: 23px; font-weight: 700; line-height: 1;
+  box-shadow: 0 10px 20px -14px rgba(34, 63, 53, .9);
+}
+.dm-txt b { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: -.01em; }
+.dm-txt span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 1px; }
+
+/* 오행 바 */
+.bars { margin-top: 4px; }
+.bar-row { display: grid; grid-template-columns: 30px 1fr 42px; align-items: center; gap: 9px; padding: 5px 0; }
+.bar-row .nm { font-size: 11.5px; font-weight: 700; color: var(--ink-2); }
+.bar-row .nm i { font-style: normal; font-family: var(--serif); font-size: 11px; opacity: .6; margin-left: 1px; }
+.track { height: 8px; border-radius: 99px; background: #eee7d8; overflow: hidden; }
+.fill { height: 100%; border-radius: 99px; transition: width .9s cubic-bezier(.16, .84, .3, 1); }
+.bar-row .pc { font-size: 11px; font-weight: 800; color: var(--ink-2); text-align: right; font-variant-numeric: tabular-nums; }
+.bar-row.hi .pc::after { content: " ▲"; font-size: 8px; color: var(--clay); }
+.bar-row.lo .pc::after { content: " ▽"; font-size: 8px; color: var(--geum); }
+.brf { margin: 10px 0 0; font-size: 11.5px; line-height: 1.7; color: var(--muted); }
+.brf b { color: var(--ink-2); }
+
+/* 상담 글 */
+.counsel .lead-line {
+  margin: 0 0 14px; padding: 11px 13px; border-radius: 11px;
+  background: var(--green-soft); border-left: 3px solid rgba(47, 87, 73, .45);
+  font-family: var(--serif); font-size: 13.5px; line-height: 1.72; color: var(--green-d);
+}
+.counsel p.para { margin: 0 0 13px; font-size: 13.5px; line-height: 1.86; color: var(--ink-2); letter-spacing: -.008em; }
+.counsel p.para:last-child { margin-bottom: 0; }
+.counsel p.para strong { color: var(--ink); font-weight: 700; }
+.counsel p.para .em { color: var(--clay); font-weight: 700; }
+
+.checks { margin: 4px 0 0; }
+.check {
+  display: flex; align-items: flex-start; gap: 9px; width: 100%; text-align: left;
+  padding: 9px 0; border: 0; border-top: 1px dashed var(--line-2); background: none;
+  font-size: 12.5px; line-height: 1.62; color: var(--ink-2); cursor: pointer; letter-spacing: -.01em;
+}
+.check:first-child { border-top: 0; }
+.check .bx {
+  flex: 0 0 17px; width: 17px; height: 17px; margin-top: 2px; border-radius: 5px;
+  border: 1.5px solid rgba(47, 87, 73, .3); display: grid; place-items: center;
+  font-size: 10px; color: #fff; transition: all .18s;
+}
+.check.on .bx { background: var(--green); border-color: var(--green); }
+.check.on .bx::after { content: "✓"; }
+.check.on span.tx { color: var(--faint); text-decoration: line-through; text-decoration-color: rgba(120, 131, 122, .5); }
+
+.today-line {
+  display: block; position: relative; padding-left: 13px; margin: 0 0 13px;
+  font-size: 11.5px; font-weight: 700; line-height: 1.65; color: var(--gold); letter-spacing: .01em;
+}
+.today-line::before { content: ""; position: absolute; left: 1px; top: 7px; width: 5px; height: 5px; border-radius: 50%; background: var(--gold); }
+
+/* 처방 탭 */
+.ptabs {
+  position: sticky; top: 54px; z-index: 30;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+  margin: 0 -2px 12px; padding: 6px; border-radius: 14px;
+  background: rgba(245, 240, 230, .93);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  border: 1px solid var(--line-2);
+}
+.ptab {
+  display: flex; flex-direction: column; align-items: center; gap: 1px;
+  padding: 7px 2px; border: 1px solid transparent; border-radius: 10px; background: none;
+  color: var(--muted); font-size: 11.5px; font-weight: 800; cursor: pointer; letter-spacing: -.02em;
+  transition: all .18s;
+}
+.ptab small { font-size: 8.5px; font-weight: 600; letter-spacing: .02em; opacity: .7; }
+.ptab.on { color: #fff; background: var(--green); border-color: var(--green);
+  box-shadow: 0 8px 18px -14px rgba(34, 63, 53, .95); }
+.ptab.on small { opacity: .82; }
+
+.pane { display: none; }
+.pane.on { display: block; animation: fadein .32s ease both; }
+@keyframes fadein { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+
+.p-card { padding: 17px 18px 18px; }
+.p-kicker { display: flex; align-items: center; gap: 7px; margin: 0 0 4px;
+  font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--gold); }
+.p-title { margin: 0 0 3px; font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: -.03em; line-height: 1.45; }
+.p-sub { margin: 0 0 13px; font-size: 12px; color: var(--muted); letter-spacing: -.01em; }
+.p-body { margin: 0 0 12px; font-size: 13px; line-height: 1.82; color: var(--ink-2); }
+.p-body:last-child { margin-bottom: 0; }
+.p-body b { color: var(--ink); }
+
+.qbox { margin: 0 0 10px; padding: 12px 13px; border-radius: 12px; background: #faf6ed; border: 1px solid var(--line-2); }
+.qbox .qk { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: var(--gold); margin-bottom: 5px; }
+.qbox p { margin: 0; font-family: var(--serif); font-size: 13.5px; line-height: 1.72; color: var(--ink); }
+.qbox + .qbox { margin-top: -2px; }
+
+.alt { margin: 0 0 4px; padding: 13px 14px; border-radius: 12px;
+  background: var(--green-soft); border: 1px solid rgba(47, 87, 73, .16); }
+.alt .ak { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: var(--green); margin-bottom: 6px; }
+.alt p { margin: 0; font-family: var(--serif); font-size: 13.5px; line-height: 1.78; color: var(--green-d); }
+
+.mini-h { margin: 18px 0 9px; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: -.01em;
+  display: flex; align-items: center; gap: 7px; }
+.mini-h .num {
+  width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 800; color: var(--green); background: var(--green-soft);
+  border: 1px solid rgba(47, 87, 73, .16); flex: 0 0 18px;
+}
+
+.steps-n { margin: 0; padding: 0; list-style: none; counter-reset: s; }
+.steps-n li {
+  counter-increment: s; position: relative; padding: 0 0 10px 26px;
+  font-size: 12.5px; line-height: 1.72; color: var(--ink-2);
+}
+.steps-n li::before {
+  content: counter(s); position: absolute; left: 0; top: 2px;
+  width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 9.5px; font-weight: 800; color: var(--clay);
+  background: rgba(164, 85, 60, .08); border: 1px solid rgba(164, 85, 60, .18);
+}
+.steps-n li:last-child { padding-bottom: 0; }
+.steps-n li b { color: var(--ink); }
+
+.ev {
+  margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line);
+  font-size: 11px; line-height: 1.72; color: var(--muted); letter-spacing: -.005em;
+}
+.ev .evk { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 5px;
+  font-size: 9px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+.lvl { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 8.5px; font-weight: 800;
+  letter-spacing: .04em; vertical-align: 1px; }
+.lvl.high { color: #2f5749; background: #dceade; }
+.lvl.mid { color: #7d6320; background: #f2e8cc; }
+.lvl.low { color: #6f7681; background: #e8e9ec; }
+
+/* 참고용 루틴 */
+.ref-card { background: #f9f5ea; border-style: dashed; border-color: rgba(169, 138, 70, .4); }
+.ref-card .rh { display: flex; align-items: center; gap: 7px; margin: 0 0 5px;
+  font-size: 10px; font-weight: 800; letter-spacing: .13em; color: var(--gold); }
+.ref-card .rt { margin: 0 0 12px; font-family: var(--serif); font-size: 16px; font-weight: 700; letter-spacing: -.025em; }
+.ref-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ref-item { padding: 9px 10px; border-radius: 9px; background: rgba(255, 255, 255, .6); border: 1px solid var(--line-2); }
+.ref-item span { display: block; font-size: 9.5px; font-weight: 800; color: var(--faint); letter-spacing: .06em; margin-bottom: 2px; }
+.ref-item b { font-size: 11.5px; font-weight: 700; color: var(--ink-2); line-height: 1.5; }
+.ref-note { margin: 11px 0 0; font-size: 11px; line-height: 1.7; color: var(--faint); }
+
+/* 요약 카드 */
+.sum { background: linear-gradient(165deg, #2f5749, #223f35); border-color: transparent; color: #f2f0e6;
+  box-shadow: 0 26px 50px -30px rgba(34, 63, 53, .9); overflow: hidden; }
+.sum::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(300px 180px at 88% -10%, rgba(169, 138, 70, .3), transparent 70%);
+}
+.sum .sk { position: relative; display: flex; align-items: center; gap: 7px; margin: 0 0 14px;
+  font-size: 9.5px; font-weight: 800; letter-spacing: .16em; color: rgba(242, 240, 230, .62); }
+.sum .sk::after { content: ""; height: 1px; flex: 1; background: rgba(242, 240, 230, .18); }
+.sum h3 { position: relative; margin: 0 0 3px; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -.03em; }
+.sum .sm { position: relative; margin: 0 0 16px; font-size: 11px; color: rgba(242, 240, 230, .6); }
+.sum .row { position: relative; padding: 11px 0; border-top: 1px solid rgba(242, 240, 230, .14); }
+.sum .row .rk { font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: rgba(169, 138, 70, .95); margin-bottom: 3px; }
+.sum .row p { margin: 0; font-size: 12.5px; line-height: 1.72; color: #eee9db; letter-spacing: -.01em; }
+.sum .row p b { color: #fff; font-weight: 700; }
+.sum .foot { position: relative; margin: 13px 0 0; padding-top: 11px; border-top: 1px solid rgba(242, 240, 230, .14);
+  font-size: 9.5px; line-height: 1.65; color: rgba(242, 240, 230, .45); }
+
+.act-row { margin-top: 10px; }
+
+/* 상담소 안내 */
+.about h4 { margin: 0 0 8px; font-family: var(--serif); font-size: 15px; font-weight: 700; letter-spacing: -.02em; }
+.about p { margin: 0 0 10px; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.about p:last-child { margin-bottom: 0; }
+.src { margin: 0; padding: 0; list-style: none; }
+.src li { padding: 7px 0; border-top: 1px dashed var(--line-2); font-size: 10.5px; line-height: 1.65; color: var(--muted); }
+.src li:first-child { border-top: 0; padding-top: 0; }
+.src li b { color: var(--ink-2); font-weight: 700; }
+.crisis { margin: 0; padding: 12px 13px; border-radius: 11px; background: #fdf6ee;
+  border: 1px solid rgba(164, 85, 60, .22); font-size: 11.5px; line-height: 1.72; color: #7a4a38; }
+.crisis b { color: var(--clay); }
+
+footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-2); }
+.foot-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-bottom: 10px; }
+.foot-links a { font-size: 11px; font-weight: 700; color: var(--muted); text-decoration: none; }
+.foot-links a:active { color: var(--green); }
+.foot-note { margin: 0; font-size: 10px; line-height: 1.7; color: var(--faint); }
+.foot-note b { color: var(--muted); font-weight: 700; }
+
+/* toast */
+#toast {
+  position: fixed; left: 50%; bottom: 26px; z-index: 90; transform: translate(-50%, 16px);
+  max-width: 88vw; padding: 11px 16px; border-radius: 12px;
+  background: rgba(34, 49, 42, .95); color: #f6f2e8; font-size: 12.5px; font-weight: 600;
+  opacity: 0; pointer-events: none; transition: opacity .26s, transform .26s;
+  box-shadow: 0 16px 34px -18px rgba(0, 0, 0, .7); text-align: center;
+}
+#toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- 6 responsive ---------- */
+@media (min-width: 720px) {
+  body { font-size: 15.5px; }
+  .app { max-width: 620px; padding: 0 24px 56px; }
+  .topbar-in { max-width: 620px; }
+  h1 { font-size: 36px; }
+  .lede { font-size: 14.5px; }
+  .card { padding: 22px; }
+  .pil .st { font-size: 22px; }
+  .res-head h2 { font-size: 27px; }
+  .p-title { font-size: 20px; }
+}
+@media (max-width: 340px) {
+  h1 { font-size: 25px; }
+  .pil .st { font-size: 16px; }
+  .ref-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+<div class="bgfx"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="hub-link" href="https://7sec-play.github.io/" aria-label="7초 연구소 홈으로">← 7초 연구소 홈</a>
+    <span class="top-brand"><span class="top-seal">談</span>사주 <b>심리 상담소</b></span>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="screen-home" class="screen on">
+    <div class="hero">
+      <p class="orn">7초 연구소 · 마음 상담실</p>
+      <h1>사주는 <em>거울</em>로만 쓰고,<br>조언은 <em>심리학</em>으로 드립니다</h1>
+      <p class="lede">
+        타고난 기질과 지금의 균형을 사주로 비춰 보고, 그 위에 <b>인지행동치료(CBT)·수용전념치료(ACT)·호흡과 몸의 기법</b>을 얹어
+        <b>오늘 바로 할 수 있는 행동 한 가지</b>까지 정리해 드립니다. 위로로 끝내지 않습니다.
+      </p>
+      <div class="trust">
+        <span>설치 없이 무료</span>
+        <span>입력 정보 서버 전송 없음</span>
+        <span>학술 근거 표기</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field">
+        <label class="label" for="fName">이름 <span>선택 · 비워도 됩니다</span></label>
+        <input id="fName" type="text" maxlength="12" autocomplete="off" placeholder="불러 드릴 이름">
+      </div>
+
+      <div class="field">
+        <label class="label">생년월일 <span id="calNote">양력</span></label>
+        <div class="seg" id="calSeg">
+          <button type="button" data-cal="solar" class="on">양력</button>
+          <button type="button" data-cal="lunar">음력</button>
+        </div>
+        <div class="birth-picker">
+          <select id="fYear" aria-label="출생 연도"><option value="">년</option></select>
+          <select id="fMonth" aria-label="출생 월"><option value="">월</option></select>
+          <select id="fDay" aria-label="출생 일"><option value="">일</option></select>
+        </div>
+        <label class="leap-row" id="leapRow" hidden><input type="checkbox" id="fLeap"> 윤달 출생이에요</label>
+        <p class="leap-note" id="leapNote" hidden></p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="fHour">태어난 시간 <span>모르면 그대로 두세요</span></label>
+        <select id="fHour"><option value="-1">모름 · 기억나지 않음</option></select>
+      </div>
+
+      <div class="field">
+        <label class="label">성별 <span>참고용</span></label>
+        <div class="seg" id="genSeg">
+          <button type="button" data-g="f">여성</button>
+          <button type="button" data-g="m">남성</button>
+          <button type="button" data-g="n" class="on">밝히지 않음</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">지금 가장 마음이 쓰이는 곳 <span>1~2개</span></label>
+        <div class="chips" id="concernChips"></div>
+        <p class="hint left" id="concernHint">하나만 골라도 충분합니다. 두 개까지 함께 볼 수 있어요.</p>
+      </div>
+
+      <div class="field">
+        <label class="label" for="fMood">요즘 내 마음 한 줄 <span>선택</span></label>
+        <div class="chips" id="moodChips"></div>
+        <input id="fMood" type="text" maxlength="40" autocomplete="off" placeholder="직접 적어도 좋아요 (예: 머리가 멈추질 않아요)" style="margin-top:8px">
+      </div>
+
+      <div style="margin-top:22px">
+        <button class="btn primary" id="goBtn">상담 시작하기</button>
+        <p class="hint">입력한 내용은 이 브라우저 안에서만 계산되고 어디에도 저장·전송되지 않습니다.</p>
+      </div>
+    </div>
+
+    <div class="sect-title">이 상담소는 이렇게 봅니다</div>
+    <div class="card paper">
+      <div class="steps">
+        <div class="step"><div class="n">1</div><div class="t"><b>기질 — 타고난 결</b><p>일간과 오행의 균형으로 “나는 어떤 방식으로 세상과 부딪히는 사람인가”를 설명합니다.</p></div></div>
+        <div class="step"><div class="n">2</div><div class="t"><b>균형 — 지금 넘치고 모자란 것</b><p>과다한 기운이 만드는 습관, 부족한 기운이 만드는 공백을 심리 패턴의 언어로 옮깁니다.</p></div></div>
+        <div class="step"><div class="n">3</div><div class="t"><b>처방 — 검증된 기법으로 오늘 한 가지</b><p>CBT·ACT·호흡법에서 지금 상황에 맞는 것만 골라, 1분 안에 따라 할 수 있게 단계로 나눕니다.</p></div></div>
+      </div>
+    </div>
+
+    <div class="card paper" style="margin-top:12px">
+      <p class="hint left" style="text-align:left;margin:0">
+        사주(명리) 해석은 과학적으로 검증된 진단 체계가 아닙니다. 이 상담소는 사주의 상징을 <b style="color:var(--ink-2)">자기 이해를 위한 비유</b>로만 쓰고,
+        실제 조언은 <b style="color:var(--ink-2)">검증된 심리학 이론과 기법</b>에 두었습니다. 의학적 진단이나 치료를 대신하지 않습니다.
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen">
+    <div class="res-head">
+      <button class="back" id="backBtn">← 다시 입력</button>
+      <h2 id="resTitle"></h2>
+      <p class="res-meta" id="resMeta"></p>
+    </div>
+
+    <div class="card">
+      <div class="today-line" id="todayLine"></div>
+      <div class="chart-grid" id="chartGrid"></div>
+      <div class="dm-row" id="dmRow"></div>
+    </div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:10px">오행의 균형 <span>천간·지지 지장간 가중</span></div>
+      <div class="bars" id="bars"></div>
+      <p class="brf" id="barFoot"></p>
+    </div>
+
+    <div class="sect-title">사주 기질 × 심리 분석</div>
+    <div class="card counsel" id="counsel"></div>
+
+    <div class="card">
+      <div class="label" style="margin-bottom:2px">이런 모습이 있으신가요 <span>눌러서 체크</span></div>
+      <div class="checks" id="checks"></div>
+    </div>
+
+    <div class="sect-title" id="pxTitle">학술 근거 기반 행동 처방</div>
+    <div class="px-wrap">
+      <div class="ptabs" id="ptabs">
+        <button class="ptab on" data-pane="cbt">CBT<small>인지 재구성</small></button>
+        <button class="ptab" data-pane="act">ACT<small>탈융합·가치</small></button>
+        <button class="ptab" data-pane="body">몸·호흡<small>1분 기법</small></button>
+      </div>
+
+      <div class="pane on" id="pane-cbt"><div class="card p-card" id="cbtBody"></div></div>
+      <div class="pane" id="pane-act"><div class="card p-card" id="actBody"></div></div>
+      <div class="pane" id="pane-body"><div class="card p-card" id="bodyBody"></div></div>
+    </div>
+
+    <div class="card ref-card" id="refCard" style="margin-top:12px"></div>
+
+    <div class="sect-title">오늘의 상담 요약</div>
+    <div class="card sum" id="sumCard"></div>
+    <div class="duo act-row">
+      <button class="btn sub" id="copyBtn">요약 복사</button>
+      <button class="btn ghost" id="shareBtn">공유하기</button>
+    </div>
+
+    <div class="sect-title">상담소 안내</div>
+    <div class="card about">
+      <h4>이 상담은 무엇으로 만들어졌나</h4>
+      <p id="aboutCalc"></p>
+      <p><b style="color:var(--ink-2)">사주를 쓰는 방식.</b> 명리에서는 같은 오행이라도 넘치면 그 기운이 습관이 되고, 모자라면 공백이 된다고 봅니다. 이 상담소는 그 상징을 “이런 경향이 있을 수 있다”는 가설로만 쓰고, 단정하지 않습니다. 사주로 사람의 운명이나 병을 판단하지 않습니다.</p>
+      <p><b style="color:var(--ink-2)">근거를 밝히는 방식.</b> 각 처방에는 원리와 연구 출처를 함께 적었고, 근거의 강도(높음·보통·제한적)를 표시했습니다. 근거가 약한 기법은 약하다고 적었습니다. 그래야 다음에 무엇을 더 믿을지 스스로 판단하실 수 있습니다.</p>
+      <p style="margin-bottom:0"><b style="color:var(--ink-2)">하지 않는 일.</b> 진단, 약물·치료 권유, 특정 제품의 치료 효과 주장은 하지 않습니다. 사주 풀이를 이유로 큰돈이 드는 일을 권하지도 않습니다.</p>
+    </div>
+
+    <div class="card paper">
+      <div class="mini-h" style="margin-top:0"><span class="num">!</span>도움이 더 필요할 때</div>
+      <p class="crisis">
+        <b>자살예방 상담 109</b> (24시간) · <b>정신건강 위기상담 1577-0199</b> (24시간)<br>
+        죽고 싶다는 생각이 반복되거나, 잠을 며칠째 못 자거나, 일상이 무너질 정도라면 이 페이지의 어떤 조언보다
+        <b>가까운 정신건강복지센터나 정신건강의학과</b>에 먼저 연락해 주세요. 이 상담소는 그 자리를 대신하지 못합니다.
+      </p>
+    </div>
+
+    <div class="sect-title">참고 문헌</div>
+    <div class="card paper">
+      <ul class="src" id="srcList"></ul>
+    </div>
+
+    <footer>
+      <div class="foot-links">
+        <a href="https://7sec-play.github.io/">← 7초 연구소 홈</a>
+        <a href="#" id="againLink">다시 상담하기</a>
+      </div>
+      <p class="foot-note">
+        <b>7초 연구소 · 사주 심리 상담소</b><br>
+        본 콘텐츠는 명리 기질 해석과 심리학 이론을 결합한 자기이해 도구이며, 의학적 진단·치료를 대신하지 않습니다.
+        만 19세 이상 권장 · 무료.
+      </p>
+    </footer>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+
+/* =========================================================
+   1. 천간 · 지지 · 오행 기본
+   ========================================================= */
+var CHEON = ['갑', '을', '병', '정', '무', '기', '경', '신', '임', '계'];
+var CHEON_H = ['甲', '乙', '丙', '丁', '戊', '己', '庚', '辛', '壬', '癸'];
+var JI = ['자', '축', '인', '묘', '진', '사', '오', '미', '신', '유', '술', '해'];
+var JI_H = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
+var ANIMAL = ['쥐', '소', '범', '토끼', '용', '뱀', '말', '양', '원숭이', '닭', '개', '돼지'];
+var STEM_EL = ['목', '목', '화', '화', '토', '토', '금', '금', '수', '수'];
+var BRANCH_EL = ['수', '토', '목', '목', '토', '화', '화', '토', '금', '금', '토', '수'];
+var ELEMS = ['목', '화', '토', '금', '수'];
+var EL_H = { '목': '木', '화': '火', '토': '土', '금': '金', '수': '水' };
+var EL_CLS = { '목': 'mok', '화': 'hwa', '토': 'to', '금': 'geum', '수': 'su' };
+var SAENG = { '목': '화', '화': '토', '토': '금', '금': '수', '수': '목' };
+var GEUK = { '목': '토', '토': '수', '수': '화', '화': '금', '금': '목' };
+var STEM_IDX = {};
+CHEON.forEach(function (c, i) { STEM_IDX[c] = i; });
+
+var JI_HIDDEN = {
+  '자': [['계', 1]], '축': [['기', .6], ['계', .25], ['신', .15]],
+  '인': [['갑', .6], ['병', .25], ['무', .15]], '묘': [['을', 1]],
+  '진': [['무', .6], ['을', .25], ['계', .15]], '사': [['병', .6], ['경', .25], ['무', .15]],
+  '오': [['정', .7], ['기', .3]], '미': [['기', .6], ['정', .25], ['을', .15]],
+  '신': [['경', .6], ['임', .25], ['무', .15]], '유': [['신', 1]],
+  '술': [['무', .6], ['신', .25], ['정', .15]], '해': [['임', .7], ['갑', .3]]
+};
+
+var HOUR_NAME = ['자시', '축시', '인시', '묘시', '진시', '사시', '오시', '미시', '신시', '유시', '술시', '해시'];
+var HOUR_RANGE = ['23~01시', '01~03시', '03~05시', '05~07시', '07~09시', '09~11시',
+                  '11~13시', '13~15시', '15~17시', '17~19시', '19~21시', '21~23시'];
+function hourLabel(b) {
+  return (b === 0 || b === 11 ? '밤 ' : (b <= 4 ? '새벽·아침 ' : (b <= 6 ? '낮 ' : '저녁 '))) + HOUR_RANGE[b] + '(' + HOUR_NAME[b] + ')';
+}
+
+/* =========================================================
+   2. 음력 → 양력 (1900~2050, 한국 음력)
+   ========================================================= */
+var B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+var LUNAR_START = 1900;
+var LUNAR_DATA = '01310100101101101802190100101011100002081010010101110001290101001001101502161101001001100002041101100101010001250110101010101402130101011010100002021001101011010001220100101011101202100100101011100001301010010011011602181010010011010002061101001001010001261101100101001502141011010101010002040101011010100001231001011011010202111001010111010002010100101011011702200100100110110002081010010010110001281011001001011502160110101010010002051010110101000001241011010110101402130010101101100002021001010110110001230100100110111202100100100101110001300110010010110602171110010010100002061110101001010001260110110101001502140101101101010002040010101101100001241001010101110302111001001011100001311100100101101702191100100101010002081101010010100001271101101001010602151011011010010002050101011011010001260010101011011402130010010111010002021001001011010001221100100101011202101010100101010001291101010010101702171011010010100002061011010101010001270101011010101502140100110110110002040010010110110001241001001010111302120101001010110001311010100101011802190110100101010002080110101010100001281010110101010602151010101101010002050100101101100001251010010101110402131010010101110002020101001001110001220110100100110302091101100101010001300110101010101702170101011010100002061001101011010001270100101011101502150100101011100002031010010011100001231101001001101402111101001001010001311101010101001802181011010101000002071101011010100001281001011011010602161001010110110002050100100110110001251010010011011402131010010010110002021011001001011a02200110101001010002090110110101000001291011010110101602180010101101100002061001010110110001270100100110111502150100100101110002040110010010110001230110101001010302101110101001010001310110110101001802190101101011010002080010101101100001281001001101110502161001001011100002051100100101100001241110010010101402121101010010100002011101101001010001220101101010101202090101011011000001291010101011011702180010010111010002071001001011010001261100100101011502141010100101010002031011010010100001231011101001010302101011010101010001310101010110101902190100101110100002081010010110110001280101001010111502160101001010110002051010100101010001251011010010101402120110101010100002011010110101010001220101010110101202100100101101100001291010010101110602171010010101110002070101001001110001270110100100110502131101100100110002030101101010100001231010101101010302111001011011010001310100101011101b021901001010111000020810100100110100012811010010011016021511010010010100020411010101001000012411011010101005021210110110101000020110010110110100012201001010110112021001001001101100013010100100101117021710100100101100020610110010010100012610110101001015021401101101010000020210101101101000012310010101101003';
+
+function lunarYearInfo(y) {
+  if (y < 1900 || y > 2050) return null;
+  var s = LUNAR_DATA.substr((y - LUNAR_START) * 18, 18);
+  if (s.length < 18) return null;
+  return { m: +s.substr(0, 2), d: +s.substr(2, 2), bits: s.substr(4, 13), leap: B36.indexOf(s.charAt(17)) };
+}
+function dnum(o) { return Date.UTC(o.y, o.m - 1, o.d); }
+function addDays(o, n) {
+  var t = new Date(dnum(o) + n * 86400000);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+function lunarEntries(lm) {
+  var e = [];
+  for (var m = 1; m <= 12; m++) {
+    e.push([m, false]);
+    if (lm === m) e.push([m, true]);
+  }
+  return e;
+}
+function lunarToSolar(y, m, d, leap) {
+  var info = lunarYearInfo(y);
+  if (!info) return null;
+  if (leap && info.leap !== m) return null;
+  var cur = { y: y, m: info.m, d: info.d };
+  var list = lunarEntries(info.leap);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i][0] === m && list[i][1] === !!leap) {
+      var len = info.bits.charAt(i) === '1' ? 30 : 29;
+      if (d > len) return null;
+      return addDays(cur, d - 1);
+    }
+    cur = addDays(cur, info.bits.charAt(i) === '1' ? 30 : 29);
+  }
+  return null;
+}
+function lunarMonthInfo(y, m, leap) {
+  var info = lunarYearInfo(y);
+  if (!info) return null;
+  if (leap && info.leap !== m) return null;
+  var list = lunarEntries(info.leap);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i][0] === m && list[i][1] === !!leap) {
+      return { len: info.bits.charAt(i) === '1' ? 30 : 29, leapMonth: info.leap };
+    }
+  }
+  return null;
+}
+function solarToLunar(y, m, d) {
+  var target = dnum({ y: y, m: m, d: d });
+  var ly = y;
+  var info = lunarYearInfo(y);
+  if (!info) return null;
+  if (target < dnum({ y: y, m: info.m, d: info.d })) {
+    ly = y - 1;
+    info = lunarYearInfo(ly);
+    if (!info) return null;
+  }
+  var cur = { y: ly, m: info.m, d: info.d };
+  var list = lunarEntries(info.leap);
+  var start = dnum(cur);
+  for (var i = 0; i < list.length; i++) {
+    var len = info.bits.charAt(i) === '1' ? 30 : 29;
+    if (target < start + len * 86400000) {
+      return { y: ly, m: list[i][0], d: Math.round((target - start) / 86400000) + 1, leap: list[i][1] };
+    }
+    start += len * 86400000;
+  }
+  return null;
+}
+
+/* =========================================================
+   3. 절기 (24절기 중 월을 여는 12절) — 태양 황경 계산
+   ========================================================= */
+var TERM_LON = [315, 345, 15, 45, 75, 105, 135, 165, 195, 225, 255, 285];
+var TERM_NAME = ['입춘', '경칩', '청명', '입하', '망종', '소서', '입추', '백로', '한로', '입동', '대설', '소한'];
+var TERM_GUESS_MONTH = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1];
+var termCache = {};
+
+function sunLongitude(jd) {
+  var n = jd - 2451545.0;
+  var L = 280.460 + 0.9856474 * n;
+  var g = (357.528 + 0.9856003 * n) * Math.PI / 180;
+  var lam = L + 1.915 * Math.sin(g) + 0.020 * Math.sin(2 * g);
+  lam = lam % 360;
+  return lam < 0 ? lam + 360 : lam;
+}
+function jdFromUtcMs(ms) { return ms / 86400000 + 2440587.5; }
+
+/* 해당 연도의 12절 시각(ms, UTC) 배열. k=0 입춘 … k=11 소한 */
+function termTimes(year) {
+  if (termCache[year]) return termCache[year];
+  var out = [];
+  for (var k = 0; k < 12; k++) {
+    var guessMs = Date.UTC(year, TERM_GUESS_MONTH[k] - 1, 6, 0, 0, 0);
+    var jd = jdFromUtcMs(guessMs);
+    for (var it = 0; it < 10; it++) {
+      var lon = sunLongitude(jd);
+      var diff = ((TERM_LON[k] - lon + 180) % 360 + 360) % 360 - 180;
+      jd += diff / 0.9856474;
+      if (Math.abs(diff) < 1e-7) break;
+    }
+    out.push((jd - 2440587.5) * 86400000);
+  }
+  termCache[year] = out;
+  return out;
+}
+
+/* 오늘 기준 절기 이름 (표시용) */
+function currentTermLabel(ms) {
+  var d = new Date(ms);
+  var y = d.getUTCFullYear();
+  var best = null;
+  [y - 1, y].forEach(function (yy) {
+    var t = termTimes(yy);
+    for (var k = 0; k < 12; k++) {
+      if (t[k] <= ms && (!best || t[k] > best.ms)) best = { ms: t[k], name: TERM_NAME[k] };
+    }
+  });
+  return best ? best.name : '';
+}
+
+/* =========================================================
+   4. 사주 계산
+   ========================================================= */
+function jdn(y, m, d) {
+  var a = Math.floor((14 - m) / 12), y2 = y + 4800 - a, m2 = m + 12 * a - 3;
+  return d + Math.floor((153 * m2 + 2) / 5) + 365 * y2 + Math.floor(y2 / 4) -
+    Math.floor(y2 / 100) + Math.floor(y2 / 400) - 32045;
+}
+function dayGanziIndex(y, m, d) { return ((jdn(y, m, d) + 49) % 60 + 60) % 60; }
+
+function stemOfGanzi(idx) { return idx % 10; }
+function branchOfGanzi(idx) { return idx % 12; }
+
+/* 오행 분포 (천간 1.0, 지지 정기·중기·여기 가중) */
+function elementStats(pillars) {
+  var raw = { '목': 0, '화': 0, '토': 0, '금': 0, '수': 0 };
+  pillars.forEach(function (p) {
+    if (p.stem) raw[STEM_EL[STEM_IDX[p.stem]]] += 1;
+    if (p.branch) {
+      (JI_HIDDEN[p.branch] || []).forEach(function (h) {
+        raw[STEM_EL[STEM_IDX[h[0]]]] += h[1];
+      });
+    }
+  });
+  var total = 0;
+  ELEMS.forEach(function (e) { total += raw[e]; });
+  if (total === 0) {
+    ELEMS.forEach(function (e) { raw[e] = 1; });
+    total = 5;
+  }
+  var pct = {}, sum = 0;
+  ELEMS.forEach(function (e) { pct[e] = Math.round(raw[e] / total * 1000) / 10; sum += pct[e]; });
+  /* 합이 100이 되도록 반올림 보정 */
+  var diff = Math.round((100 - sum) * 10) / 10;
+  if (diff !== 0) {
+    var maxEl = ELEMS.slice().sort(function (a, b) { return pct[b] - pct[a]; })[0];
+    pct[maxEl] = Math.round((pct[maxEl] + diff) * 10) / 10;
+  }
+  var sorted = ELEMS.slice().sort(function (a, b) { return pct[b] - pct[a]; });
+  return {
+    pct: pct,
+    raw: raw,
+    strongest: sorted[0],
+    second: sorted[1],
+    weakest: sorted[4],
+    sorted: sorted,
+    total: total
+  };
+}
+
+/* 십신 */
+function tenGod(dayStem, otherStem) {
+  if (!otherStem) return '';
+  var d = STEM_EL[STEM_IDX[dayStem]], o = STEM_EL[STEM_IDX[otherStem]];
+  var samePolarity = (STEM_IDX[dayStem] % 2) === (STEM_IDX[otherStem] % 2);
+  if (d === o) return samePolarity ? '비견' : '겁재';
+  if (SAENG[d] === o) return samePolarity ? '식신' : '상관';
+  if (GEUK[d] === o) return samePolarity ? '편재' : '정재';
+  if (GEUK[o] === d) return samePolarity ? '편관' : '정관';
+  if (SAENG[o] === d) return samePolarity ? '편인' : '정인';
+  return '';
+}
+var GOD_GROUP = {
+  '비견': '비겁', '겁재': '비겁', '식신': '식상', '상관': '식상',
+  '편재': '재성', '정재': '재성', '편관': '관성', '정관': '관성',
+  '편인': '인성', '정인': '인성'
+};
+
+/*
+  options: { y, m, d, hour(-1 모름, 0~11 시지), lunar, leap }
+*/
+function calcSaju(o) {
+  var sol;
+  if (o.lunar) {
+    sol = lunarToSolar(o.y, o.m, o.d, o.leap);
+    if (!sol) return { error: 'lunar' };
+  } else {
+    sol = { y: o.y, m: o.m, d: o.d };
+  }
+  var y = sol.y, m = sol.m, d = sol.d;
+  var hourBranch = (typeof o.hour === 'number' && o.hour >= 0) ? o.hour : -1;
+
+  /* 조자시: 23시(자시) 출생은 다음 날 일진으로 */
+  var dayDate = new Date(Date.UTC(y, m - 1, d + (hourBranch === 0 ? 1 : 0)));
+  var dGz = dayGanziIndex(dayDate.getUTCFullYear(), dayDate.getUTCMonth() + 1, dayDate.getUTCDate());
+  var dStem = stemOfGanzi(dGz), dBranch = branchOfGanzi(dGz);
+
+  /* 출생 시각 (경계 판정용) */
+  var birthHour = hourBranch < 0 ? 12 : (hourBranch === 0 ? 0 : hourBranch * 2);
+  var birthMs = Date.UTC(y, m - 1, d, birthHour - 9, 0, 0);
+
+  /* 년주: 입춘 기준 */
+  var tY = termTimes(y);
+  var sajuYear = birthMs < tY[0] ? y - 1 : y;
+  var yStem = ((sajuYear - 4) % 10 + 10) % 10;
+  var yBranch = ((sajuYear - 4) % 12 + 12) % 12;
+
+  /* 월주: 절기 경계 */
+  var cands = [];
+  var tPrev = termTimes(y - 1);
+  cands.push({ ms: tPrev[10], order: 11 }); /* 대설 → 子月 */
+  cands.push({ ms: tPrev[11], order: 12 }); /* 소한 → 丑月 */
+  for (var k = 0; k < 12; k++) cands.push({ ms: tY[k], order: k + 1 });
+  var monthOrder = cands[0].order, bestMs = -Infinity;
+  for (var c = 0; c < cands.length; c++) {
+    if (cands[c].ms <= birthMs && cands[c].ms > bestMs) { bestMs = cands[c].ms; monthOrder = cands[c].order; }
+  }
+  var mBranch = (monthOrder + 1) % 12;
+  var mStem = (yStem % 5 * 2 + 2 + (monthOrder - 1)) % 10;
+
+  /* 시주 */
+  var hStem = -1;
+  if (hourBranch >= 0) hStem = ((dStem % 5) * 2 + hourBranch) % 10;
+
+  var pillars = [
+    { key: 'hour', label: '시', stem: hStem >= 0 ? CHEON[hStem] : null, branch: hStem >= 0 ? JI[hourBranch] : null },
+    { key: 'day', label: '일', stem: CHEON[dStem], branch: JI[dBranch] },
+    { key: 'month', label: '월', stem: CHEON[mStem], branch: JI[mBranch] },
+    { key: 'year', label: '년', stem: CHEON[yStem], branch: JI[yBranch] }
+  ];
+  pillars.forEach(function (p) {
+    if (p.stem) {
+      p.stemEl = STEM_EL[STEM_IDX[p.stem]];
+      p.branchEl = BRANCH_EL[JI.indexOf(p.branch)];
+      p.god = p.key === 'day' ? '일간' : tenGod(CHEON[dStem], p.stem);
+      p.godGroup = p.key === 'day' ? '나' : GOD_GROUP[p.god];
+    }
+  });
+
+  var stats = elementStats(pillars);
+  var yangCount = 0, yinCount = 0;
+  pillars.forEach(function (p) {
+    if (!p.stem) return;
+    if (STEM_IDX[p.stem] % 2 === 0) yangCount++; else yinCount++;
+  });
+
+  var lunar = solarToLunar(y, m, d);
+  return {
+    solar: { y: y, m: m, d: d },
+    lunar: lunar,
+    inputLunar: !!o.lunar,
+    birthMs: birthMs,
+    hourBranch: hourBranch,
+    pillars: pillars,
+    dayMaster: CHEON[dStem],
+    dayMasterEl: STEM_EL[dStem],
+    stats: stats,
+    yang: yangCount, yin: yinCount,
+    sajuYear: sajuYear,
+    animal: ANIMAL[yBranch],
+    term: currentTermLabel(birthMs)
+  };
+}
+
+/* 오늘의 일진 */
+function todayGanzi(now) {
+  var i = dayGanziIndex(now.getFullYear(), now.getMonth() + 1, now.getDate());
+  return {
+    idx: i,
+    stem: CHEON[stemOfGanzi(i)],
+    branch: JI[branchOfGanzi(i)],
+    stemEl: STEM_EL[stemOfGanzi(i)],
+    branchEl: BRANCH_EL[branchOfGanzi(i)],
+    stemH: CHEON_H[stemOfGanzi(i)],
+    branchH: JI_H[branchOfGanzi(i)]
+  };
+}
+
+/* =========================================================
+   7초 연구소 · 사주 심리 상담소 — app
+   ========================================================= */
+(function () {
+'use strict';
+
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+var ELC = { '목': 'mok', '화': 'hwa', '토': 'to', '금': 'geum', '수': 'su' };
+
+/* ---------------------------------------------------------
+   A. 일간 기질
+   --------------------------------------------------------- */
+var DAY_MASTER = {
+  '갑': {
+    title: '곧게 자라는 큰 나무',
+    light: '한번 방향이 정해지면 흔들리지 않고 밀고 나가는 사람입니다. 원칙이 분명하고, 사람들을 이끌어야 할 자리에서 자연스럽게 앞에 서게 됩니다.',
+    shadow: '그 곧음이 요즘은 조금 뻣뻣하게 작동하고 있을 수 있습니다. “이 길이 아니면 안 된다”는 생각이 들면 다른 가능성이 눈에 들어오지 않고, 방향이 정해지기 전에는 아무것도 시작하지 못해 멈춰 서게 됩니다.'
+  },
+  '을': {
+    title: '돌아가는 길을 아는 덩굴',
+    light: '돌아가는 길을 잘 찾는 사람입니다. 사람의 기색과 분위기를 빠르게 읽고, 상황에 맞춰 몸을 낮추거나 뻗을 줄 압니다. 섬세한 관찰력이 이 기질의 가장 큰 자산입니다.',
+    shadow: '그 유연함이 요즘은 자기 주장을 미루는 방식으로 흘러가고 있을 수 있습니다. 상대의 기분을 먼저 살피다 보면 정작 내가 무엇을 원하는지 말할 타이밍을 놓치고, 나중에 혼자 서운해집니다.'
+  },
+  '병': {
+    title: '온도를 나누는 태양',
+    light: '표정과 말에 온도가 있는 사람입니다. 기쁨을 크게 표현하고, 그 에너지로 주변을 밝히는 힘이 있습니다. 사람들은 이 사람 곁에서 마음이 조금 풀립니다.',
+    shadow: '그 밝음이 요즘은 스스로를 과열시키고 있을 수 있습니다. 기대에 부응해야 한다는 마음이 커지면 쉬는 순간에도 마음이 켜져 있고, 밤이 되면 낮의 말과 표정을 하나씩 되감습니다.'
+  },
+  '정': {
+    title: '한곳을 비추는 촛불',
+    light: '한 사람, 한 가지에 마음을 깊이 쏟는 사람입니다. 표면이 아니라 그 안의 결을 보는 직관이 있어, 남들이 놓치는 것을 먼저 알아챕니다.',
+    shadow: '그 섬세함이 요즘은 예민함으로 남아 있을 수 있습니다. 작은 말 한마디가 오래 타들어가고, 상대는 이미 잊은 일을 혼자 오래 정리하고 있습니다.'
+  },
+  '무': {
+    title: '자리를 지키는 산',
+    light: '흔들리지 않는 중심이 있는 사람입니다. 맡은 일을 끝까지 책임지고, 사람들이 이 사람 곁에서 안심합니다. 위기에서 가장 믿음직한 자리에 서는 유형입니다.',
+    shadow: '그 안정이 요즘은 감정을 삼키는 방식으로 작동하고 있을 수 있습니다. 힘들다는 말을 하면 분위기가 무거워질까 봐 참고, 참은 것이 몸의 무거움과 무기력으로 돌아옵니다.'
+  },
+  '기': {
+    title: '사람을 키우는 밭',
+    light: '사람과 일을 실제로 굴러가게 만드는 사람입니다. 돌보고 조율하는 감각이 있어, 말로만 하는 사람들 사이에서 유독 쓸모 있는 역할을 맡습니다.',
+    shadow: '그 돌봄이 요즘은 나를 뒤로 미루는 방식으로 흘러가고 있을 수 있습니다. 남의 일은 챙기면서 내 컨디션은 마지막 순서가 되고, 경계가 흐려져 부탁을 거절하지 못합니다.'
+  },
+  '경': {
+    title: '결단하는 칼',
+    light: '결단이 빠르고 기준이 분명한 사람입니다. 복잡한 상황에서 핵심을 잘라내고 앞으로 나아가는 힘이 있어, 일이 정체될 때 이 사람이 필요해집니다.',
+    shadow: '그 결단이 요즘은 자기 채찍으로 돌아서고 있을 수 있습니다. “이 정도면 됐다”가 잘 안 되고, 실수 하나를 오래 곱씹으며 스스로에게 가장 엄한 심판이 됩니다.'
+  },
+  '신': {
+    title: '빛을 다듬는 보석',
+    light: '정밀함과 미감이 있는 사람입니다. 디테일을 알아보고, 기준에 맞춰 끝까지 다듬는 힘이 있어 결과물의 완성도가 다릅니다.',
+    shadow: '그 기준이 요즘은 시작을 막는 문턱이 되고 있을 수 있습니다. “이 정도로는 안 돼”라는 판단이 먼저 와서 첫 문장을 못 쓰고, 남과 나를 계속 견주게 됩니다.'
+  },
+  '임': {
+    title: '깊이 흐르는 큰 물',
+    light: '생각이 넓고 깊은 사람입니다. 하나를 보면 연결된 다섯을 보고, 큰 흐름을 읽는 힘이 있어 남들이 답답해하는 지점에서 길을 찾아냅니다.',
+    shadow: '그 깊이가 요즘은 헤어 나오기 어려운 생각의 바다가 되고 있을 수 있습니다. 결론 없이 같은 자리를 도는 사고가 길어지고, 결정해야 할 순간에 물속으로 더 들어갑니다.'
+  },
+  '계': {
+    title: '마음을 적시는 이슬비',
+    light: '말하지 않아도 마음을 읽는 사람입니다. 공감의 폭이 넓고, 상대가 미처 말로 꺼내지 않은 것까지 알아채는 힘이 있습니다.',
+    shadow: '그 공감이 요즘은 남의 감정을 내 몸에 담는 방식으로 작동하고 있을 수 있습니다. 싫다는 말을 삼키고, 나중에 혼자 그 감정의 무게를 내려놓지 못합니다.'
+  }
+};
+
+/* ---------------------------------------------------------
+   B. 오행 과다 · 부족
+   --------------------------------------------------------- */
+var EL_OVER = {
+  '목': { t: '벌이는 많은데 거두는 게 적은 상태',
+    b: '목(木)은 뻗어 나가는 힘입니다. 이 기운이 넘치면 새 일을 자꾸 벌이고, 여러 개를 동시에 시작하지만 마무리에서 힘이 빠집니다. 마음 한쪽에는 늘 “더 해야 한다”는 조바심이 있고, 몸은 이미 지쳐 있습니다.' },
+  '화': { t: '불은 큰데 물이 따라오지 못하는 상태',
+    b: '화(火)는 밖으로 타오르는 힘입니다. 이 기운이 넘치면 감정의 온도가 빠르게 오르고, 생각이 꼬리를 물고 이어집니다. 밤에 머리가 꺼지지 않아 잠드는 데 오래 걸리고, 낮의 작은 실수가 새벽에 크게 되살아납니다.' },
+  '토': { t: '걱정이 쌓이는데 흘려보낼 곳이 없는 상태',
+    b: '토(土)는 담아 두는 힘입니다. 이 기운이 넘치면 책임감이 커지는 대신 생각이 잘 빠져나가지 못합니다. “만약에”로 시작하는 걱정이 하루를 덮고, 몸도 무겁고 잘 소화되지 않습니다.' },
+  '금': { t: '기준은 높은데 여유가 없는 상태',
+    b: '금(金)은 잘라내고 정리하는 힘입니다. 이 기운이 넘치면 옳고 그름이 선명해지는 대신, 나와 남에게 적용되는 기준이 지나치게 엄격해집니다. 실수 하나가 “내가 부족하다”는 결론으로 곧장 이어집니다.' },
+  '수': { t: '생각은 깊은데 행동으로 나오지 못하는 상태',
+    b: '수(水)는 스며들고 흐르는 힘입니다. 이 기운이 넘치면 이해는 깊어지지만 결정과 행동이 늦어집니다. 머릿속에서는 이미 여러 번 해봤는데, 현실에서는 아직 아무것도 시작하지 않은 상태가 오래갑니다.' }
+};
+
+var EL_UNDER = {
+  '목': { t: '시작의 첫걸음이 무거운 상태',
+    b: '목(木)이 모자라면 마음은 있는데 첫 단추를 못 끼웁니다. 결정을 남에게 넘기고 “때가 되면 하지”라며 미루는 사이 기회가 지나갑니다. 하고 싶은 것이 무엇인지 스스로에게 묻지 않게 됩니다.' },
+  '화': { t: '기쁨과 표현의 통로가 좁은 상태',
+    b: '화(火)가 모자라면 좋은 일에도 마음이 잘 달아오르지 않습니다. 표현하지 않아 오해를 사고, 성취해도 성취한 느낌이 오래 남지 않습니다. 몸은 움직이는데 마음에 온기가 없는 상태입니다.' },
+  '토': { t: '중심과 리듬이 흔들리는 상태',
+    b: '토(土)가 모자라면 하루의 중심이 잘 잡히지 않습니다. 식사·수면·일과의 경계가 무너지고, 그 위에서 불안이 자랍니다. 무엇을 해도 붙잡는 감각이 없어 마음이 떠 있는 느낌이 듭니다.' },
+  '금': { t: '끝맺음과 선 긋기가 어려운 상태',
+    b: '금(金)이 모자라면 시작한 일을 매듭짓지 못하고, 사람에게 “여기까지”라고 말하지 못합니다. 부탁을 거절하지 못해 일이 계속 밀려들고, 정작 내 일은 미완성으로 남습니다.' },
+  '수': { t: '쉬어도 쉬어지지 않는 상태',
+    b: '수(水)가 모자라면 회복의 힘이 약해집니다. 잠을 자도 개운하지 않고, 쉬는 시간에도 머리가 돌아갑니다. 열은 계속 나는데 열을 식힐 물이 없는 상태입니다.' }
+};
+
+var COMBOS = {
+  '목>화': '시작은 벌리는데 기쁨과 표현이 따라오지 않아, 성취해도 성취한 느낌이 잘 남지 않는 구조입니다.',
+  '목>토': '밀어붙이는 힘은 있는데 중심을 잡아 주는 생활 리듬이 없어, 속도는 빠른데 몸이 먼저 지칩니다.',
+  '목>금': '벌이고 키우는 데는 강한데 끝맺고 정리하는 힘이 약해, 미완성인 일들이 마음에 계속 쌓입니다.',
+  '목>수': '앞으로 나아가려는 힘에 비해 회복과 사색의 시간이 부족해, 쉬지 않고 달리다 갑자기 멈춥니다.',
+  '화>목': '열정과 표현은 뜨거운데 그것을 지탱할 방향과 뿌리가 얇아, 의욕이 시작과 동시에 소진되기 쉽습니다.',
+  '화>토': '감정의 온도는 높은데 그것을 담아 둘 그릇이 얇아, 관계와 일상에서 쉽게 흔들립니다.',
+  '화>금': '표현이 앞서고 마무리와 기준이 약해, 말은 잘 나오는데 정리된 결론 없이 감정만 남기 쉽습니다.',
+  '화>수': '불은 크고 물은 적습니다. 낮에는 의욕이 넘치고 밤에는 걱정이 깨어 있는, 전형적인 과열형입니다.',
+  '토>목': '중심과 책임감은 두터운데 새로 시작하는 힘이 약해, 하던 일을 놓지 못하고 제자리에서 지칩니다.',
+  '토>화': '걱정과 책임은 많은데 기쁨과 표현의 통로가 좁아, 애쓴 만큼의 보상을 스스로 느끼지 못합니다.',
+  '토>금': '돌보는 마음은 넓은데 끝맺고 선을 긋는 힘이 약해, 남의 일을 떠안고 정작 내 일은 미완성으로 남습니다.',
+  '토>수': '생각과 걱정이 흙처럼 쌓이는데 흘려보내는 힘이 없어, 머릿속이 늘 무겁고 몸도 따라 무겁습니다.',
+  '금>목': '기준과 결단은 칼같은데 새로 시작하는 유연함이 적어, 스스로에게도 남에게도 여유가 없어집니다.',
+  '금>화': '통제와 완벽을 향한 힘은 강한데 따뜻하게 표현하는 통로가 좁아, 애정이 전달되지 않고 오해를 삽니다.',
+  '금>토': '성취의 기준은 높은데 그것을 받쳐 줄 생활 리듬이 약해, 성과는 내는데 몸이 버티지 못합니다.',
+  '금>수': '끝까지 해내는 힘에 비해 쉬고 흘려보내는 힘이 부족해, 성취 직후에 공허함이 찾아옵니다.',
+  '수>목': '생각과 감정의 바다가 깊은데 그것을 행동으로 꺼내는 힘이 약해, 마음속에서만 모든 일이 일어납니다.',
+  '수>화': '감정에 잠기는 힘은 큰데 밖으로 표현하고 데우는 힘이 약해, 속은 뜨거운데 겉은 무기력해 보입니다.',
+  '수>토': '생각은 깊고 많은데 그것을 붙잡아 줄 생활의 중심이 약해, 감정을 따라 하루가 흔들립니다.',
+  '수>금': '사색은 깊은데 결론을 내리고 선을 긋는 힘이 약해, 결정을 미루는 사이 선택지가 마음을 잠식합니다.'
+};
+
+/* ---------------------------------------------------------
+   C. 고민 영역
+   --------------------------------------------------------- */
+var CONCERNS = {
+  anxiety: {
+    label: '불안·초조',
+    sub: '가슴이 내려앉고 생각이 꼬리를 무는 느낌',
+    mech: '불안은 위협의 크기보다 “내가 통제할 수 없다”는 느낌에서 훨씬 크게 자랍니다. 심리학에서는 이를 불확실성 불내성이라고 부르는데, 걱정이 많은 사람은 불확실한 상태를 견디지 못해 “확실해질 때까지 더 생각하기”로 대응합니다. 문제는 그 더 생각하기가 불안을 낮추지 못하고 잠깐 숨을 돌리게 해 줄 뿐이라는 점입니다. 그래서 확인해도 확신이 서지 않고, 확신이 안 서니 또 확인하게 됩니다.',
+    signs: ['자려고 누우면 그때부터 생각이 시작된다', '일어나지 않은 일을 미리 시나리오로 만들어 본다', '확인했는데도 “혹시 몰라” 다시 확인한다', '몸은 긴장인데 이유를 대라면 잘 모르겠다'],
+    cbtQ: [
+      '지금 걱정하는 일이 실제로 일어날 확률을 0~100%로 적어 보면 몇 %인가요? 그 근거는 사실인가요, 느낌인가요?',
+      '그 일이 정말 일어난다면, 나는 실제로 무엇을 할 수 있나요? 그중 지금 1분 안에 준비할 수 있는 것은 어디까지인가요?'
+    ],
+    cbtWhy: '첫 질문은 걱정과 사실을 분리하고, 둘째 질문은 통제 가능한 영역을 찾게 합니다. 불안은 통제감이 돌아올 때 가장 빠르게 줄어듭니다.',
+    distort: '예언적 사고 — 아직 일어나지 않은 일을 이미 정해진 사실처럼 말하는 것',
+    alt: '“모르는 채로 있는 게 위험한 게 아니라, 모르는 채로 결정을 미루는 게 나를 지치게 한다. 오늘은 70%의 확신으로 정하고, 나머지 30%는 결과를 보고 조정하면 된다.”',
+    defuse: '“지금 ‘큰일 날 거야’라는 생각이 지나가고 있다.”',
+    defuseHow: '생각을 밀어내려 하지 말고, 문장 앞에 “~라는 생각이 지나가고 있다”를 붙여 소리 내어 세 번 말해 보세요. 생각이 사실에서 사건으로 한 칸 물러납니다.',
+    value: '편안함이 아니라, 중요한 것을 놓치지 않고 살아가는 것. 불안이 알려 주는 것은 대개 “이건 나에게 중요하다”는 신호입니다.',
+    tiny: '오늘 밤 10분만, 걱정 목록을 종이에 다 적고 그 옆에 “내가 통제할 수 있음 / 없음”을 표시합니다. 통제할 수 있는 것 하나에만 내일 첫 단계를 적어 둡니다.',
+    tinyWhy: '머릿속 반추를 종이로 꺼내면 작업 기억의 부담이 줄고, 통제 가능성 판단이 쉬워집니다. 걱정을 “쓰는” 방식은 불안 감소에 도움이 된다는 연구가 반복적으로 보고되었습니다(Pennebaker, 1997).',
+    body: 'breath478',
+    bodyWhy: '지금 몸이 각성 상태라면, 생각을 정리하기 전에 몸을 먼저 내려야 합니다. 몸이 내려가면 생각의 속도도 같이 떨어집니다.',
+    cycle: '생각이 앞서간다 → 확인하고 싶다 → 확인해도 확신이 안 선다 → 더 생각한다.',
+    quote: '불안은 성격이 아니라, 통제감이 비어 있다는 신호입니다.'
+  },
+  relation: {
+    label: '대인관계·눈치',
+    sub: '사람을 만나고 나면 녹초가 되는 느낌',
+    mech: '사람 사이에서 유독 피곤해지는 데는 이유가 있습니다. 거절에 민감한 사람은 상대의 무표정이나 짧은 답장 같은 중립적인 신호를 “나에 대한 부정”으로 먼저 읽습니다. 그러면 표정을 살피고, 말을 고르고, 말한 뒤에 되감습니다. 이 세 가지가 동시에 돌아가니 만나고 나서 녹초가 되는 것이 당연합니다. 그런데 상대는 대개 아무 생각도 하지 않았습니다.',
+    signs: ['답장이 늦으면 이유를 여러 개 만들어 본다', '모임에서 돌아오면 대화를 장면별로 되감는다', '싫다는 말을 삼키고 나중에 혼자 화가 난다', '“내가 뭘 잘못했나”를 먼저 찾는다'],
+    cbtQ: [
+      '그 말이나 표정을, 나와 아무 이해관계 없는 세 번째 사람이 봤다면 어떻게 해석했을까요?',
+      '지금 나는 상대의 머릿속을 읽고 있나요, 아니면 상대가 실제로 말한 것을 듣고 있나요?'
+    ],
+    cbtWhy: '첫 질문은 해석의 대안을 만들고, 둘째 질문은 추측과 사실을 갈라놓습니다. 눈치의 정체는 대부분 “상대 머릿속을 읽고 있다”는 착각입니다.',
+    distort: '독심술 — 근거 없이 상대의 마음을 이미 확정해 버리는 것',
+    alt: '“상대의 무표정은 대개 나에 대한 평가가 아니라 그 사람의 피로다. 나는 지금 확인하지 않고 추측하고 있다. 추측은 상대에게 물어보기 전까지는 내 이야기일 뿐이다.”',
+    defuse: '“또 눈치를 보고 있구나, 라는 생각이 올라왔다. 이 생각은 나를 지키려는 오래된 경비병이다.”',
+    defuseHow: '경비병을 쫓아내려 하지 말고 “수고했어, 이제 내가 볼게”라고 말해 보세요. 경계심을 없애는 것이 목표가 아니라, 경계심과 나를 분리하는 것이 목표입니다.',
+    value: '모두에게 좋은 사람이 되는 것이 아니라, 중요한 사람에게는 솔직한 사람이 되는 것.',
+    tiny: '오늘 한 번, “저는 이렇게 생각해요”로 시작하는 문장을 하나 말해 봅니다. 동의를 구하지 않는 1인칭 문장이면 충분합니다.',
+    tinyWhy: '회피를 조금씩 줄이는 노출은 사회적 불안에서 가장 효과가 잘 확인된 방법입니다. 큰 모임이 아니라 문장 하나부터 시작하는 것이 오래갑니다.',
+    body: 'ground',
+    bodyWhy: '사람을 만나기 직전, 주의가 내 안의 심사에만 쏠려 있을 때 감각으로 밖을 열어 주면 대화에 쓸 주의가 생깁니다.',
+    cycle: '표정을 읽는다 → 내가 뭘 잘못했나 찾는다 → 말을 줄인다 → 상대도 조심한다 → 더 확인할 게 생긴다.',
+    quote: '눈치는 배려의 과열입니다. 끄는 것이 아니라 온도를 낮추는 연습이 필요합니다.'
+  },
+  burnout: {
+    label: '무기력·번아웃',
+    sub: '해야 할 건 많은데 몸이 움직이지 않는 느낌',
+    mech: '무기력은 의지가 약해서 오는 게 아닙니다. 오래 긴장한 몸이 보상 회로를 닫아 버리면, 좋아하던 일에서도 기대가 나오지 않습니다. 이때 “의욕이 생기면 하겠다”고 기다리면 기다릴수록 더 굳습니다. 행동활성화 연구가 보여 준 것은 반대 방향입니다. 기분이 좋아져서 움직이는 것이 아니라, 아주 작게 움직여서 기분이 따라온다는 것입니다.',
+    signs: ['해야 할 일이 많은데 오히려 아무것도 못 한다', '쉬어도 쉰 것 같지 않다', '전에는 재미있던 것도 귀찮다', '하루가 끝나면 “오늘 뭐 했지” 싶다'],
+    cbtQ: [
+      '“아무것도 하기 싫다”는 생각은 사실인가요, 아니면 “해야 할 것이 너무 커서 시작이 안 된다”는 신호인가요?',
+      '오늘 할 수 있는 가장 작은 단위는 무엇인가요? 설거지 하나, 신발 신고 현관까지, 그것도 괜찮습니다.'
+    ],
+    cbtWhy: '첫 질문은 “의욕 부족”이라는 결론을 “과제가 너무 크다”는 문제로 바꿔 줍니다. 문제가 작아지면 시작할 수 있습니다.',
+    distort: '과잉일반화 — “항상”, “아무것도” 같은 말로 하루 전체를 결론 내리는 것',
+    alt: '“의욕이 생기면 움직이는 게 아니라, 움직이면 의욕이 따라온다. 오늘은 2분만 한다. 2분 뒤에 그만둬도 오늘은 실패가 아니다.”',
+    defuse: '“나는 아무것도 못하는 사람이라는 생각이 지금 나를 덮고 있다. 이 생각은 지금의 피로가 만든 해석이다.”',
+    defuseHow: '이 문장을 적어 두고, 문장 옆에 “피로 8/10의 해석”처럼 지금 상태를 메모해 보세요. 해석에는 조건이 붙어 있다는 것이 보입니다.',
+    value: '성과를 내는 것이 아니라, 내가 중요하게 여기는 사람과 일에 조금이라도 닿아 있는 것.',
+    tiny: '2분 규칙: 하기 싫은 일 하나를 타이머 2분으로 시작합니다. 2분이 지나 그만둬도 “했다”고 기록합니다.',
+    tinyWhy: '행동활성화는 우울에서 약물·인지치료와 대등한 효과가 보고된 접근입니다(Dimidjian et al., 2006). 핵심은 기분이 아니라 행동을 먼저 배치하는 것입니다.',
+    body: 'physio',
+    bodyWhy: '번아웃 상태의 몸은 얕은 호흡과 만성 각성이 겹쳐 있습니다. 30초 호흡으로 각성을 한 단계 내리면, 그 뒤의 2분이 조금 쉬워집니다.',
+    cycle: '해야 할 게 크게 보인다 → 시작이 안 된다 → 하루가 밀린다 → 자책한다 → 더 무거워진다.',
+    quote: '번아웃은 게으름이 아니라, 오래 쓴 근육이 굳은 상태입니다.'
+  },
+  decision: {
+    label: '결정·진로 고민',
+    sub: '머리로는 아는데 결정이 안 되는 느낌',
+    mech: '결정을 못 하는 이유는 정보가 부족해서가 아닙니다. 사람은 같은 크기의 이득보다 손실을 약 두 배 크게 느끼도록 되어 있어서, 어떤 선택을 해도 “잃는 것”이 먼저 보입니다. 그래서 더 알아보고, 더 비교하고, 결정을 미룹니다. 그런데 미루는 동안에도 그 결정은 계속 마음을 쓰게 합니다. 결정의 피로는 고민한 시간이 아니라 미룬 시간에서 옵니다.',
+    signs: ['같은 걸 여러 번 검색해서 비교한다', '결정을 미루다 마감이 다가와서야 정한다', '고른 뒤에도 다른 선택을 계속 떠올린다', '“잘못되면 어쩌지”가 먼저 나온다'],
+    cbtQ: [
+      '이 결정은 되돌릴 수 있나요? 되돌릴 수 있다면, 왜 이렇게 오래 고민하고 있나요?',
+      '5년 뒤의 내가 오늘을 돌아본다면, 지금의 나에게 뭐라고 말할까요?'
+    ],
+    cbtWhy: '첫 질문은 되돌릴 수 있는 결정에 과도한 에너지를 쓰고 있는지 보게 하고, 둘째는 지금의 두려움을 시간 축 위에 놓습니다.',
+    distort: '재앙화 — 최악의 결과만 그리고 그것을 유일한 결말로 보는 것',
+    alt: '“완벽한 선택은 없다. 나는 최선의 선택을 하는 사람이 아니라, 고른 것을 좋게 만드는 사람이 될 수 있다. 지금 필요한 건 확신이 아니라 다음 한 걸음이다.”',
+    defuse: '“내 인생을 망칠 수도 있다는 생각이 지나가고 있다. 이 생각은 손실을 크게 부풀리는 오래된 습관이다.”',
+    defuseHow: '결정 앞에서 떠오르는 문장을 소리 내어 읽고, 그 뒤에 “고마워, 하지만 지금은 고르겠어”를 붙여 보세요. 생각을 존중하되 결정권은 내게 남깁니다.',
+    value: '실수하지 않는 것이 아니라, 내가 중요하게 여기는 방향으로 움직이고 있는 것.',
+    tiny: '오늘 저녁 9시까지 A와 B 중 하나를 고르고, 고른 쪽의 첫 행동을 15분 합니다. “만약 9시가 되면, 나는 하나를 고르고 15분 한다.”',
+    tinyWhy: '“만약 ~하면, 나는 ~한다” 형식의 실행 의도는 목표 달성률을 높이는 효과가 메타분석에서 반복 확인되었습니다(Gollwitzer & Sheeran, 2006). 결심을 의지가 아니라 시간표에 맡기는 방식입니다.',
+    body: 'walk',
+    bodyWhy: '같은 자리에 앉아 같은 생각을 반복하면 고리가 강해집니다. 몸을 다른 공간으로 옮기면 사고의 맥락이 바뀝니다.',
+    cycle: '비교한다 → 손실이 보인다 → 미룬다 → 시간이 줄어든다 → 더 급하게 비교한다.',
+    quote: '결정의 피로는 고민한 시간이 아니라 미룬 시간에서 옵니다.'
+  },
+  esteem: {
+    label: '자존감·자기비판',
+    sub: '나에게만 유독 엄해지는 느낌',
+    mech: '자기비판이 심한 사람은 대개 실수를 허용하지 않는 환경에서 그 방식을 배웠습니다. 스스로에게 엄격한 것이 나를 게으르지 않게 해 준다고 믿지만, 실제로 자기비판이 만드는 것은 회피와 지연입니다. “이 정도로는 안 되니까 시작도 하지 않는” 쪽으로 흘러갑니다. 반대로 자기연민은 자신을 봐주는 것이 아니라, 실수한 뒤에도 다시 움직일 수 있게 해 주는 힘입니다.',
+    signs: ['칭찬을 받아도 “그건 운이었다”로 넘긴다', '실수 하나를 며칠 곱씹는다', '남과 자꾸 비교한다', '잘한 일은 기억나지 않고 못한 일은 정확히 기억난다'],
+    cbtQ: [
+      '지금 나에게 하는 말을, 가장 소중한 친구가 같은 처지라면 그대로 해 줄 수 있나요?',
+      '이 판단의 근거 중에서 사실은 몇 개이고, 해석은 몇 개인가요?'
+    ],
+    cbtWhy: '첫 질문은 자기비판의 언어를 그대로 비추고, 둘째는 판단의 근거를 사실과 해석으로 나눕니다. 자기비판은 대개 해석을 사실로 취급할 때 힘을 얻습니다.',
+    distort: '흑백논리 — “잘했거나 못했거나” 둘로만 나누는 것',
+    alt: '“실수는 내 가치의 증거가 아니라, 내가 시도했다는 증거다. 나는 지금 잘하고 있는 중간 상태일 수 있다.”',
+    defuse: '“나는 부족해, 라는 문장이 또 나타났다. 문장을 붙잡지 않고 옆에 두고 본다.”',
+    defuseHow: '그 문장을 종이에 적어 책상 반대편에 놓고 1분간 바라보세요. 문장이 나와 같은 자리에 있지 않다는 것이 몸으로 느껴집니다.',
+    value: '완벽해지는 것이 아니라, 나에게도 남에게도 정직하고 다정한 사람이 되는 것.',
+    tiny: '자기연민 3문장을 오늘 한 번, 소리 내어: ① “지금 나는 힘들다.” ② “누구라도 이 자리에서는 힘들다.” ③ “나에게 필요한 말은 무엇일까.”',
+    tinyWhy: '자기연민 훈련은 우울·불안을 낮추는 데 중간 크기의 효과가 보고되었습니다(Ferrari et al., 2019). 자기비판을 이기려 하기보다 다른 목소리를 하나 더 넣는 방식이 오래갑니다.',
+    body: 'compassion',
+    bodyWhy: '자기비판이 올라올 때 몸은 이미 굳어 있습니다. 손을 가슴에 두고 호흡을 늘리면, 말보다 먼저 몸이 안전 신호를 받습니다.',
+    cycle: '실수가 보인다 → “역시 나”로 결론 → 시도가 줄어든다 → 증거가 쌓이지 않는다 → 결론이 굳는다.',
+    quote: '자기비판은 동기부여가 아니라, 회피를 만드는 가장 조용한 방법입니다.'
+  }
+};
+
+var CONCERN_ORDER = ['anxiety', 'relation', 'burnout', 'decision', 'esteem'];
+
+/* ---------------------------------------------------------
+   D. 몸의 기법
+   --------------------------------------------------------- */
+var BODIES = {
+  breath478: {
+    name: '4-7-8 호흡', time: '1분 16초', level: 'mid', levelText: '보통',
+    lead: '날숨을 들숨보다 길게 만드는 것이 핵심입니다. 길어진 날숨은 미주신경을 통해 심장을 천천히 뛰게 합니다.',
+    steps: [
+      '코로 조용히 <b>4초</b> 들이마십니다. 어깨가 아니라 배가 먼저 부풀도록.',
+      '<b>7초</b> 멈춥니다. 힘들면 4초로 줄여도 됩니다. 억지로 참지 마세요.',
+      '입으로 <b>8초</b> 천천히 내쉽니다. “후—” 소리를 내도 좋습니다.',
+      '4회 반복합니다. 어지러우면 즉시 멈추고 평소 호흡으로 돌아옵니다.'
+    ],
+    ev: '느린 호흡(분당 6회 안팎)이 부교감 신경을 활성화하고 심박변이도를 높인다는 체계적 문헌고찰이 있습니다(Zaccaro et al., 2018, Frontiers in Human Neuroscience). 다만 4-7-8이라는 특정 조합만의 효과를 검증한 임상시험은 아직 적습니다. 핵심은 “긴 날숨”입니다.'
+  },
+  physio: {
+    name: '생리적 한숨', time: '30초', level: 'high', levelText: '높음',
+    lead: '폐를 두 번에 나눠 채운 뒤 길게 비우는 방식입니다. 하품과 같은 몸의 자연스러운 이완 반응을 끌어다 씁니다.',
+    steps: [
+      '코로 짧게 들이마시고, 이어서 <b>한 번 더</b> 들이마셔 폐를 끝까지 채웁니다.',
+      '입으로 <b>길게 한 번에</b> 내쉽니다. 들이마신 시간의 두 배 이상.',
+      '3~5회 반복하고, 어깨를 한 번 툭 내려놓습니다.'
+    ],
+    ev: '2023년 무작위 대조 연구에서 5분간의 이 호흡이 마음챙김 명상보다 기분 개선과 호흡수 감소에 더 효과적이었습니다(Balban et al., 2023, Cell Reports Medicine). 몇 분 안에 몸의 각성을 낮추는 데 가장 근거가 분명한 방법 중 하나입니다.'
+  },
+  ground: {
+    name: '5-4-3-2-1 감각 그라운딩', time: '1분', level: 'low', levelText: '제한적',
+    lead: '머리가 지금 여기에서 멀어졌을 때, 주의를 몸 밖의 감각으로 되돌리는 방법입니다. 소리 내어 세는 것이 중요합니다.',
+    steps: [
+      '눈에 보이는 것 <b>5가지</b>를 소리 내어 세어 봅니다.',
+      '손에 닿는 감촉 <b>4가지</b> — 옷깃, 의자, 바닥, 손등.',
+      '들리는 소리 <b>3가지</b>.',
+      '맡을 수 있는 냄새 <b>2가지</b>. 없으면 공기의 온도로 대신합니다.',
+      '입안의 맛이나 혀의 감각 <b>1가지</b>.'
+    ],
+    ev: '외상·해리 대응 실무에서 널리 쓰이는 주의 전환 기법입니다. 주의를 외부 감각으로 옮기는 원리는 주의 통제 훈련과 맞닿아 있으나, 이 기법 자체를 검증한 대규모 임상시험은 부족합니다. “검증된 치료”라기보다 “지금 당장 쓸 수 있는 안전한 도구”로 이해해 주세요.'
+  },
+  walk: {
+    name: '10분 걷기', time: '10분', level: 'mid', levelText: '보통',
+    lead: '같은 자리에서 같은 생각을 반복할 때, 몸을 다른 공간으로 옮기면 사고의 고리가 물리적으로 끊깁니다.',
+    steps: [
+      '휴대폰은 주머니에 넣고, 목적지 없이 나갑니다.',
+      '<b>10분</b>을 걷습니다. 속도는 대화가 가능한 정도.',
+      '돌아와서, 걷는 동안 떠오른 생각 중 <b>하나만</b> 적어 둡니다.'
+    ],
+    ev: '가벼운 유산소 활동이 기분과 불안에 긍정적인 영향을 준다는 결과는 여러 메타분석에서 반복 확인되었습니다. “걸으면서 답이 나온다”기보다는, 생각의 고리를 끊고 몸의 상태를 바꾸는 용도로 쓰는 편이 정확합니다.'
+  },
+  compassion: {
+    name: '자기연민 3문장', time: '1분', level: 'mid', levelText: '보통',
+    lead: '자기비판을 끄려 애쓰는 대신, 같은 자리에 다른 말을 하나 더 넣는 연습입니다.',
+    steps: [
+      '한 손을 가슴에 둡니다. 손의 온도부터 느낍니다.',
+      '① <b>“지금 나는 힘들다.”</b> — 사실을 인정합니다.',
+      '② <b>“누구라도 이 자리에서는 힘들다.”</b> — 내 문제만이 아니라는 감각.',
+      '③ <b>“나에게 필요한 말은 무엇일까.”</b> — 친구에게 해 줄 말을 나에게.'
+    ],
+    ev: '자기연민 프로그램의 효과를 검토한 무작위 대조 연구 메타분석에서 우울·불안 감소와 중간 크기의 효과가 보고되었습니다(Ferrari et al., 2019, Mindfulness). 자기비판이 회피와 지연을 키운다는 관찰도 일관됩니다.'
+  }
+};
+
+/* ---------------------------------------------------------
+   E. 명리 참고 루틴 (부족 오행)
+   --------------------------------------------------------- */
+var REF = {
+  '목': { t: '부족한 목(木)을 채우는 참고 루틴', color: '초록·청록', place: '창가, 햇빛 드는 자리', time: '아침 5~7시', habit: '새싹 채소·신맛 나는 과일', avoid: '하루에 새 일 3개 벌이기' },
+  '화': { t: '부족한 화(火)를 채우는 참고 루틴', color: '붉은빛·코랄', place: '밝은 조명, 남향 자리', time: '낮 11~13시', habit: '햇빛 10분, 따뜻한 차', avoid: '늦은 밤까지 밝은 화면 보기' },
+  '토': { t: '부족한 토(土)를 채우는 참고 루틴', color: '노랑·황토', place: '식탁, 발이 바닥에 닿는 자리', time: '식사 시간 지키기', habit: '규칙적인 끼니, 따뜻한 죽', avoid: '끼니 거르고 커피로 버티기' },
+  '금': { t: '부족한 금(金)을 채우는 참고 루틴', color: '흰색·은회색', place: '정리된 책상, 문 닫히는 방', time: '저녁 17~19시', habit: '하루 끝 5분 정리, “안 할 일” 정하기', avoid: '거절 못 하고 부탁 다 받기' },
+  '수': { t: '부족한 수(水)를 채우는 참고 루틴', color: '검정·남색', place: '조용한 구석, 물소리', time: '밤 11시 이전 취침', habit: '물 충분히, 화면 끄고 10분', avoid: '누워서 걱정 정리하기' }
+};
+
+/* ---------------------------------------------------------
+   F. 오늘의 기운
+   --------------------------------------------------------- */
+var DAY_FLOW = {
+  same: '오늘은 나와 같은 기운의 날입니다. 힘은 실리지만 고집도 함께 실리니, 밀어붙일 곳 하나만 정하세요.',
+  feed: '오늘의 기운이 나를 채워 주는 날입니다. 미뤄 둔 시작을 꺼내기에 비교적 좋은 날입니다.',
+  drain: '오늘은 내 기운이 밖으로 새는 날입니다. 남을 챙기느라 비지 않도록, 내 몫을 먼저 챙기세요.',
+  press: '오늘은 압박이 들어오는 날입니다. 일을 늘리지 말고, 이미 있는 일의 순서만 정리하세요.',
+  control: '오늘은 내가 다스리는 날입니다. 정리와 결단, 미뤄 둔 통화에 쓰기 좋습니다.'
+};
+
+/* ---------------------------------------------------------
+   G. 참고 문헌
+   --------------------------------------------------------- */
+var SOURCES = [
+  ['Beck, A. T. (1976)', 'Cognitive Therapy and the Emotional Disorders. — 자동적 사고와 인지 삼각형의 원형.'],
+  ['Hofmann, S. G., et al. (2012)', 'The efficacy of cognitive behavioral therapy: A review of meta-analyses. Cognitive Therapy and Research, 36(5). — CBT의 효과에 대한 메타분석 종합.'],
+  ['Hayes, S. C., Strosahl, K. D., & Wilson, K. G. (2011)', 'Acceptance and Commitment Therapy (2nd ed.). — 탈융합과 가치 중심 행동.'],
+  ['A-Tjak, J. G. L., et al. (2015)', 'A meta-analysis of the efficacy of ACT for clinically relevant mental and physical health problems. Psychotherapy and Psychosomatics, 84(1).'],
+  ['Dimidjian, S., et al. (2006)', 'Randomized trial of behavioral activation, cognitive therapy, and antidepressant medication. Journal of Consulting and Clinical Psychology, 74(4).'],
+  ['Ekers, D., et al. (2014)', 'Behavioural activation for depression: an update of meta-analysis. PLoS ONE, 9(6).'],
+  ['Nolen-Hoeksema, S., Wisco, B. E., & Lyubomirsky, S. (2008)', 'Rethinking rumination. Perspectives on Psychological Science, 3(5). — 반추 사고가 우울·불안을 유지시키는 기제.'],
+  ['Dugas, M. J., et al. (1998)', 'Generalized anxiety disorder: A preliminary test of a conceptual model. Behaviour Research and Therapy, 36(2). — 불확실성 불내성.'],
+  ['Downey, G., & Feldman, S. I. (1996)', 'Implications of rejection sensitivity for intimate relationships. Journal of Personality and Social Psychology, 70(6).'],
+  ['Clark, D. M., & Wells, A. (1995)', 'A cognitive model of social phobia. — 사회적 상황에서의 자기 주의 집중.'],
+  ['Neff, K. D. (2003)', 'Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2).'],
+  ['Ferrari, M., et al. (2019)', 'Self-compassion interventions and psychosocial outcomes: A meta-analysis of RCTs. Mindfulness, 10.'],
+  ['Gollwitzer, P. M., & Sheeran, P. (2006)', 'Implementation intentions and goal achievement: A meta-analysis. Advances in Experimental Social Psychology, 38.'],
+  ['Zaccaro, A., et al. (2018)', 'How breath-control can change your life: A systematic review on psycho-physiological correlates of slow breathing. Frontiers in Human Neuroscience, 12.'],
+  ['Balban, M. Y., et al. (2023)', 'Brief structured respiration practices enhance mood and reduce physiological arousal. Cell Reports Medicine, 4(1).'],
+  ['Pennebaker, J. W. (1997)', 'Writing about emotional experiences as a therapeutic process. Psychological Science, 8(3).'],
+  ['Kahneman, D., & Tversky, A. (1979)', 'Prospect theory: An analysis of decision under risk. Econometrica, 47(2). — 손실 회피.'],
+  ['Maslach, C., & Leiter, M. P. (2016)', 'Understanding the burnout experience: recent research and its implications for psychiatry. World Psychiatry, 15(2).']
+];
+
+/* ---------------------------------------------------------
+   H. 상태 · 유틸
+   --------------------------------------------------------- */
+var state = { cal: 'solar', gender: 'n', concerns: [], mood: '' };
+var LAST = null;
+
+var toastTimer = null;
+function toast(msg) {
+  var el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { el.classList.remove('on'); }, 2600);
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function show(id) {
+  $$('.screen').forEach(function (s) { s.classList.remove('on'); });
+  $('#' + id).classList.add('on');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ---------------------------------------------------------
+   I. 폼 구성
+   --------------------------------------------------------- */
+function fillYears() {
+  var now = new Date().getFullYear();
+  var out = ['<option value="">년</option>'];
+  for (var y = now; y >= 1900; y--) out.push('<option value="' + y + '">' + y + '년</option>');
+  $('#fYear').innerHTML = out.join('');
+  var mo = ['<option value="">월</option>'];
+  for (var m = 1; m <= 12; m++) mo.push('<option value="' + m + '">' + m + '월</option>');
+  $('#fMonth').innerHTML = mo.join('');
+  fillDays();
+}
+
+function daysIn(y, m) {
+  if (!y || !m) return 31;
+  if (m === 2) return (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 29 : 28;
+  return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1];
+}
+
+function fillDays() {
+  var y = +$('#fYear').value, m = +$('#fMonth').value;
+  var prev = +$('#fDay').value || 0;
+  var max = daysIn(y, m);
+  if (state.cal === 'lunar' && y && m) {
+    var li = lunarMonthInfo(y, m, $('#fLeap').checked);
+    if (li) max = li.len;
+    else max = Math.min(max, 30);
+  }
+  var out = ['<option value="">일</option>'];
+  for (var d = 1; d <= max; d++) out.push('<option value="' + d + '">' + d + '일</option>');
+  $('#fDay').innerHTML = out.join('');
+  if (prev && prev <= max) $('#fDay').value = String(prev);
+  syncEmpty();
+}
+
+function syncEmpty() {
+  ['#fYear', '#fMonth', '#fDay'].forEach(function (sel) {
+    var el = $(sel);
+    el.classList.toggle('is-empty', !el.value);
+  });
+}
+
+function syncLeap() {
+  var row = $('#leapRow'), note = $('#leapNote');
+  var y = +$('#fYear').value, m = +$('#fMonth').value;
+  if (state.cal !== 'lunar' || !y) {
+    row.hidden = true; note.hidden = true; $('#fLeap').checked = false; syncBirthNote(); return;
+  }
+  var info = lunarYearInfo(y);
+  var has = info && info.leap;
+  var ok = has && info.leap === m;
+  row.hidden = !ok;
+  if (!ok) $('#fLeap').checked = false;
+  if (has && !ok) {
+    note.hidden = false;
+    note.textContent = '이 해의 음력에는 윤' + info.leap + '월이 있습니다. ' + info.leap + '월을 고르면 윤달을 체크할 수 있어요.';
+  } else {
+    note.hidden = true;
+  }
+  syncBirthNote();
+}
+
+function syncBirthNote() {
+  var note = $('#calNote');
+  if (state.cal === 'lunar') {
+    var y = +$('#fYear').value, m = +$('#fMonth').value;
+    var info = y ? lunarYearInfo(y) : null;
+    note.textContent = info && info.leap ? ('음력 · 윤' + info.leap + '월 있음') : '음력';
+  } else {
+    note.textContent = '양력';
+  }
+}
+
+function buildHours() {
+  var out = ['<option value="-1">모름 · 기억나지 않음</option>'];
+  for (var b = 0; b < 12; b++) {
+    out.push('<option value="' + b + '">' + HOUR_NAME[b] + ' · ' + HOUR_RANGE[b] + '</option>');
+  }
+  $('#fHour').innerHTML = out.join('');
+}
+
+function buildConcerns() {
+  $('#concernChips').innerHTML = CONCERN_ORDER.map(function (k) {
+    var c = CONCERNS[k];
+    return '<button type="button" class="chip" data-concern="' + k + '"><i class="dot"></i>' + c.label + '</button>';
+  }).join('');
+  $$('#concernChips .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var k = b.getAttribute('data-concern');
+      var i = state.concerns.indexOf(k);
+      if (i >= 0) {
+        state.concerns.splice(i, 1);
+      } else {
+        if (state.concerns.length >= 2) {
+          state.concerns.shift();
+          toast('두 개까지 볼 수 있어요. 먼저 고른 항목을 바꿨습니다.');
+        }
+        state.concerns.push(k);
+      }
+      renderConcernChips();
+    });
+  });
+  renderConcernChips();
+}
+
+function renderConcernChips() {
+  $$('#concernChips .chip').forEach(function (b) {
+    b.classList.toggle('on', state.concerns.indexOf(b.getAttribute('data-concern')) >= 0);
+  });
+  var h = $('#concernHint');
+  if (state.concerns.length === 0) h.textContent = '하나만 골라도 충분합니다. 두 개까지 함께 볼 수 있어요.';
+  else if (state.concerns.length === 1) h.textContent = '좋아요. 하나 더 겹치는 게 있으면 골라 주세요.';
+  else h.textContent = '두 영역을 함께 겹쳐서 보겠습니다.';
+}
+
+var MOODS = ['머리가 멈추질 않아요', '아무것도 하기 싫어요', '사람 만나는 게 무서워요', '결정을 못 하겠어요', '나는 왜 이럴까요'];
+function buildMoods() {
+  $('#moodChips').innerHTML = MOODS.map(function (m) {
+    return '<button type="button" class="chip mood" data-mood="' + esc(m) + '">' + esc(m) + '</button>';
+  }).join('');
+  $$('#moodChips .chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var on = b.classList.contains('on');
+      $$('#moodChips .chip').forEach(function (x) { x.classList.remove('on'); });
+      if (on) { $('#fMood').value = ''; }
+      else { b.classList.add('on'); $('#fMood').value = b.getAttribute('data-mood'); }
+    });
+  });
+}
+
+/* ---------------------------------------------------------
+   J. 분석
+   --------------------------------------------------------- */
+function tempoOf(el) {
+  return { '목': '빠르게', '화': '뜨겁게', '토': '무겁게', '금': '엄격하게', '수': '깊게' }[el] || '반복적으로';
+}
+
+function dayFlow(todayEl, myEl) {
+  if (!todayEl || !myEl) return DAY_FLOW.same;
+  if (todayEl === myEl) return DAY_FLOW.same;
+  if (SAENG[todayEl] === myEl) return DAY_FLOW.feed;
+  if (SAENG[myEl] === todayEl) return DAY_FLOW.drain;
+  if (GEUK[todayEl] === myEl) return DAY_FLOW.press;
+  if (GEUK[myEl] === todayEl) return DAY_FLOW.control;
+  return DAY_FLOW.same;
+}
+
+function render(payload) {
+  var res = payload.res;
+  var ctx = payload.ctx;
+  LAST = payload;
+
+  var who = ctx.name ? ctx.name + '님' : '당신';
+  var dm = res.dayMaster;
+  var DM = DAY_MASTER[dm];
+  var dmEl = res.dayMasterEl;
+  var st = res.stats;
+  var strong = st.strongest, weak = st.weakest;
+  var balanced = strong === weak || (st.pct[strong] - st.pct[weak]) < 4;
+  var close = !balanced && (st.pct[strong] - st.pct[st.second]) < 6;
+  var cPri = CONCERNS[ctx.concerns[0]];
+  var cSec = ctx.concerns[1] ? CONCERNS[ctx.concerns[1]] : null;
+
+  /* --- 헤더 --- */
+  var d = new Date();
+  $('#resTitle').innerHTML = who + '의 마음 명식';
+  $('#resMeta').textContent = res.solar.y + '년 ' + res.solar.m + '월 ' + res.solar.d + '일' +
+    (res.inputLunar ? ' (음력→양력)' : ' (양력)') +
+    (res.term ? ' · ' + res.term + ' 무렵' : '') +
+    (ctx.genderLabel ? ' · ' + ctx.genderLabel : '');
+
+  var tg = todayGanzi(d);
+  $('#todayLine').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() +
+    ' · 오늘은 ' + tg.stem + tg.branch + '일 — ' + dayFlow(tg.stemEl, dmEl);
+
+  /* --- 명식 --- */
+  var order = ['year', 'month', 'day', 'hour'];
+  var labels = { year: '년', month: '월', day: '일', hour: '시' };
+  $('#chartGrid').innerHTML = order.map(function (k) {
+    var p = res.pillars.filter(function (x) { return x.key === k; })[0];
+    if (!p || !p.stem) {
+      return '<div class="pil dim"><div class="pl">' + labels[k] + '주</div>' +
+        '<div class="st">—</div><div class="br">—</div></div>';
+    }
+    return '<div class="pil"><div class="pl">' + labels[k] + '주</div>' +
+      '<div class="st el-' + ELC[p.stemEl] + '">' + CHEON_H[STEM_IDX[p.stem]] +
+      '<small>' + p.stem + '</small></div>' +
+      '<div class="br el-' + ELC[p.branchEl] + '">' + JI_H[JI.indexOf(p.branch)] +
+      '<small>' + p.branch + '</small></div></div>';
+  }).join('');
+
+  $('#dmRow').innerHTML =
+    '<div class="dm-seal">' + CHEON_H[STEM_IDX[dm]] + '</div>' +
+    '<div class="dm-txt"><b>' + dm + ' ' + dmEl + ' · ' + DM.title + '</b>' +
+    '<span>일간(나의 중심) ' + dm + '(' + CHEON_H[STEM_IDX[dm]] + ') · ' + res.animal + '띠 · ' +
+    (res.hourBranch >= 0 ? HOUR_NAME[res.hourBranch] + '생' : '시주 모름') + '</span></div>';
+
+  /* --- 오행 바 --- */
+  $('#bars').innerHTML = ELEMS.map(function (e) {
+    var p = st.pct[e];
+    var cls = '';
+    if (!balanced && e === strong) cls = ' hi';
+    if (!balanced && e === weak) cls = ' lo';
+    return '<div class="bar-row' + cls + '">' +
+      '<div class="nm">' + e + '<i>' + EL_H[e] + '</i></div>' +
+      '<div class="track"><div class="fill" style="width:' + Math.max(p, 2) + '%;background:' +
+      ({ '목': '#4b7d55', '화': '#b4523e', '토': '#b08a3c', '금': '#6f7681', '수': '#3f5f8a' }[e]) + '"></div></div>' +
+      '<div class="pc">' + p + '%</div></div>';
+  }).join('');
+
+  if (balanced) {
+    $('#barFoot').innerHTML = '<b>다섯 기운이 비교적 고르게 있습니다.</b> ' +
+      '한쪽이 넘쳐서 생기는 습관보다, 지금 선택한 고민 영역의 심리 패턴을 먼저 보시면 됩니다.';
+  } else {
+    $('#barFoot').innerHTML = '<b>' + strong + '(' + EL_H[strong] + ')' + ' 과다 · ' + weak + '(' + EL_H[weak] + ') 부족.</b> ' +
+      '넘치는 기운은 습관이 되고, 모자란 기운은 공백이 됩니다. 아래 분석은 이 두 가지를 축으로 읽었습니다.' +
+      (close ? ' (' + strong + ' ' + st.pct[strong] + '% · ' + st.second + ' ' + st.pct[st.second] + '% — 두 기운이 비슷합니다)' : '');
+  }
+
+  /* --- 상담 본문 --- */
+  var paras = [];
+
+  if (ctx.mood) {
+    paras.push('<p class="para">' + who + '이 적어 주신 한 줄부터 두고 시작하겠습니다. “<span class="em">' + esc(ctx.mood) + '</span>” — 이 문장에 벌써 상담의 절반이 들어 있습니다. 지금 무엇이 힘든지 스스로 정확히 알고 있다는 뜻이니까요. 다만 아는 것과 견디는 것은 다른 일이라, 오늘은 아는 것을 조금 다루는 쪽으로 가 보겠습니다.</p>');
+  } else {
+    paras.push('<p class="para">' + who + ', 시작하기 전에 한 가지만 말씀드리겠습니다. 여기 적히는 내용은 ' + who + '을 규정하는 판정이 아니라, 지금의 ' + who + '을 조금 더 잘 이해하기 위한 가설입니다. 맞는 것만 가져가시고, 맞지 않으면 과감히 버리셔도 됩니다.</p>');
+  }
+
+  paras.push('<p class="para">' + who + '의 일간은 <strong>' + dm + '(' + CHEON_H[STEM_IDX[dm]] + ')</strong>, ' + dmEl + '입니다. ' +
+    DM.title + '의 기질로, ' + DM.light + ' 그리고 여기에 그림자가 따라옵니다. ' + DM.shadow + '</p>');
+
+  if (balanced) {
+    paras.push('<p class="para">오행을 보면 다섯 기운이 비교적 고르게 퍼져 있습니다. ' +
+      '이건 좋은 신호입니다. 다만 고르다는 것은 <strong>어느 쪽으로도 세게 밀어 주는 힘이 없다</strong>는 뜻이기도 합니다. ' +
+      '그래서 결정의 순간마다 스스로에게 근거를 만들어야 하고, 그 과정에서 피로가 쌓입니다.</p>');
+  } else {
+    paras.push('<p class="para">가장 강한 기운은 <strong>' + strong + '(' + EL_H[strong] + ') ' + st.pct[strong] + '%</strong>, 가장 적은 기운은 <strong>' + weak + '(' + EL_H[weak] + ') ' + st.pct[weak] + '%</strong>입니다. ' +
+      EL_OVER[strong].b + ' ' + EL_UNDER[weak].b + ' ' +
+      (COMBOS[strong + '>' + weak] || '') +
+      (close ? ' 다만 ' + strong + '와 ' + st.second + '가 비슷하게 높아, 한쪽만 넘친다기보다 두 기운이 함께 작동하고 있다고 보시는 편이 정확합니다.' : '') + '</p>');
+  }
+
+  paras.push('<p class="para">' + cPri.mech + '</p>');
+
+  paras.push('<p class="para">이 두 가지가 겹치면, 지금의 고민은 <strong>' + tempoOf(strong) + ' 반복되는 하나의 고리</strong>로 굴러갑니다. ' +
+    cPri.cycle + ' 이 고리에서 빠져나오는 방법은 “생각을 더 잘하기”가 아닙니다. 고리가 끊기는 지점을 하나 만드는 것입니다. ' +
+    '아래 세 가지 중, 지금 힘에 맞는 것 <strong>하나만</strong> 하셔도 됩니다. 셋 다 하라는 말은 하지 않겠습니다.</p>');
+
+  if (cSec) {
+    paras.push('<p class="para">' + cSec.label + '도 함께 골라 주셨으니 한 줄만 덧붙이겠습니다. ' + cSec.mech + '</p>');
+  }
+
+  $('#counsel').innerHTML =
+    '<div class="lead-line">' + esc(cPri.quote) + '</div>' + paras.join('');
+
+  /* --- 체크 --- */
+  var signs = cPri.signs.slice();
+  if (cSec) signs = signs.concat(cSec.signs.slice(0, 2));
+  $('#checks').innerHTML = signs.map(function (s) {
+    return '<button type="button" class="check"><span class="bx"></span><span class="tx">' + esc(s) + '</span></button>';
+  }).join('');
+  $$('#checks .check').forEach(function (b) {
+    b.addEventListener('click', function () { b.classList.toggle('on'); });
+  });
+
+  /* --- CBT --- */
+  $('#cbtBody').innerHTML =
+    '<div class="p-kicker">인지행동치료 · CBT</div>' +
+    '<h3 class="p-title">생각을 사실이 아니라<br>생각으로 보기</h3>' +
+    '<p class="p-sub">Beck의 인지모형 — 생각이 감정을 만들고, 감정이 행동을 만듭니다</p>' +
+    '<p class="p-body">같은 일을 겪어도 어떤 사람은 무너지고 어떤 사람은 견딥니다. 차이는 사건 자체보다 <b>그 순간 머리에 스친 문장</b>에 있습니다. 심리학은 이것을 자동적 사고라고 부릅니다. 자동적 사고는 너무 빨라서 사실처럼 느껴지지만, 검토해 보면 대개 근거가 얇습니다.</p>' +
+    '<div class="mini-h"><span class="num">1</span>자동적 사고 점검 질문</div>' +
+    '<div class="qbox"><div class="qk">질문 하나</div><p>' + esc(cPri.cbtQ[0]) + '</p></div>' +
+    '<div class="qbox"><div class="qk">질문 둘</div><p>' + esc(cPri.cbtQ[1]) + '</p></div>' +
+    '<p class="p-body" style="margin-top:11px">' + esc(cPri.cbtWhy) + '</p>' +
+    '<div class="mini-h"><span class="num">2</span>지금 힘을 쓰고 있는 사고 습관</div>' +
+    '<p class="p-body"><b>' + esc(cPri.distort) + '</b></p>' +
+    '<div class="mini-h"><span class="num">3</span>현실적 대안 사고</div>' +
+    '<div class="alt"><div class="ak">이렇게 바꿔 적어 보세요</div><p>' + esc(cPri.alt) + '</p></div>' +
+    '<p class="p-body" style="margin-top:11px">대안 사고는 긍정적인 말이 아닙니다. 원래 생각보다 <b>조금 더 정확한 문장</b>입니다. 정확해지면 감정의 크기도 따라 줄어듭니다.</p>' +
+    '<div class="ev"><div class="evk">근거 <span class="lvl high">높음</span></div>인지행동치료는 불안·우울·사회불안 등에서 효과가 반복 확인된 접근입니다. 여러 메타분석을 종합한 검토에서도 중간~큰 효과가 보고되었습니다(Hofmann et al., 2012).</div>';
+
+  /* --- ACT --- */
+  $('#actBody').innerHTML =
+    '<div class="p-kicker">수용전념치료 · ACT</div>' +
+    '<h3 class="p-title">생각을 없애지 않고,<br>한 걸음 옆에 두기</h3>' +
+    '<p class="p-sub">Hayes의 ACT — 통제 대신 수용, 회피 대신 가치</p>' +
+    '<p class="p-body">불안하거나 우울할 때 우리는 그 감정을 없애려 애씁니다. 그런데 감정을 밀어내는 힘은 대개 감정을 더 크게 만듭니다. ACT는 방향을 바꿉니다. 감정을 없애는 대신 <b>감정과 나 사이에 공간을 두고</b>, 그 공간에서 내가 중요하게 여기는 쪽으로 한 걸음 갑니다.</p>' +
+    '<div class="mini-h"><span class="num">1</span>탈융합 — 30초</div>' +
+    '<div class="qbox"><div class="qk">소리 내어 이렇게</div><p>' + esc(cPri.defuse) + '</p></div>' +
+    '<p class="p-body" style="margin-top:11px">' + esc(cPri.defuseHow) + '</p>' +
+    '<div class="mini-h"><span class="num">2</span>가치 확인</div>' +
+    '<p class="p-body">' + esc(cPri.value) + '</p>' +
+    '<p class="p-body">가치는 목표와 다릅니다. 목표는 이루면 끝나지만, 가치는 오늘 어떻게 살았는지로 계속 확인됩니다. 그래서 오늘 한 번 보여 줄 수 있습니다.</p>' +
+    '<div class="mini-h"><span class="num">3</span>가치로 가는 가장 작은 행동</div>' +
+    '<div class="alt"><div class="ak">오늘의 1가지</div><p>' + esc(cPri.tiny) + '</p></div>' +
+    '<p class="p-body" style="margin-top:11px">' + esc(cPri.tinyWhy) + '</p>' +
+    '<div class="ev"><div class="evk">근거 <span class="lvl high">높음</span></div>ACT는 불안·우울·만성 통증 등에서 효과가 확인되었고, 다른 치료와 비교한 메타분석에서 대등한 효과가 보고되었습니다(A-Tjak et al., 2015). 탈융합·가치 중심 행동이 그 핵심 기제입니다.</div>';
+
+  /* --- 몸 --- */
+  var B = BODIES[cPri.body];
+  var lvlCls = B.level === 'high' ? 'high' : (B.level === 'mid' ? 'mid' : 'low');
+  $('#bodyBody').innerHTML =
+    '<div class="p-kicker">신경과학 · 생리적 안정</div>' +
+    '<h3 class="p-title">' + B.name + '</h3>' +
+    '<p class="p-sub">' + B.time + ' · 지금 바로 따라 할 수 있습니다</p>' +
+    '<p class="p-body">' + B.lead + '</p>' +
+    '<p class="p-body" style="margin-top:-2px;color:var(--muted);font-size:12px">' + esc(cPri.bodyWhy) + '</p>' +
+    '<div class="mini-h"><span class="num">→</span>이렇게 하세요</div>' +
+    '<ol class="steps-n">' + B.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+    '<div class="ev"><div class="evk">근거 <span class="lvl ' + lvlCls + '">' + B.levelText + '</span></div>' + B.ev + '</div>';
+
+  /* --- 명리 참고 루틴 --- */
+  var refEl = balanced ? (st.sorted[4] || weak) : weak;
+  var R = REF[refEl];
+  $('#refCard').innerHTML =
+    '<div class="rh">구분 · 참고용</div>' +
+    '<div class="rt">' + R.t + '</div>' +
+    '<div class="ref-grid">' +
+    '<div class="ref-item"><span>색</span><b>' + R.color + '</b></div>' +
+    '<div class="ref-item"><span>자리</span><b>' + R.place + '</b></div>' +
+    '<div class="ref-item"><span>시간</span><b>' + R.time + '</b></div>' +
+    '<div class="ref-item"><span>작은 습관</span><b>' + R.habit + '</b></div>' +
+    '<div class="ref-item" style="grid-column:1/-1"><span>오늘은 피하기</span><b>' + R.avoid + '</b></div>' +
+    '</div>' +
+    '<p class="ref-note">이 항목은 검증된 치료가 아니라, 사주의 상징을 빌린 생활 습관 제안입니다. 위의 심리학 기법과 분리해서, 재미와 참고로만 받아 주세요.</p>';
+
+  /* --- 요약 카드 --- */
+  $('#sumCard').innerHTML =
+    '<div class="sk">오늘의 상담 요약</div>' +
+    '<h3>' + who + '의 오늘</h3>' +
+    '<p class="sm">' + d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + ' · ' + dm + ' ' + dmEl + ' · ' +
+    (balanced ? '오행 고른 편' : strong + ' 과다 / ' + weak + ' 부족') + '</p>' +
+    '<div class="row"><div class="rk">오늘의 한 문장</div><p>' + esc(cPri.quote) + '</p></div>' +
+    '<div class="row"><div class="rk">CBT 점검 질문</div><p>' + esc(cPri.cbtQ[1]) + '</p></div>' +
+    '<div class="row"><div class="rk">대안 사고</div><p>' + esc(cPri.alt) + '</p></div>' +
+    '<div class="row"><div class="rk">몸의 기법 · ' + B.name + ' (' + B.time + ')</div><p>' + B.lead + '</p></div>' +
+    '<div class="row"><div class="rk">오늘의 1가지 행동</div><p><b>' + esc(cPri.tiny) + '</b></p></div>' +
+    '<div class="foot">본 콘텐츠는 명리 기질 해석과 심리학 이론을 결합한 자기이해 도구이며, 의학적 진단·치료를 대신하지 않습니다.</div>';
+
+  /* --- 안내 --- */
+  $('#aboutCalc').innerHTML = '오늘의 명식은 생년월일' + (res.inputLunar ? '을 양력으로 바꾸고 ' : '과 ') +
+    '태어난 시각으로 만세력 방식(입춘·절기 기준)을 계산해 만들었습니다. 태어난 시간을 모르면 시주를 비우고 세 기둥으로 봅니다. ' +
+    '오행 비율은 천간을 1.0, 지지의 지장간을 정기·중기·여기로 나누어 가중했습니다.';
+
+  $('#srcList').innerHTML = SOURCES.map(function (s) {
+    return '<li><b>' + s[0] + '</b> ' + s[1] + '</li>';
+  }).join('');
+
+  /* 탭 초기화 */
+  $$('.ptab').forEach(function (t) { t.classList.toggle('on', t.getAttribute('data-pane') === 'cbt'); });
+  $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-cbt'); });
+
+  show('screen-result');
+}
+
+/* ---------------------------------------------------------
+   K. 제출
+   --------------------------------------------------------- */
+function analyze() {
+  var y = +$('#fYear').value, m = +$('#fMonth').value, d = +$('#fDay').value;
+  if (!y || !m || !d) {
+    toast('생년월일을 골라 주세요.');
+    $('#fYear').focus();
+    return;
+  }
+  if (state.concerns.length === 0) {
+    toast('지금 마음이 쓰이는 곳을 하나만 골라 주세요.');
+    $('#concernChips').scrollIntoView({ block: 'center' });
+    return;
+  }
+  var res = calcSaju({
+    y: y, m: m, d: d,
+    lunar: state.cal === 'lunar',
+    leap: state.cal === 'lunar' && $('#fLeap').checked,
+    hour: +$('#fHour').value
+  });
+  if (!res || res.error) {
+    toast('그 음력 날짜는 달력에 없습니다. 월·일을 다시 확인해 주세요.');
+    return;
+  }
+  var mood = ($('#fMood').value || '').trim();
+  var genderLabel = state.gender === 'f' ? '여성' : (state.gender === 'm' ? '남성' : '');
+  var payload = {
+    res: res,
+    ctx: {
+      name: ($('#fName').value || '').trim(),
+      concerns: state.concerns.slice(),
+      mood: mood,
+      genderLabel: genderLabel
+    }
+  };
+  render(payload);
+
+  var btn = $('#goBtn');
+  btn.blur();
+}
+
+/* ---------------------------------------------------------
+   L. 복사 · 공유
+   --------------------------------------------------------- */
+function summaryText() {
+  if (!LAST) return '';
+  var ctx = LAST.ctx, res = LAST.res;
+  var who = ctx.name ? ctx.name + '님' : '나';
+  var cPri = CONCERNS[ctx.concerns[0]];
+  var B = BODIES[cPri.body];
+  var d = new Date();
+  var lines = [];
+  lines.push('[7초 연구소 · 사주 심리 상담소]');
+  lines.push(d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + ' · ' + who);
+  lines.push('일간 ' + res.dayMaster + ' ' + res.dayMasterEl + ' · ' +
+    (res.stats.strongest === res.stats.weakest ? '오행 고른 편'
+      : res.stats.strongest + ' ' + res.stats.pct[res.stats.strongest] + '% / ' +
+        res.stats.weakest + ' ' + res.stats.pct[res.stats.weakest] + '%'));
+  lines.push('');
+  lines.push('· 한 줄: ' + cPri.quote);
+  lines.push('');
+  lines.push('[오늘의 처방 · CBT]');
+  lines.push('Q. ' + cPri.cbtQ[1]);
+  lines.push('→ ' + cPri.alt);
+  lines.push('');
+  lines.push('[몸의 기법] ' + B.name + ' (' + B.time + ')');
+  B.steps.forEach(function (s, i) { lines.push((i + 1) + '. ' + s.replace(/<[^>]+>/g, '')); });
+  lines.push('');
+  lines.push('[오늘의 1가지] ' + cPri.tiny);
+  lines.push('');
+  lines.push('※ 명리 기질 해석과 심리학 이론을 결합한 자기이해 도구입니다. 의학적 진단·치료를 대신하지 않습니다.');
+  return lines.join('\n');
+}
+
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text)['catch'](function () { return legacyCopy(text); });
+  }
+  return legacyCopy(text);
+}
+function legacyCopy(text) {
+  return new Promise(function (resolve, reject) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      if (ok) resolve(); else reject(new Error('copy-failed'));
+    } catch (e) { reject(e); }
+  });
+}
+
+/* ---------------------------------------------------------
+   M. 이벤트
+   --------------------------------------------------------- */
+function bind() {
+  $$('#calSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.cal = b.getAttribute('data-cal');
+      $$('#calSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      syncLeap();
+      fillDays();
+    });
+  });
+  $$('#genSeg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      state.gender = b.getAttribute('data-g');
+      $$('#genSeg button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    });
+  });
+  $('#fYear').addEventListener('change', function () { syncLeap(); fillDays(); syncEmpty(); });
+  $('#fMonth').addEventListener('change', function () { syncLeap(); fillDays(); syncEmpty(); });
+  $('#fDay').addEventListener('change', syncEmpty);
+  $('#fLeap').addEventListener('change', function () { fillDays(); syncBirthNote(); });
+  $('#fMood').addEventListener('input', function () {
+    $$('#moodChips .chip').forEach(function (x) {
+      x.classList.toggle('on', x.getAttribute('data-mood') === $('#fMood').value);
+    });
+  });
+  $('#goBtn').addEventListener('click', analyze);
+  $('#backBtn').addEventListener('click', function () { show('screen-home'); });
+  $('#againLink').addEventListener('click', function (e) {
+    e.preventDefault();
+    show('screen-home');
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+  $$('.ptab').forEach(function (t) {
+    t.addEventListener('click', function () {
+      var k = t.getAttribute('data-pane');
+      $$('.ptab').forEach(function (x) { x.classList.toggle('on', x === t); });
+      $$('.pane').forEach(function (p) { p.classList.toggle('on', p.id === 'pane-' + k); });
+      var el = $('#pane-' + k);
+      if (el) {
+        var top = el.getBoundingClientRect().top + window.pageYOffset - 110;
+        window.scrollTo({ top: top, behavior: 'smooth' });
+      }
+    });
+  });
+  $('#copyBtn').addEventListener('click', function () {
+    var t = summaryText();
+    if (!t) { toast('먼저 상담을 시작해 주세요.'); return; }
+    copyText(t).then(function () { toast('요약을 복사했습니다. 붙여넣기 해 보세요.'); })
+      .catch(function () { toast('복사가 막혔습니다. 길게 눌러 선택해 주세요.'); });
+  });
+  $('#shareBtn').addEventListener('click', function () {
+    var t = summaryText();
+    if (!t) { toast('먼저 상담을 시작해 주세요.'); return; }
+    if (navigator.share) {
+      navigator.share({ title: '7초 연구소 · 사주 심리 상담소', text: t })
+        .catch(function () {});
+    } else {
+      copyText(t).then(function () { toast('공유를 지원하지 않아 요약을 복사했습니다.'); })
+        .catch(function () { toast('공유를 지원하지 않는 브라우저입니다.'); });
+    }
+  });
+}
+
+/* ---------------------------------------------------------
+   N. 시작
+   --------------------------------------------------------- */
+fillYears();
+buildHours();
+buildConcerns();
+buildMoods();
+bind();
+})();
+
+</script>
+</body>
+</html>
