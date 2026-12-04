@@ -565,7 +565,7 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
 
       <label class="field" for="fName">
         <span class="flabel">이름 또는 닉네임 <em>선택</em></span>
-        <input id="fName" type="text" maxlength="12" placeholder="예: 지민" autocomplete="off" enterkeyhint="done">
+        <input id="fName" type="text" maxlength="12" placeholder="예: 오늘이" autocomplete="off" enterkeyhint="done">
       </label>
 
       <div class="field">
@@ -578,7 +578,7 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
         </span>
         <div class="dt">
           <input id="fDateNum" type="tel" inputmode="numeric" maxlength="10" autocomplete="off"
-                 placeholder="직접 입력 (예: 19801101)" aria-label="생년월일 여덟 자리 직접 입력"
+                 placeholder="직접 입력 (예: 19950505)" aria-label="생년월일 여덟 자리 직접 입력"
                  aria-describedby="dtHint" enterkeyhint="done">
         </div>
         <div class="birth">
@@ -1400,7 +1400,7 @@ $('#startForm').addEventListener('submit', function (e) {
   var typed = typedDigits();
   if (typed.length > 0 && typed.length !== 8) {
     toast('생년월일은 숫자 여덟 자리로 넣어 주세요');
-    setDtState('예: 19801101 처럼 여덟 자리로 넣어 주세요.', 'bad');
+    setDtState('예: 19960512 처럼 여덟 자리로 넣어 주세요.', 'bad');
     $('#fDateNum').focus();
     return;
   }
