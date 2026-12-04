@@ -239,7 +239,23 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
 }
 .sel select:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(216, 249, 79, .7); }
 .sel select:invalid, .sel select.is-empty { color: var(--faint); }
+
+/* 생년월일 직접 입력 (선택 상자와 양방향 동기화) */
+.dt input {
+  width: 100%; height: 50px; padding: 0 12px; margin-bottom: 8px;
+  font-family: var(--head); font-size: 16px; font-weight: 800; letter-spacing: .09em;
+  color: var(--ink); text-align: center;
+  background: #FBF9F1; border: 1.5px solid var(--line); border-radius: 14px;
+  -webkit-appearance: none; appearance: none; cursor: text;
+  transition: border-color .18s, box-shadow .18s, background .18s;
+}
+.dt input::placeholder { color: var(--faint); font-weight: 700; letter-spacing: .01em; }
+.dt input:focus { outline: none; border-color: var(--ink); background: #fff; box-shadow: 0 0 0 3px rgba(216, 249, 79, .7); }
+.dt input.is-bad { border-color: var(--coral); background: #FFF7F6; }
+.dt input.is-bad:focus { box-shadow: 0 0 0 3px rgba(255, 92, 87, .25); }
 .hint { margin: 8px 0 0; font-size: 10.5px; color: var(--muted); line-height: 1.5; }
+.hint.dt-hint { margin-top: 6px; }
+.hint.dt-hint.bad { color: var(--coral); font-weight: 700; }
 
 .quizline {
   display: flex; align-items: center; gap: 9px; flex-wrap: wrap;
@@ -560,12 +576,18 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
             <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
           </span>
         </span>
+        <div class="dt">
+          <input id="fDateNum" type="tel" inputmode="numeric" maxlength="10" autocomplete="off"
+                 placeholder="직접 입력 (예: 19801101)" aria-label="생년월일 여덟 자리 직접 입력"
+                 aria-describedby="dtHint" enterkeyhint="done">
+        </div>
         <div class="birth">
           <span class="sel"><select id="fYear" aria-label="태어난 해"><option value="">년</option></select></span>
           <span class="sel"><select id="fMonth" aria-label="태어난 월"><option value="">월</option></select></span>
           <span class="sel"><select id="fDay" aria-label="태어난 일"><option value="">일</option></select></span>
         </div>
         <p class="hint" id="calHint">음력 생일이면 ‘음력’을 눌러 주세요. 윤달은 구분하지 않아요.</p>
+        <p class="hint dt-hint" id="dtHint" role="status" aria-live="polite">직접 입력과 선택 상자는 서로 맞춰져요.</p>
       </div>
 
       <div class="quizline">
@@ -1020,6 +1042,88 @@ function updateDays(reset) {
 }
 
 /* ============================================================
+   7-b. 생년월일 직접 입력 ↔ 년·월·일 선택 상자 양방향 동기화
+   ============================================================ */
+var DT_IDLE = '직접 입력과 선택 상자는 서로 맞춰져요.';
+
+function setDtState(msg, state) {
+  var hint = $('#dtHint'), input = $('#fDateNum');
+  hint.textContent = msg;
+  hint.classList.toggle('bad', state === 'bad');
+  input.classList.toggle('is-bad', state === 'bad');
+  input.setAttribute('aria-invalid', state === 'bad' ? 'true' : 'false');
+}
+
+function monthLength(y, m) {
+  if (S.lunar) {
+    var len = lunarMonthLen(y, m);
+    return len > 0 ? Math.min(30, len) : 30;
+  }
+  return new Date(y, m, 0).getDate();
+}
+
+function typedDigits() {
+  return ($('#fDateNum').value || '').replace(/\D/g, '');
+}
+
+/* 숫자칸 → 선택 상자: 여덟 자리가 완성되면 년·월·일을 맞춘다 */
+function applyTypedDate() {
+  var digits = typedDigits();
+  if (digits.length < 8) { setDtState(DT_IDLE, 'idle'); return false; }
+  var y = +digits.substr(0, 4), m = +digits.substr(4, 2), d = +digits.substr(6, 2);
+  var maxY = todayParts().y;
+  if (!y || y < 1900 || y > maxY) {
+    setDtState('1900~' + maxY + '년 사이로 넣어 주세요.', 'bad'); return false;
+  }
+  if (m < 1 || m > 12) { setDtState('월은 01~12 사이로 넣어 주세요.', 'bad'); return false; }
+  var len = monthLength(y, m);
+  if (d < 1 || d > len) { setDtState(y + '년 ' + m + '월은 ' + len + '일까지예요.', 'bad'); return false; }
+  $('#fYear').value = String(y);
+  $('#fMonth').value = String(m);
+  updateDays();
+  $('#fDay').value = String(d);
+  ['#fYear', '#fMonth', '#fDay'].forEach(function (sel) {
+    $(sel).classList.toggle('is-empty', !$(sel).value);
+  });
+  setDtState('년·월·일과 맞췄어요.', 'ok');
+  return true;
+}
+
+/* 선택 상자 → 숫자칸: 세 칸이 다 차면 YYYYMMDD로 */
+function syncTypedFromSelects() {
+  var y = $('#fYear').value, m = $('#fMonth').value, d = $('#fDay').value;
+  var input = $('#fDateNum');
+  if (y && m && d) {
+    input.value = y + pad(+m) + pad(+d);
+    setDtState('직접 입력칸과 맞췄어요.', 'ok');
+  } else {
+    input.value = '';
+    setDtState(DT_IDLE, 'idle');
+  }
+}
+
+function initTypedDate() {
+  var input = $('#fDateNum');
+  input.setAttribute('aria-invalid', 'false');
+  input.addEventListener('input', function () {
+    var digits = typedDigits().slice(0, 8);
+    if (digits !== this.value) this.value = digits;
+    applyTypedDate();
+  });
+  input.addEventListener('blur', function () {
+    if (typedDigits().length === 8) applyTypedDate();
+  });
+  ['#fYear', '#fMonth', '#fDay'].forEach(function (sel) {
+    $(sel).addEventListener('change', syncTypedFromSelects);
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (typedDigits().length === 8) applyTypedDate();
+    });
+  });
+}
+
+/* ============================================================
    8. 운세 계산
    ============================================================ */
 function computeFortune(birth) {
@@ -1293,10 +1397,22 @@ function copyResult() {
    ============================================================ */
 $('#startForm').addEventListener('submit', function (e) {
   e.preventDefault();
+  var typed = typedDigits();
+  if (typed.length > 0 && typed.length !== 8) {
+    toast('생년월일은 숫자 여덟 자리로 넣어 주세요');
+    setDtState('예: 19801101 처럼 여덟 자리로 넣어 주세요.', 'bad');
+    $('#fDateNum').focus();
+    return;
+  }
+  if (typed.length === 8 && !applyTypedDate()) {
+    toast('생년월일을 다시 확인해 주세요');
+    $('#fDateNum').focus();
+    return;
+  }
   var y = +$('#fYear').value, m = +$('#fMonth').value, d = +$('#fDay').value;
   if (!y || !m || !d) {
-    toast('생년월일을 먼저 선택해 주세요');
-    if (!y) $('#fYear').focus(); else if (!m) $('#fMonth').focus(); else $('#fDay').focus();
+    toast('생년월일을 먼저 넣어 주세요');
+    if (!y) $('#fDateNum').focus(); else if (!m) $('#fMonth').focus(); else $('#fDay').focus();
     return;
   }
   var b = { y: y, m: m, d: d };
@@ -1343,6 +1459,7 @@ $('#restart').addEventListener('click', function () {
   if (S.birth) {
     $('#fYear').value = S.birth.y; $('#fMonth').value = S.birth.m;
     updateDays(); $('#fDay').value = S.birth.d;
+    syncTypedFromSelects();
     $('#fName').value = S.name;
   }
 });
@@ -1361,6 +1478,7 @@ document.querySelectorAll('.qs-link').forEach(function (a) {
    13. 시작
    ============================================================ */
 initSelects();
+initTypedDate();
 renderToday();
 renderMarquee();
 $('#poolCount').textContent = SLANG.length;
