@@ -556,9 +556,11 @@ footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-2
       </div>
 
       <div class="field">
-        <label class="label">지금 가장 마음이 쓰이는 곳 <span>1~2개</span></label>
+        <label class="label">지금 가장 마음이 쓰이는 곳 <span>1~2개 또는 직접</span></label>
         <div class="chips" id="concernChips"></div>
         <p class="hint left" id="concernHint">하나만 골라도 충분합니다. 두 개까지 함께 볼 수 있어요.</p>
+        <input id="fConcernEtc" type="text" maxlength="40" autocomplete="off"
+          placeholder="직접 적기 (선택) — 예: 가슴이 답답해요, 가족 문제" style="margin-top:9px">
       </div>
 
       <div class="field">
@@ -1243,10 +1245,122 @@ var CONCERNS = {
     bodyWhy: '자기비판이 올라올 때 몸은 이미 굳어 있습니다. 손을 가슴에 두고 호흡을 늘리면, 말보다 먼저 몸이 안전 신호를 받습니다.',
     cycle: '실수가 보인다 → “역시 나”로 결론 → 시도가 줄어든다 → 증거가 쌓이지 않는다 → 결론이 굳는다.',
     quote: '자기비판은 동기부여가 아니라, 회피를 만드는 가장 조용한 방법입니다.'
+  },
+  money: {
+    label: '돈·미래 압박',
+    sub: '통장을 봐도 안심이 안 되는 느낌',
+    mech: '돈 걱정은 지금 통장 잔액보다 “앞으로 감당할 수 있을까”라는 예측에서 훨씬 크게 자랍니다. 사람은 아직 오지 않은 손실을 실제보다 크게 상상하고, 그 상상이 커지면 판단할 힘이 줄어듭니다. 그래서 계산을 미루고, 미루는 동안에도 걱정은 이자처럼 불어납니다. 재정 불안에 관한 연구들은 이 상태가 길어지면 주의가 좁아져 오히려 짧은 판단을 하게 된다고 말합니다. 즉 지금 필요한 것은 더 세게 걱정하는 것이 아니라, 막연함을 숫자로 바꾸는 일입니다.',
+    signs: ['통장을 확인해도 잠깐 안심했다가 다시 불안해진다', '남들과 견주며 “나는 왜 여기까지인가” 싶다', '큰 지출을 결정하지 못하고 계속 미룬다', '돈 이야기가 나오면 화제를 돌린다'],
+    cbtQ: [
+      '지금 마음에 걸리는 금액과, 이번 달에 실제로 반드시 나가야 하는 금액을 나란히 적어 보면 각각 얼마인가요?',
+      '이 걱정이 현실이 된다면, 나는 어떤 순서로 대응할 수 있나요? 그 첫 단계는 무엇인가요?'
+    ],
+    cbtWhy: '첫 질문은 막연한 압박을 구체적인 숫자로 좁히고, 둘째는 통제할 수 있는 대응 순서를 만듭니다. 재정 불안은 숫자가 눈에 보일 때 가장 빨리 줄어듭니다.',
+    distort: '파국적 예측 — 아직 오지 않은 미래를 이미 정해진 결말로 그리는 것',
+    alt: '“지금 내 불안은 예측이고, 예측은 사실이 아니다. 숫자로 적어 보면 생각보다 다룰 수 있는 크기다. 나는 한 달 단위로만 책임지면 된다.”',
+    defuse: '“나는 곧 무너질 거라는 생각이 지나가고 있다.”',
+    defuseHow: '그 문장을 소리 내어 말한 뒤 바로 뒤에 “이건 예측이고, 오늘의 숫자는 다르다”를 붙여 보세요. 예측과 사실을 나란히 놓으면 둘이 갈라집니다.',
+    value: '부자가 되는 것이 아니라, 돈 때문에 내가 중요하게 여기는 사람과 시간을 놓치지 않는 것.',
+    tiny: '오늘 15분, 이번 달에 들어오는 돈과 반드시 나가는 돈을 한 장에 적어 봅니다. 그중 줄일 수 있는 1만 원짜리 하나에 표시만 해 둡니다.',
+    tinyWhy: '막연한 압박은 회피를 만들고, 회피는 다시 압박을 키웁니다. 숫자를 적는 일은 회피를 줄이는 가장 작은 노출이고, 재정 불안 연구에서도 회피가 불안을 유지시키는 핵심 요인으로 보고됩니다.',
+    body: 'breath478',
+    bodyWhy: '돈 생각이 몸을 조이면 판단이 짧아집니다. 먼저 호흡으로 각성을 한 단계 내리면, 숫자를 보는 힘이 돌아옵니다.',
+    cycle: '숫자가 떠오른다 → 계산해도 불안하다 → 확인을 피한다 → 더 커진다 → 다시 계산한다.',
+    quote: '돈 걱정은 통장이 아니라 예측에서 자랍니다. 예측을 숫자로 바꾸면 다룰 수 있는 크기가 됩니다.'
+  },
+  romance: {
+    label: '연애·관계 거리',
+    sub: '가까워질수록 더 조심스러운 느낌',
+    mech: '가까워질수록 불안해지는 데는 이유가 있습니다. 애착 연구에 따르면 사람은 친밀함이 가까워질 때 “이 사람이 떠나면 어쩌지”와 “내가 너무 기대면 어쩌지” 사이에서 거리를 조절합니다. 그래서 연락이 늦으면 이유를 만들고, 좋아할수록 표현이 줄고, 가까워지면 갑자기 상대의 단점이 크게 보입니다. 이것은 관계가 잘못되어 가는 신호가 아니라, 내가 이 관계를 중요하게 여긴다는 신호인 경우가 많습니다.',
+    signs: ['연락이 늦으면 이유를 여러 개 만들어 본다', '좋아할수록 표현이 줄어든다', '가까워지면 갑자기 상대의 단점이 크게 보인다', '헤어진 뒤에도 대화를 장면별로 되감는다'],
+    cbtQ: [
+      '지금 내가 원하는 것은 이 사람의 확신인가요, 아니면 내가 안심할 수 있는 한마디인가요?',
+      '이 관계에서 나는 상대의 반응을 몇 번 확인하고, 확인한 뒤 실제로 편안해졌나요?'
+    ],
+    cbtWhy: '첫 질문은 요구를 욕구로 번역하게 하고, 둘째는 확인 행동이 실제로 안심을 만들지 못한다는 것을 스스로 보게 합니다.',
+    distort: '독심술 — 짧은 답장을 이미 마음이 떠난 증거로 확정하는 것',
+    alt: '“상대의 속도와 내 마음의 크기는 다를 수 있다. 나는 지금 확인을 받고 싶은 것이지, 관계가 끝난 것은 아니다. 오늘은 한 번만 물어보고 기다려 보자.”',
+    defuse: '“또 확인하고 싶다는 생각이 올라왔다. 이 생각은 내 마음이 크다는 신호다.”',
+    defuseHow: '연락하고 싶은 충동이 올 때 60초만 타이머를 켜 보세요. 그동안 손을 배에 두고 호흡을 세면, 충동과 행동 사이에 공간이 생깁니다.',
+    value: '사랑받는 것이 아니라, 내 마음을 숨기지 않고도 관계에 머무는 것.',
+    tiny: '오늘 한 번, 확인을 구하는 문장 대신 내 마음을 서술하는 문장을 하나 보냅니다. “요즘 답장이 늦어서 나는 조금 서운했어”처럼 사실과 감정만.',
+    tinyWhy: '비난 없이 감정을 서술하는 방식은 갈등 대화에서 상대의 방어를 낮춘다는 것이 관계 연구에서 반복 확인되었습니다. 확인 요구는 상대를 심사대에 세우지만, 감정 서술은 나를 드러냅니다.',
+    body: 'compassion',
+    bodyWhy: '거리를 재는 긴장은 몸을 굳게 합니다. 손을 가슴에 두고 호흡을 늘리면 확인하고 싶은 충동이 반 박자 늦게 도착합니다.',
+    cycle: '가까워진다 → 상대 반응을 잰다 → 불안해진다 → 거리를 둔다 → 상대도 물러선다 → 더 불안해진다.',
+    quote: '가까워지는 것이 두려운 게 아니라, 가까워진 뒤 혹자가 될 것이 두려운 것입니다.'
+  },
+  sleep: {
+    label: '수면·몸의 피로',
+    sub: '자려고 누우면 오히려 더 깨어나는 느낌',
+    mech: '잠은 의지로 붙잡는 것이 아니라, 각성이 내려가야 시작됩니다. 그런데 잠이 안 오는 밤에 “빨리 자야 한다”고 재촉하면 각성이 오르고, 그러면 더 못 잡니다. 이 과정이 반복되면 침대 자체가 긴장과 연결되어, 누우면 자동으로 깨어나는 조건이 만들어집니다. 그래서 수면 문제는 마음가짐보다 잠드는 조건과 리듬을 먼저 손보는 쪽이 빠릅니다. 몸이 지쳐 있으면 어떤 판단도 부정적으로 기울기 쉬우니, 다른 고민이 함께 있다면 이것부터 세우는 편이 좋습니다.',
+    signs: ['누우면 그때부터 생각이 시작된다', '자다 깨면 다시 잠들지 못한다', '주말에 몰아 자도 개운하지 않다', '낮에 커피나 단것으로 버틴다'],
+    cbtQ: [
+      '지난 일주일, 침대에 누워 있던 시간과 실제로 잠든 시간을 각각 몇 시간으로 적어 보면 얼마인가요?',
+      '잠이 안 올 때 나는 “빨리 자야 한다”고 재촉하나요, 아니면 일어나 다른 곳에 앉아 있나요?'
+    ],
+    cbtWhy: '첫 질문은 누워 있던 시간과 잠든 시간을 분리해 보게 하고, 둘째는 재촉이 각성을 올린다는 것을 스스로 확인하게 합니다. 둘 다 잠을 조건으로 다루는 출발점입니다.',
+    distort: '자기예언 — “나는 원래 잠을 못 자는 사람”이라 결론 내리고 시도 전에 포기하는 것',
+    alt: '“잠은 노력해서 잡는 것이 아니라, 각성이 내려가면 찾아온다. 오늘은 잠드는 것을 목표로 하지 않고, 20분 안에 안 오면 일어나 앉아 있겠다.”',
+    defuse: '“또 잠을 못 자면 어떡하지, 라는 생각이 올라왔다. 이건 생각이고, 오늘 밤의 예보는 아니다.”',
+    defuseHow: '침대에서 그 문장이 뜨면 “지금 재촉이 올라왔다”라고 이름만 붙여 보세요. 이름을 붙이는 것만으로 각성이 한 단계 내려갑니다.',
+    value: '완벽한 여덟 시간이 아니라, 낮에 내가 한 일을 기억하고 누군가에게 다정할 수 있는 몸.',
+    tiny: '오늘 밤, 잠이 안 오면 20분에 일어나 조명을 낮춘 곳에서 5분만 앉아 있다가 다시 눕습니다. 침대에서는 잠만 자기로 정합니다.',
+    tinyWhy: '자극조절법은 만성 불면에서 가장 근거가 탄탄한 비약물 접근 중 하나로 꼽힙니다. 핵심은 침대와 각성을 분리하는 것입니다.',
+    body: 'physio',
+    bodyWhy: '몸이 굳어 있으면 잠의 시작이 늦어집니다. 30초 호흡으로 어깨와 턱의 힘을 먼저 빼면 눕기 전 상태가 달라집니다.',
+    cycle: '잠이 안 온다 → 재촉한다 → 각성이 올라간다 → 더 못 잔다 → 침대가 긴장과 연결된다.',
+    quote: '수면은 의지로 붙잡는 것이 아니라, 각성이 내려가면 찾아오는 것입니다.'
   }
 };
 
-var CONCERN_ORDER = ['anxiety', 'relation', 'burnout', 'decision', 'esteem'];
+var CONCERN_ORDER = ['anxiety', 'relation', 'burnout', 'decision', 'esteem', 'money', 'romance', 'sleep'];
+
+/* 직접 적은 고민 — 키워드로 가장 가까운 영역을 받침으로 쓰고, 원문은 본문에 그대로 반영 */
+var CUSTOM_KEYWORDS = [
+  ['money', ['돈', '월급', '빚', '대출', '수입', '지출', '재테크', '투자', '생계', '금전', '월세', '카드값']],
+  ['romance', ['연애', '남자친구', '여자친구', '썸', '이별', '고백', '결혼', '남편', '아내', '애인', '짝사랑', '재회', '배우자']],
+  ['sleep', ['잠', '수면', '불면', '피로', '몸', '아프', '두통', '어지', '소화', '답답', '숨', '가슴이']],
+  ['relation', ['가족', '부모', '엄마', '아빠', '형', '누나', '동생', '친구', '동료', '상사', '시어머니', '관계', '사람', '모임']],
+  ['decision', ['결정', '진로', '이직', '취업', '퇴사', '선택', '시험', '공부', '면접']],
+  ['esteem', ['자존', '비교', '부족', '열등', '나는 왜', '못난', '미워']],
+  ['burnout', ['무기력', '번아웃', '귀찮', '하기 싫', '지침', '지친', '버티']],
+  ['anxiety', ['불안', '걱정', '초조', '공황', '긴장', '무서']]
+];
+
+var CUSTOM_ADVICE = {
+  money: '돈 이야기는 대개 “지금”보다 “앞으로”가 무섭습니다. 적어 주신 말에서 숫자로 바꿀 수 있는 부분과 아직 예측인 부분을 갈라 두면, 다룰 수 있는 크기가 보입니다.',
+  romance: '관계에서 확인하고 싶은 마음은 자연스럽습니다. 다만 확인은 안심을 잠깐 줄 뿐이라, 오늘은 확인 대신 내 마음을 서술하는 문장 하나를 연습해 보세요.',
+  sleep: '몸이 먼저 지쳐 있으면 어떤 결론도 부정적으로 기울기 쉽습니다. 오늘은 마음보다 잠드는 조건과 리듬을 한 칸 먼저 세워 보세요.',
+  relation: '사람 사이의 피로는 대개 상대의 마음을 대신 계산하면서 생깁니다. 오늘은 그 계산을 한 번 내려놓고, 실제로 오간 말만 확인해 보세요.',
+  decision: '결정이 안 되는 건 정보가 부족해서가 아니라 잃을 것을 크게 느끼기 때문입니다. 오늘은 최선을 고르지 말고, 되돌릴 수 있는 쪽으로 작게 골라 보세요.',
+  esteem: '스스로에게 쓰는 문장이 가장 오래 남습니다. 적어 주신 말을 가장 소중한 친구에게도 그대로 해 줄 수 있는지 한 번 견주어 보세요.',
+  anxiety: '불안은 대개 “통제할 수 없는데 통제해야 한다”고 느낄 때 커집니다. 오늘 통제할 수 있는 1분짜리 하나만 정해 보세요.',
+  burnout: '의욕이 없어서 못 하는 게 아니라, 오래 긴장한 몸이 보상을 닫은 상태일 수 있습니다. 오늘은 2분짜리 하나로 충분합니다.'
+};
+
+function customBaseKey(text) {
+  for (var i = 0; i < CUSTOM_KEYWORDS.length; i++) {
+    var kws = CUSTOM_KEYWORDS[i][1];
+    for (var j = 0; j < kws.length; j++) {
+      if (text.indexOf(kws[j]) >= 0) return CUSTOM_KEYWORDS[i][0];
+    }
+  }
+  return 'anxiety';
+}
+
+function buildCustomConcern(text) {
+  var base = CONCERNS[customBaseKey(text)];
+  var obj = {};
+  for (var k in base) {
+    if (Object.prototype.hasOwnProperty.call(base, k)) obj[k] = base[k];
+  }
+  obj.label = '직접 적은 고민';
+  obj.sub = '“' + text + '”';
+  obj.customText = text;
+  CONCERNS.custom = obj;
+  return obj;
+}
 
 /* ---------------------------------------------------------
    D. 몸의 기법
@@ -1537,6 +1651,10 @@ function buildConcerns() {
           toast('두 개까지 볼 수 있어요. 먼저 고른 항목을 바꿨습니다.');
         }
         state.concerns.push(k);
+        // GA4: 정해진 고민 카테고리 라벨만 익명 집계 (생년월일·이름·직접 입력 텍스트는 보내지 않음)
+        if (typeof gtag === 'function') {
+          gtag('event', 'mind_concern_select', { concern_label: CONCERNS[k].label });
+        }
       }
       renderConcernChips();
     });
@@ -1549,7 +1667,7 @@ function renderConcernChips() {
     b.classList.toggle('on', state.concerns.indexOf(b.getAttribute('data-concern')) >= 0);
   });
   var h = $('#concernHint');
-  if (state.concerns.length === 0) h.textContent = '하나만 골라도 충분합니다. 두 개까지 함께 볼 수 있어요.';
+  if (state.concerns.length === 0) h.textContent = '하나만 골라도 충분합니다. 두 개까지 함께 볼 수 있고, 칩 없이 직접 적어도 됩니다.';
   else if (state.concerns.length === 1) h.textContent = '좋아요. 하나 더 겹치는 게 있으면 골라 주세요.';
   else h.textContent = '두 영역을 함께 겹쳐서 보겠습니다.';
 }
@@ -1601,6 +1719,8 @@ function render(payload) {
   var close = !balanced && (st.pct[strong] - st.pct[st.second]) < 6;
   var cPri = CONCERNS[ctx.concerns[0]];
   var cSec = ctx.concerns[1] ? CONCERNS[ctx.concerns[1]] : null;
+  var cText = ctx.concernText || '';
+  var cAdvice = cText ? (CUSTOM_ADVICE[customBaseKey(cText)] || CUSTOM_ADVICE.anxiety) : '';
 
   /* --- 헤더 --- */
   var d = new Date();
@@ -1661,6 +1781,10 @@ function render(payload) {
   /* --- 상담 본문 --- */
   var paras = [];
 
+  if (cText) {
+    paras.push('<p class="para">' + who + '이 직접 적어 주신 <span class="em">“' + esc(cText) + '”</span>를 첫 자리에 두고 시작하겠습니다. 고민을 이렇게 자기 말로 꺼내는 것만으로도 이미 반은 정리된 상태입니다. 오늘은 이 한 문장을 겁내지 않고 들여다보는 것만으로 충분합니다.</p>');
+  }
+
   if (ctx.mood) {
     paras.push('<p class="para">' + who + '이 적어 주신 한 줄부터 두고 시작하겠습니다. “<span class="em">' + esc(ctx.mood) + '</span>” — 이 문장에 벌써 상담의 절반이 들어 있습니다. 지금 무엇이 힘든지 스스로 정확히 알고 있다는 뜻이니까요. 다만 아는 것과 견디는 것은 다른 일이라, 오늘은 아는 것을 조금 다루는 쪽으로 가 보겠습니다.</p>');
   } else {
@@ -1682,6 +1806,10 @@ function render(payload) {
   }
 
   paras.push('<p class="para">' + cPri.mech + '</p>');
+
+  if (cText) {
+    paras.push('<p class="para"><strong>적어 주신 말에 맞춘 한마디.</strong> ' + esc(cAdvice) + '</p>');
+  }
 
   paras.push('<p class="para">이 두 가지가 겹치면, 지금의 고민은 <strong>' + tempoOf(strong) + ' 반복되는 하나의 고리</strong>로 굴러갑니다. ' +
     cPri.cycle + ' 이 고리에서 빠져나오는 방법은 “생각을 더 잘하기”가 아닙니다. 고리가 끊기는 지점을 하나 만드는 것입니다. ' +
@@ -1805,10 +1933,16 @@ function analyze() {
     $('#fYear').focus();
     return;
   }
-  if (state.concerns.length === 0) {
-    toast('지금 마음이 쓰이는 곳을 하나만 골라 주세요.');
+  var concernText = ($('#fConcernEtc').value || '').trim().slice(0, 40);
+  if (state.concerns.length === 0 && !concernText) {
+    toast('지금 마음이 쓰이는 곳을 하나 골라 주시거나, 직접 적어 주세요.');
     $('#concernChips').scrollIntoView({ block: 'center' });
     return;
+  }
+  var concernKeys = state.concerns.slice();
+  if (concernKeys.length === 0) {
+    buildCustomConcern(concernText);
+    concernKeys = ['custom'];
   }
   var res = calcSaju({
     y: y, m: m, d: d,
@@ -1826,11 +1960,19 @@ function analyze() {
     res: res,
     ctx: {
       name: ($('#fName').value || '').trim(),
-      concerns: state.concerns.slice(),
+      concerns: concernKeys,
+      concernText: concernText,
       mood: mood,
       genderLabel: genderLabel
     }
   };
+  // GA4: 직접 적은 경우에도 원문 대신 '직접입력' 라벨만 한 번 집계
+  if (concernText && !state.etcLogged) {
+    state.etcLogged = true;
+    if (typeof gtag === 'function') {
+      gtag('event', 'mind_concern_select', { concern_label: '직접입력' });
+    }
+  }
   render(payload);
 
   var btn = $('#goBtn');
