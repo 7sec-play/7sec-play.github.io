@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#FAF4EA">
-<meta name="description" content="고양이 한 마리를 소환하면 오늘의 운세를, 고민을 적으면 할까 말까를 정해 주는 7초 미니게임. 치즈태비·삼색이·턱시도·러시안블루·고등어·깜냥이·샴·스코티시폴드·페르시안·랙돌·노르웨이숲·벵갈 12품종의 마법사 고양이와 점프·식빵·그루밍·하악질·꾹꾹이·우다다·눈인사 7가지 몸짓, 12월 겨울 시즌까지. 설치 없이 무료.">
+<meta name="description" content="고양이 한 마리를 소환하면 오늘의 운세를, 고민을 적으면 할까 말까를 정해 주는 7초 미니게임. 치즈태비·삼색이·턱시도·러시안블루·샴·랙돌·벵갈부터 아비시니안·먼치킨·메인쿤·스핑크스·봄베이·카오 마니까지 30품종의 마법사 고양이와 점프·식빵·그루밍·하악질·꾹꾹이·우다다·눈인사 7가지 몸짓, 12월 겨울 시즌까지. 설치 없이 무료.">
 <meta name="format-detection" content="telephone=no">
 <meta property="og:type" content="website">
 <meta property="og:title" content="냥이 신탁소 · 고양이 랜덤 운세 &amp; 할까 말까 결정 룰렛">
-<meta property="og:description" content="오늘의 운세도, 할까 말까도 냥이가 정해 준다냥. 12품종 마법사 고양이와 7초면 끝나는 무설치 고양이 운세.">
+<meta property="og:description" content="오늘의 운세도, 할까 말까도 냥이가 정해 준다냥. 30품종 마법사 고양이와 7초면 끝나는 무설치 고양이 운세.">
 <meta property="og:url" content="https://7sec-play.github.io/cat-oracle/">
 <meta name="twitter:card" content="summary">
 <title>고양이 랜덤 운세 · 할까 말까 결정 룰렛 | 7초 연구소</title>
@@ -710,17 +710,17 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
     <div class="chips-date">
       <span id="dateChip"><b>오늘</b></span>
       <span id="xmasChip">겨울 시즌</span>
-      <span>냥이 조합 <b id="comboChip">84</b>가지</span>
+      <span>냥이 조합 <b id="comboChip">210</b>가지</span>
     </div>
   </section>
 
   <!-- 고양이 무대 -->
   <section class="stage sleep" id="stage" data-mood="moon" aria-label="고양이 무대">
     <div class="stage-art" id="stageArt" data-pose="sleep">
-      <img class="art-blur" id="artBlur" src="assets/home.webp" alt="" aria-hidden="true">
+      <img class="art-blur" id="artBlur" src="assets/home.webp" alt="" aria-hidden="true" decoding="async">
       <div class="art-pose" id="artPose">
-        <img class="art-main on" id="artA" src="assets/home.webp" alt="보랏빛 밤숲에 앉아 기다리는 마법사 고양이">
-        <img class="art-main" id="artB" src="assets/home.webp" alt="" aria-hidden="true">
+        <img class="art-main on" id="artA" src="assets/home.webp" alt="보랏빛 밤숲에 앉아 기다리는 마법사 고양이" loading="eager" fetchpriority="high" decoding="async">
+        <img class="art-main" id="artB" src="assets/home.webp" alt="" aria-hidden="true" loading="eager" decoding="async">
       </div>
     </div>
     <div class="moonbeam" aria-hidden="true"></div>
@@ -803,7 +803,7 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
         <div class="rgrade"><span id="rGrade">좋은 기운</span><span class="lvl" id="rLvl">Lv.4</span></div>
         <div class="rwho" id="rWho">집사님의 오늘 냥이</div>
         <div class="photo">
-          <img id="rPortrait" src="assets/home.webp" alt="마법사 고양이">
+          <img id="rPortrait" src="assets/home.webp" alt="마법사 고양이" decoding="async">
           <div class="photo-cap">
             <b id="rBreed">햇살 치즈</b><span class="tag" id="rBreedTag">치즈태비</span>
             <span class="trait" id="rTrait">먹을 것 앞에서만 진지한 낙천가</span>
@@ -866,7 +866,7 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
     <div class="result" id="decideResult" role="status" aria-live="polite">
       <div class="vcard" id="decideCard">
         <div class="vhead">
-          <img class="vavatar" id="dPortrait" src="assets/home.webp" alt="마법사 고양이">
+          <img class="vavatar" id="dPortrait" src="assets/home.webp" alt="마법사 고양이" decoding="async">
           <div class="vheadtxt">
             <div class="vlabel">냥이의 결정 · <span id="dDate">12월 5일</span></div>
             <div class="vbig" id="dVerdict">질러라냥!</div>
@@ -914,7 +914,7 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
     <div class="faq">
       <details><summary>결과가 매번 달라요</summary><p>네, 냥이는 기분파라서요. 같은 날 다시 소환하면 다른 품종·몸짓이 나올 수 있습니다. 재미로 봐 주세요.</p></details>
       <details><summary>입력한 닉네임과 고민이 저장되나요?</summary><p>아니요. 서버로 보내지 않고 브라우저 안에서만 씁니다. 새로고침하면 사라집니다.</p></details>
-      <details><summary>품종과 몸짓은 몇 가지인가요?</summary><p>품종은 12가지(치즈태비·삼색이·턱시도·러시안블루·고등어·깜냥이·샴·스코티시폴드·페르시안·랙돌·노르웨이숲·벵갈)이고 몸짓은 7가지(점프·식빵·그루밍·하악질·꾹꾹이·우다다·눈인사)입니다. 무대 분위기는 달빛·보랏빛 마법진·별가루·눈꽃 네 가지로 바꿀 수 있습니다.</p></details>
+      <details><summary>품종과 몸짓은 몇 가지인가요?</summary><p>품종은 30가지(치즈태비·삼색이·턱시도·러시안블루·고등어·깜냥이·샴·스코티시폴드·페르시안·랙돌·노르웨이숲·벵갈·아비시니안·브리티시 숏헤어·아메리칸 숏헤어·먼치킨·스핑크스·터키시 앙고라·메인쿤·시베리안·버만·엑조틱 숏헤어·봄베이·소말리·데본 렉스·오시캣·통키니즈·샤트룩스·셀커크 렉스·카오 마니)이고 몸짓은 7가지(점프·식빵·그루밍·하악질·꾹꾹이·우다다·눈인사)입니다. 무대 분위기는 달빛·보랏빛 마법진·별가루·눈꽃 네 가지로 바꿀 수 있습니다.</p></details>
       <details><summary>운세를 중요한 결정에 써도 되나요?</summary><p>재미와 참고용입니다. 돈·건강·계약처럼 되돌리기 어려운 결정은 전문가와 상의하세요.</p></details>
       <details><summary>고양이를 실제로 키우지 않아도 되나요?</summary><p>네. 설치·회원가입·결제 없이 링크만 열면 됩니다. 휴대폰·태블릿·PC 어디서든 같은 화면입니다.</p></details>
     </div>
@@ -1022,6 +1022,132 @@ var BREEDS = [
       '호기심이 발끝부터 꼬리까지 살아 있는 냥이라냥. 오늘은 궁금한 걸 쫓아가라냥.',
       '반점은 숨는 무늬라냥. 오늘은 재지 말고 할 말을 해라냥.',
       '쫓을 것을 정하면 끝까지 쫓는다냥. 대신 새끼 고양이처럼 가볍게 해라냥.'
+    ] },
+  { key: 'abyssinian', name: '아비시니안', nick: '모래바람 사냥꾼', trait: '궁금하면 발이 먼저 나가는',
+    img: 'assets/abyssinian.webp',
+    voice: [
+      '궁금하면 발이 먼저 나가는 게 아비시니안이라냥. 오늘은 물어보고 나서 움직여라냥.',
+      '높은 데 한 번 올라가면 세상이 다르게 보인다냥. 오늘은 시야를 넓혀라냥.',
+      '사막에서도 살아남은 발재간이라냥. 오늘은 작은 일부터 재빠르게 해치워라냥.'
+    ] },
+  { key: 'british', name: '브리티시 숏헤어', nick: '회색 구름', trait: '느긋해도 자기 자리는 지키는',
+    img: 'assets/british.webp',
+    voice: [
+      '느긋한 건 게으름이 아니라 여유라냥. 오늘은 서두르지 않아도 늦지 않는다냥.',
+      '둥글게 앉아 있으면 세상도 둥글게 온다냥. 오늘은 부드럽게 말해라냥.',
+      '내 자리는 내가 지킨다냥. 오늘은 물러서지 않아도 되는 날이다냥.'
+    ] },
+  { key: 'american', name: '아메리칸 숏헤어', nick: '은빛 소용돌이', trait: '조용히 오래 버티는 실력자',
+    img: 'assets/american.webp',
+    voice: [
+      '은빛 소용돌이 무늬는 오래 버틴 흔적이라냥. 오늘은 꾸준함이 이긴다냥.',
+      '조용한 냥이가 제일 오래 산다냥. 오늘은 나서지 말고 실력으로 보여라냥.',
+      '믿음직한 냥이가 되려면 약속만 지켜도 된다냥. 오늘은 그거 하나만 해라냥.'
+    ] },
+  { key: 'munchkin', name: '먼치킨', nick: '짧은 다리 대장', trait: '키는 작아도 포기는 안 하는',
+    img: 'assets/munchkin.webp',
+    voice: [
+      '다리가 짧아도 목표는 멀리 본다냥. 오늘은 한 걸음씩만 가도 닿는다냥.',
+      '키 작은 냥이가 제일 먼저 밥그릇에 닿는다냥. 오늘은 요령을 믿어라냥.',
+      '낮은 자리에서 보면 발밑이 잘 보인다냥. 오늘은 작은 것부터 챙겨라냥.'
+    ] },
+  { key: 'sphynx', name: '스핑크스', nick: '벌거숭이 철학자', trait: '겉치레 없이 솔직한',
+    img: 'assets/sphynx.webp',
+    voice: [
+      '털이 없어서 숨길 게 없는 냥이라냥. 오늘은 솔직한 말이 제일 따뜻하다냥.',
+      '추위를 아는 냥이는 따뜻함을 잘 쓴다냥. 오늘은 가까운 사람에게 온기를 줘라냥.',
+      '겉치레를 하나 벗으면 몸이 가볍다냥. 오늘은 하나만 덜어 내라냥.'
+    ] },
+  { key: 'turkish', name: '터키시 앙고라', nick: '흰 눈의 가수', trait: '우아하게 자기 고집을 지키는',
+    img: 'assets/turkish.webp',
+    voice: [
+      '흰 털 한 올 흐트러짐 없이 다니는 게 품위라냥. 오늘은 단정한 말투가 무기다냥.',
+      '우아한 척은 오래 걸려도 그게 제일 편하다냥. 오늘은 천천히, 대신 끝까지 가라냥.',
+      '고집이 있어야 예쁜 꼬리도 지킨다냥. 오늘은 하나는 양보하고 하나는 지켜라냥.'
+    ] },
+  { key: 'mainecoon', name: '메인쿤', nick: '숲의 거인', trait: '몸집만큼 마음도 넓은',
+    img: 'assets/mainecoon.webp',
+    voice: [
+      '숲에서 제일 큰 냥이는 짐을 나눠 든다냥. 오늘은 누군가를 한 번 도와라냥.',
+      '사자 갈기 같은 목덜미를 세우고 걸어라냥. 오늘은 네가 앞장서도 된다냥.',
+      '몸집만큼 마음도 커야 진짜 큰 냥이라냥. 오늘은 넓게 보라냥.'
+    ] },
+  { key: 'siberian', name: '시베리안', nick: '눈밭의 털복숭이', trait: '추위 속에서도 느긋한',
+    img: 'assets/siberian.webp',
+    voice: [
+      '눈이 와도 털복숭이는 웃는다냥. 오늘은 추위 같은 일도 견딜 만하다냥.',
+      '두꺼운 털은 하루아침에 안 자란다냥. 오늘은 조금만 더 버텨라냥.',
+      '겨울을 아는 냥이는 봄을 서두르지 않는다냥. 오늘은 기다림도 실력이다냥.'
+    ] },
+  { key: 'birman', name: '버만', nick: '흰 장갑 신사', trait: '조용히 곁을 지키는 다정한',
+    img: 'assets/birman.webp',
+    voice: [
+      '흰 장갑을 낀 냥이는 더러운 일도 깔끔하게 한다냥. 오늘은 마무리가 중요하다냥.',
+      '곁에 조용히 앉아 있는 게 제일 큰 위로라냥. 오늘은 말 대신 옆에 있어라냥.',
+      '눈이 파란 냥이는 밤에도 잘 본다냥. 오늘은 겉보다 속을 보라냥.'
+    ] },
+  { key: 'exotic', name: '엑조틱 숏헤어', nick: '납작 얼굴 귀족', trait: '말수 적고 애정 깊은',
+    img: 'assets/exotic.webp',
+    voice: [
+      '납작한 얼굴에도 하고 싶은 말은 다 있다냥. 오늘은 짧게 한마디 해라냥.',
+      '느린 냥이가 오래 안긴다냥. 오늘은 서두르지 말고 붙어 있어라냥.',
+      '말수는 적어도 애정은 깊다냥. 오늘은 말 대신 행동으로 보여라냥.'
+    ] },
+  { key: 'bombay', name: '봄베이', nick: '작은 검은 표범', trait: '조용히 다가와 확실히 챙기는',
+    img: 'assets/bombay.webp',
+    voice: [
+      '검은 표범처럼 조용히 다가가서 확실히 챙긴다냥. 오늘은 말보다 실행이라냥.',
+      '까만 털에 금빛 눈이 제일 잘 어울린다냥. 오늘은 대비를 살려라냥.',
+      '어두운 곳에서도 네가 보인다냥. 오늘은 누가 힘들어 보이면 먼저 가라냥.'
+    ] },
+  { key: 'somali', name: '소말리', nick: '여우 꼬리', trait: '호기심 많은 꼬리 자랑',
+    img: 'assets/somali.webp',
+    voice: [
+      '여우 같은 꼬리를 세우면 기분이 다 보인다냥. 오늘은 기분을 숨기지 마라냥.',
+      '궁금한 건 끝까지 확인해야 직성이 풀린다냥. 오늘은 한 번 더 물어보라냥.',
+      '털이 길면 바람도 잘 탄다냥. 오늘은 흐름을 타면 빨리 간다냥.'
+    ] },
+  { key: 'devon', name: '데본 렉스', nick: '곱슬 귀 요정', trait: '장난기로 하루를 버티는',
+    img: 'assets/devon.webp',
+    voice: [
+      '큰 귀로 다 듣고 곱슬 털로 다 감춘다냥. 오늘은 들은 걸 잘 골라 쓰라냥.',
+      '장난기가 많아야 하루가 안 지겹다냥. 오늘은 한 번 웃겨 봐라냥.',
+      '몸이 가벼우면 어디든 올라간다냥. 오늘은 가볍게 시작해라냥.'
+    ] },
+  { key: 'ocicat', name: '오시캣', nick: '점박이 사냥꾼', trait: '겉은 야생, 속은 애교',
+    img: 'assets/ocicat.webp',
+    voice: [
+      '점박이 무늬는 숲에서도 안 숨는다냥. 오늘은 숨지 말고 나와라냥.',
+      '겉은 야생인데 속은 애교라냥. 오늘은 다정한 쪽을 먼저 보여라냥.',
+      '사냥은 짧게, 쉼은 길게 하는 게 요령이라냥. 오늘은 그것만 지켜라냥.'
+    ] },
+  { key: 'tonkinese', name: '통키니즈', nick: '청록 눈 수다쟁이', trait: '말로 확인해야 직성이 풀리는',
+    img: 'assets/tonkinese.webp',
+    voice: [
+      '청록 눈이 마주치면 말을 걸고 싶어진다냥. 오늘은 먼저 인사해라냥.',
+      '확인하지 않으면 잠이 안 오는 냥이라냥. 오늘은 한 번만 물어보고 넘어가라냥.',
+      '수다 떨다 보면 답이 나온다냥. 오늘은 말로 정리해라냥.'
+    ] },
+  { key: 'chartreux', name: '샤트룩스', nick: '푸른 그림자', trait: '말없이 다 알아서 하는',
+    img: 'assets/chartreux.webp',
+    voice: [
+      '말없이 다 알아서 하는 게 이 냥이의 자존심이라냥. 오늘은 조용히 해내라냥.',
+      '푸른 회색 털은 조명을 가리지 않는다냥. 오늘은 어디서든 네 색을 내라냥.',
+      '조용한 냥이가 제일 무서운 법이라냥. 오늘은 말 대신 결과로 보여라냥.'
+    ] },
+  { key: 'selkirk', name: '셀커크 렉스', nick: '곱슬 덩치', trait: '느긋하고 부드러운 곰 같은',
+    img: 'assets/selkirk.webp',
+    voice: [
+      '곱슬 털에 접힌 귀라도 덩치는 든든하다냥. 오늘은 네 몫을 다 해라냥.',
+      '부드러운 건 약한 게 아니라 오래 가는 거라냥. 오늘은 힘 빼고 가라냥.',
+      '곰 같은 냥이는 안아 주면 다 안다냥. 오늘은 안아 줄 사람을 찾아라냥.'
+    ] },
+  { key: 'khao', name: '카오 마니', nick: '눈빛 다른 흰냥', trait: '한쪽은 파랑, 한쪽은 금빛인',
+    img: 'assets/khao.webp',
+    voice: [
+      '한쪽은 파랑, 한쪽은 금빛인 눈으로 두 번 본다냥. 오늘은 한 번 더 확인해라냥.',
+      '흰 털은 티가 잘 나서 늘 깨끗해야 한다냥. 오늘은 말을 깨끗하게 해라냥.',
+      '행운을 부르는 냥이라 하얀 냥이를 먼저 만나라냥. 오늘은 좋은 자리에 앉아라냥.'
     ] }
 ];
 
