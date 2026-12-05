@@ -160,10 +160,10 @@ a { color: var(--ink); }
 .datechip .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); }
 
 .marquee {
-  margin: 14px -18px 14px; padding: 9px 0 9px 16px;
+  margin: 14px -18px 8px; padding: 9px 0 9px 16px;
   border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
   background: rgba(255, 255, 255, .5);
-  overflow: hidden; position: relative;
+  overflow: hidden; overflow: clip; position: relative;
 }
 .marquee::before, .marquee::after {
   content: ""; position: absolute; top: 0; bottom: 0; width: 16px; z-index: 1; pointer-events: none;
@@ -176,9 +176,21 @@ a { color: var(--ink); }
   flex: 0 0 auto; font-size: 11.5px; font-weight: 700; letter-spacing: -.01em;
   color: var(--ink-2); background: #fff; border: 1px solid var(--line);
   border-radius: 999px; padding: 5px 11px;
+  font-family: inherit; line-height: 1.4; cursor: pointer; -webkit-appearance: none; appearance: none;
+  transition: background .16s, border-color .16s, color .16s, transform .12s;
 }
 .mq-pill:nth-child(3n) { background: var(--lime-soft); border-color: rgba(185, 220, 46, .6); }
 .mq-pill:nth-child(4n) { background: #fff; }
+.mq-pill:hover { border-color: var(--ink); color: var(--ink); }
+.mq-pill:active { transform: scale(.94); }
+.marquee.is-paused .mq-track { animation-play-state: paused; }
+@media (hover: hover) { .marquee:hover .mq-track { animation-play-state: paused; } }
+.mq-hint {
+  display: flex; align-items: center; justify-content: flex-end; gap: 5px;
+  margin: -2px 2px 12px; font-size: 10.5px; font-weight: 700; letter-spacing: -.01em;
+  color: var(--muted);
+}
+.mq-hint::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--coral); }
 
 .card {
   background: var(--card); border: 1px solid var(--line);
@@ -501,6 +513,62 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
 .foot-note { margin: 0; font-size: 10px; line-height: 1.7; color: var(--muted); }
 .foot-note b { color: var(--ink-2); font-weight: 800; }
 
+/* ---------- 단어 뜻풀이 시트 ---------- */
+.word-modal {
+  position: fixed; inset: 0; z-index: 70; display: none;
+  align-items: flex-end; justify-content: center;
+}
+.word-modal.on { display: flex; }
+.word-backdrop {
+  position: absolute; inset: 0; background: rgba(21, 23, 28, .42);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+  animation: wmFade .24s ease both;
+}
+.word-sheet {
+  position: relative; width: 100%; max-width: 440px;
+  max-height: min(84dvh, 600px); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--card); border-radius: 24px 24px 0 0;
+  padding: 8px 22px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -20px 50px -22px rgba(21, 23, 28, .55);
+  animation: wmUp .3s cubic-bezier(.18, .84, .3, 1) both;
+}
+.word-sheet::before {
+  content: ""; display: block; width: 40px; height: 4px; border-radius: 999px;
+  background: var(--line); margin: 2px auto 14px;
+}
+@keyframes wmUp { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes wmFade { from { opacity: 0; } to { opacity: 1; } }
+.word-sheet:focus { outline: none; }
+.word-close { position: absolute; top: 14px; right: 16px; width: 34px; height: 34px;
+  display: grid; place-items: center; border: 0; border-radius: 50%;
+  background: #F3F1EA; color: var(--ink-2); font-size: 13px; font-weight: 800;
+  cursor: pointer; transition: background .16s, transform .12s;
+}
+.word-close:hover { background: #E9E6DC; }
+.word-close:active { transform: scale(.92); }
+.word-kicker {
+  display: inline-block; font-size: 9.5px; font-weight: 800; letter-spacing: .1em;
+  color: var(--muted);
+}
+.word-title {
+  font-family: var(--head); font-size: 30px; font-weight: 800; letter-spacing: -.045em;
+  line-height: 1.2; margin: 6px 0 0; word-break: keep-all;
+}
+.word-title::after {
+  content: ""; display: block; width: 34px; height: 5px; border-radius: 3px;
+  background: var(--lime); margin-top: 8px;
+}
+.word-sum { margin: 12px 0 0; font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.5; }
+.word-body { margin: 8px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--ink-2); }
+.word-ex {
+  margin: 14px 0 0; padding: 11px 13px 11px 14px;
+  background: #FAF8F2; border-left: 3px solid var(--lime-d); border-radius: 0 12px 12px 0;
+}
+.word-ex span { display: block; font-size: 8.5px; font-weight: 800; letter-spacing: .08em; color: var(--muted); margin-bottom: 3px; }
+.word-ex p { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.55; }
+.word-foot { margin: 14px 0 0; font-size: 10.5px; color: var(--muted); }
+body.is-locked { overflow: hidden; }
+
 /* toast */
 #toast {
   position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 14px);
@@ -524,6 +592,10 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
 @media (min-width: 560px) {
   .app { padding-bottom: 40px; }
   .hero h1 { font-size: 36px; }
+  .word-modal { align-items: center; padding: 24px; }
+  .word-sheet { border-radius: 24px; padding: 8px 24px 24px; }
+  .word-sheet::before { display: none; }
+  .word-close { top: 16px; right: 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -553,9 +625,10 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
       <div class="datechip" id="todayChip">오늘</div>
     </div>
 
-    <div class="marquee" aria-hidden="true">
+    <div class="marquee" id="marquee" role="group" aria-label="최신 신조어 목록">
       <div class="mq-track" id="mqTrack"></div>
     </div>
+    <p class="mq-hint">단어를 눌러 뜻풀이 보기</p>
 
     <form class="card" id="startForm" novalidate>
       <div class="step-head">
@@ -686,6 +759,19 @@ input[type="text"]:focus { outline: none; border-color: var(--ink); box-shadow: 
     무설치 · 무료 · 만 19세 이상 권장
   </p>
 </footer>
+
+<div class="word-modal" id="wordModal" aria-hidden="true">
+  <div class="word-backdrop" id="wordBackdrop"></div>
+  <div class="word-sheet" id="wordSheet" role="dialog" aria-modal="true" aria-labelledby="wordTitle" tabindex="-1">
+    <button type="button" class="word-close" id="wordClose" aria-label="뜻풀이 닫기">✕</button>
+    <span class="word-kicker">최신 신조어 · 뜻풀이</span>
+    <h2 class="word-title" id="wordTitle"></h2>
+    <p class="word-sum" id="wordSum"></p>
+    <p class="word-body" id="wordBody"></p>
+    <div class="word-ex"><span>이렇게 써요</span><p id="wordEx"></p></div>
+    <p class="word-foot">다른 단어도 눌러서 바로 볼 수 있어요.</p>
+  </div>
+</div>
 
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -986,9 +1072,17 @@ function renderToday() {
 }
 
 function renderMarquee() {
-  var words = ['야르', '막나귀', '테무인간', '영크크', '늙크크', '줴줴이야', '오살힘', '책없쾌', '도파밍', '추구미', '짜치다', '뒷공부', '칠가이', '느좋', '럭키비키', '중꺾마', '알잘딱깔센', '꾸안꾸', '갓생', '폼미쳤다'];
-  var once = words.map(function (w) { return '<span class="mq-pill">' + w + '</span>'; }).join('');
-  $('#mqTrack').innerHTML = once + once;
+  var words = SLANG.map(function (it) { return it.w; });
+  function pills(hidden) {
+    return words.map(function (w) {
+      return '<button type="button" class="mq-pill" data-w="' + esc(w) + '"' +
+        (hidden ? ' tabindex="-1" aria-hidden="true"' : ' aria-label="' + esc(w) + ' 뜻 보기"') +
+        '>' + esc(w) + '</button>';
+    }).join('');
+  }
+  var track = $('#mqTrack');
+  track.innerHTML = pills(false) + pills(true);
+  track.style.animationDuration = Math.max(40, words.length * 2) + 's';
 }
 
 function initSelects() {
@@ -1248,10 +1342,56 @@ function finishQuiz() {
    10. 결과 렌더
    ============================================================ */
 function show(id) {
+  if ($('#wordModal').classList.contains('on')) closeWord();
   document.querySelectorAll('.screen').forEach(function (s) {
     s.classList.toggle('on', s.id === id);
   });
   window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ============================================================
+   10-b. 단어 칩 → 뜻풀이 시트
+   ============================================================ */
+var lastChip = null;
+var mqResumeTimer;
+
+function pauseMarquee() {
+  clearTimeout(mqResumeTimer);
+  $('#marquee').classList.add('is-paused');
+}
+function resumeMarquee(delay) {
+  clearTimeout(mqResumeTimer);
+  mqResumeTimer = setTimeout(function () {
+    if (!$('#wordModal').classList.contains('on')) $('#marquee').classList.remove('is-paused');
+  }, delay || 0);
+}
+
+function openWord(w, chip) {
+  var it = SLANG_MAP[w];
+  if (!it) return;
+  lastChip = chip || null;
+  $('#wordTitle').textContent = it.w;
+  $('#wordSum').textContent = it.s;
+  $('#wordBody').textContent = it.m;
+  $('#wordEx').textContent = it.ex;
+  var m = $('#wordModal');
+  m.classList.add('on');
+  m.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('is-locked');
+  pauseMarquee();
+  $('#wordSheet').focus({ preventScroll: true });
+  if (typeof gtag === 'function') gtag('event', 'meme_word_open', { word: it.w });
+}
+
+function closeWord() {
+  var m = $('#wordModal');
+  if (!m.classList.contains('on')) return;
+  m.classList.remove('on');
+  m.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('is-locked');
+  if (lastChip && document.contains(lastChip)) lastChip.focus({ preventScroll: true });
+  lastChip = null;
+  resumeMarquee(0);
 }
 
 function birthLabel() {
@@ -1465,6 +1605,29 @@ $('#restart').addEventListener('click', function () {
 });
 
 $('#copyBtn').addEventListener('click', copyResult);
+
+/* ---- 단어 칩 → 뜻풀이 ---- */
+$('#mqTrack').addEventListener('pointerdown', pauseMarquee);
+$('#mqTrack').addEventListener('pointerup', function () { resumeMarquee(700); });
+$('#mqTrack').addEventListener('focusin', pauseMarquee);
+$('#mqTrack').addEventListener('focusout', function () { resumeMarquee(150); });
+$('#mqTrack').addEventListener('click', function (e) {
+  var chip = e.target.closest('.mq-pill');
+  if (chip && chip.getAttribute('data-w')) openWord(chip.getAttribute('data-w'), chip);
+});
+$('#wordBackdrop').addEventListener('click', closeWord);
+$('#wordClose').addEventListener('click', closeWord);
+document.addEventListener('keydown', function (e) {
+  if (!$('#wordModal').classList.contains('on')) return;
+  if (e.key === 'Escape') { e.preventDefault(); closeWord(); return; }
+  if (e.key !== 'Tab') return;
+  var f = Array.prototype.slice.call(document.querySelectorAll('#wordSheet button, #wordSheet a[href]'))
+    .filter(function (el) { return el.offsetParent !== null; });
+  if (!f.length) return;
+  var first = f[0], last = f[f.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
 
 document.querySelectorAll('.qs-link').forEach(function (a) {
   a.addEventListener('click', function (e) {
