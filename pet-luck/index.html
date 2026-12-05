@@ -1,0 +1,2788 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="description" content="우리 아이 이름·생일·사진으로 보는 오늘의 반려동물 운세. 사진은 서버로 보내지 않고 폰 안에서만 털빛과 분위기를 읽어 오행 아우라로 풀어 드려요. 고양이·강아지·햄스터·토끼·새까지, 집사 궁합과 오늘의 작은 케어 미션, 공유 카드까지 무료.">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="내 반려동물 운세 · 오늘 우리 아이의 기운 | 7초 연구소">
+<meta property="og:description" content="이름과 생일, 사진 한 장으로 오늘 우리 아이의 컨디션·속마음·케어 미션을. 사진은 기기 안에서만 분석해요.">
+<meta property="og:url" content="https://7sec-play.github.io/pet-luck/">
+<meta name="twitter:card" content="summary">
+<title>내 반려동물 운세 · 오늘 우리 아이의 기운 | 7초 연구소</title>
+<link rel="canonical" href="https://7sec-play.github.io/pet-luck/">
+<!-- Google tag (gtag.js) — GA4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2BRCRZWTDY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2BRCRZWTDY');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2699134953752021" crossorigin="anonymous"></script>
+<style>
+/* ============================================================
+   7초 연구소 · 내 반려동물 운세
+   single file · mobile first (390px) · no external assets
+   1 tokens  2 chrome  3 hero  4 form  5 result  6 card/share
+   7 footer  8 responsive  9 motion
+   ============================================================ */
+@font-face {
+  font-family: "HanjaF";
+  src: local("Noto Sans CJK KR"), local("NotoSansCJKkr-Regular"), local("Noto Sans CJK KR Regular"),
+       local("Noto Sans KR"), local("Apple SD Gothic Neo"), local("Malgun Gothic");
+  unicode-range: U+3400-4DBF, U+4E00-9FFF, U+F900-FAFF;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+:root {
+  --bg: #FBF6EC;
+  --bg-2: #F5EDDD;
+  --paper: #FFFDF9;
+  --cream: #F7F0E2;
+  --cream-2: #F1E7D4;
+  --ink: #2C2822;
+  --ink-2: #544C41;
+  --muted: #7A6E5E;
+  --faint: #9C9080;
+  --line: rgba(44, 40, 34, .12);
+  --line-2: rgba(44, 40, 34, .065);
+  --terra: #C2684A;
+  --terra-d: #A44F35;
+  --terra-soft: #F6E4DB;
+  --sage: #7C9270;
+  --sage-d: #5E7354;
+  --sage-soft: #E9EFE2;
+  --sand: #EADFCB;
+  --gold: #C08A4E;
+  --blush: #EFCFC2;
+  --wood: #7C9270;
+  --fire: #C2684A;
+  --earth: #C08A4E;
+  --metal: #9A958A;
+  --water: #6E8FA3;
+  --r: 24px;
+  --shadow: 0 10px 30px rgba(93, 70, 45, .075);
+  --shadow-sm: 0 4px 14px rgba(93, 70, 45, .06);
+  --sans: "HanjaF", "NanumSquareRound", "NanumSquare", -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR",
+          system-ui, sans-serif;
+  --head: "HanjaF", "NanumSquare", "NanumSquareRound", -apple-system, BlinkMacSystemFont,
+          "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR",
+          system-ui, sans-serif;
+}
+
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.66;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+.bgfx {
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(420px 320px at 104% -6%, rgba(194, 104, 74, .13), transparent 70%),
+    radial-gradient(380px 300px at -14% 22%, rgba(124, 146, 112, .13), transparent 72%),
+    radial-gradient(560px 420px at 50% 106%, rgba(234, 223, 203, .75), transparent 74%),
+    radial-gradient(rgba(44, 40, 34, .05) 1px, transparent 1px);
+  background-size: auto, auto, auto, 20px 20px;
+}
+button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; cursor: pointer; }
+::selection { background: var(--terra-soft); color: var(--ink); }
+a { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+
+/* ---------- 2 chrome ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 40;
+  background: rgba(251, 246, 236, .88);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(14px) saturate(130%);
+  border-bottom: 1px solid var(--line-2);
+}
+.topbar-in {
+  display: flex; align-items: center; gap: 10px;
+  height: 54px; max-width: 480px; margin: 0 auto; padding: 0 18px;
+}
+.hub-link {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 12px; font-weight: 700; letter-spacing: -.02em;
+  color: var(--ink-2); text-decoration: none;
+  padding: 7px 10px 7px 6px; margin-left: -6px; border-radius: 10px;
+  transition: background .18s;
+}
+.hub-link:active { background: rgba(44, 40, 34, .06); }
+.top-brand {
+  margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--head); font-size: 12.5px; font-weight: 800; letter-spacing: -.02em;
+  color: var(--ink-2);
+}
+.top-brand .sq {
+  width: 19px; height: 19px; border-radius: 6px;
+  background: var(--terra); color: #FFF8F2;
+  display: grid; place-items: center; font-size: 10.5px; font-weight: 800; letter-spacing: 0;
+}
+.app { max-width: 480px; margin: 0 auto; padding: 0 18px 34px; }
+.screen { display: none; }
+.screen.on { display: block; animation: rise .42s cubic-bezier(.18, .84, .3, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- 3 hero ---------- */
+.hero { padding: 24px 0 18px; position: relative; }
+.kicker {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--head); font-size: 10.5px; font-weight: 800;
+  letter-spacing: .12em; color: var(--tera-d);
+}
+.kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sage); }
+.hero h1 {
+  font-family: var(--head); font-weight: 800;
+  font-size: 31px; line-height: 1.28; letter-spacing: -.045em;
+  margin: 9px 0 0;
+}
+.hero h1 .hl {
+  background: linear-gradient(transparent 58%, var(--terra-soft) 58%, var(--terra-soft) 94%, transparent 94%);
+  padding: 0 2px;
+}
+.hero .lede {
+  margin: 11px 0 0; font-size: 13.5px; line-height: 1.68; color: var(--ink-2);
+  max-width: 31em;
+}
+.hero .lede b { font-weight: 800; color: var(--ink); }
+.pet-strip {
+  display: flex; align-items: center; gap: 0; margin: 18px 0 2px;
+  padding-left: 4px;
+}
+.pet-strip .ps {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--paper); border: 1.5px solid var(--line);
+  box-shadow: var(--shadow-sm); overflow: hidden;
+  margin-left: -8px; flex: 0 0 auto;
+  display: grid; place-items: center;
+}
+.pet-strip .ps:first-child { margin-left: 0; }
+.pet-strip .ps svg { width: 100%; height: 100%; display: block; }
+.pet-strip .ps:nth-child(2) { transform: translateY(-5px); }
+.pet-strip .ps:nth-child(4) { transform: translateY(-5px); }
+.pet-strip .cap {
+  margin-left: 10px; font-size: 11.5px; font-weight: 700; color: var(--muted);
+  line-height: 1.35; letter-spacing: -.01em;
+}
+
+/* ---------- 4 form ---------- */
+.fcard {
+  background: var(--paper); border: 1px solid var(--line-2);
+  border-radius: var(--r); padding: 17px 17px 16px;
+  box-shadow: var(--shadow-sm); margin-bottom: 12px;
+}
+.fhead { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; }
+.fhead .step {
+  flex: 0 0 auto; width: 24px; height: 24px; border-radius: 8px;
+  background: var(--sage-soft); color: var(--sage-d);
+  display: grid; place-items: center;
+  font-family: var(--head); font-size: 10.5px; font-weight: 800; letter-spacing: 0;
+}
+.fhead h2 {
+  margin: 0; font-family: var(--head); font-size: 15.5px; font-weight: 800;
+  letter-spacing: -.03em; line-height: 1.35;
+}
+.fhead .opt {
+  font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: .02em;
+  color: var(--muted); background: var(--cream); border-radius: 999px;
+  padding: 2px 7px; margin-left: 2px; vertical-align: 1px;
+}
+.fhint { margin: -4px 0 11px; font-size: 12px; line-height: 1.55; color: var(--muted); }
+.fhint b { color: var(--terra-d); }
+
+.chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+.chip {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  height: 44px; padding: 0 6px;
+  background: var(--paper); border: 1.5px solid var(--line);
+  border-radius: 13px; color: var(--ink-2);
+  font-size: 12.5px; font-weight: 700; letter-spacing: -.02em;
+  transition: border-color .16s, background .16s, color .16s, transform .12s;
+}
+.chip .ce { font-size: 16px; line-height: 1; }
+.chip:active { transform: scale(.97); }
+.chip.on {
+  background: var(--terra-soft); border-color: var(--terra);
+  color: var(--terra-d);
+}
+.chip .ce { font-family: "Noto Color Emoji", "Apple Color Emoji", sans-serif; }
+
+.subfield { margin-top: 10px; }
+.subfield label {
+  display: block; font-size: 12px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px;
+}
+.subfield label span { color: var(--faint); font-weight: 700; }
+.text-in, .num-in, select {
+  width: 100%; height: 48px; border: 1.5px solid var(--line);
+  background: #FFFEFB; border-radius: 13px; padding: 0 13px;
+  font-size: 16px; color: var(--ink);
+  transition: border-color .16s, box-shadow .16s;
+}
+.text-in::placeholder, .num-in::placeholder { color: var(--faint); font-weight: 400; }
+.text-in:focus, .num-in:focus, select:focus {
+  outline: none; border-color: var(--terra); box-shadow: 0 0 0 3px rgba(194, 104, 74, .12);
+}
+select {
+  appearance: none; -webkit-appearance: none;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+    linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 21px, calc(100% - 12px) 21px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 30px; font-weight: 700;
+}
+.hint { margin: 8px 0 0; font-size: 11.5px; line-height: 1.55; color: var(--muted); }
+.hint.err { color: var(--terra-d); font-weight: 700; }
+.hint.ok { color: var(--sage-d); font-weight: 700; }
+
+.seg {
+  display: flex; gap: 4px; padding: 4px; background: var(--cream);
+  border-radius: 13px; margin-bottom: 10px;
+}
+.seg button {
+  flex: 1 1 0; height: 36px; border: 0; border-radius: 10px; background: transparent;
+  color: var(--muted); font-size: 13px; font-weight: 800; letter-spacing: -.02em;
+  transition: background .16s, color .16s, box-shadow .16s;
+}
+.seg button.on {
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 2px 8px rgba(93, 70, 45, .1);
+}
+.seg.small { margin-bottom: 9px; }
+.seg.small button { height: 33px; font-size: 12.5px; }
+.seg.small { background: rgba(247, 240, 226, .9); }
+
+.num-wrap { position: relative; display: block; }
+.num-in {
+  height: 54px; font-size: 21px; font-weight: 800; letter-spacing: .14em;
+  font-variant-numeric: tabular-nums; padding-right: 54px;
+}
+.num-wrap > span {
+  position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+  font-size: 10.5px; font-weight: 800; color: var(--faint); letter-spacing: .02em;
+  background: var(--cream); border-radius: 999px; padding: 2px 7px; pointer-events: none;
+}
+.or {
+  display: flex; align-items: center; gap: 10px;
+  margin: 11px 0 9px; color: var(--faint);
+  font-size: 10.5px; font-weight: 800; letter-spacing: .06em;
+}
+.or::before, .or::after { content: ""; height: 1px; background: var(--line-2); flex: 1; }
+.date-row { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 7px; }
+.date-row select { height: 47px; font-size: 14px; padding-left: 11px; }
+.date-row.dis { opacity: .42; pointer-events: none; }
+.leap-row { margin-top: 8px; }
+
+.chk {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-top: 11px; font-size: 12.5px; font-weight: 700; color: var(--ink-2);
+  cursor: pointer; line-height: 1.45;
+}
+.chk input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chk i {
+  flex: 0 0 auto; width: 19px; height: 19px; margin-top: 1px;
+  border: 1.5px solid rgba(44, 40, 34, .28); border-radius: 6px;
+  background: #FFFEFB; position: relative; transition: background .15s, border-color .15s;
+}
+.chk input:checked + i { background: var(--sage); border-color: var(--sage); }
+.chk input:checked + i::after {
+  content: ""; position: absolute; left: 5.4px; top: 2.2px;
+  width: 5px; height: 9px; border: solid #fff; border-width: 0 2px 2px 0;
+  transform: rotate(42deg);
+}
+.chk input:focus-visible + i { outline: 2px solid var(--terra); outline-offset: 2px; }
+.chk span { color: var(--faint); font-weight: 500; }
+.chk.dis { opacity: .45; pointer-events: none; }
+
+.drop {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 3px; padding: 21px 14px 19px;
+  border: 1.5px dashed rgba(194, 104, 74, .38);
+  border-radius: 16px; background:
+    radial-gradient(240px 120px at 50% 0%, rgba(246, 228, 219, .55), transparent 70%),
+    #FFFEFB;
+  text-align: center; cursor: pointer;
+  transition: border-color .16s, background .16s;
+}
+.drop:active { border-color: var(--terra); background: var(--terra-soft); }
+.drop-ico { font-size: 23px; line-height: 1.2; }
+.drop b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.drop span:last-child { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+.privacy {
+  display: flex; gap: 8px; align-items: flex-start;
+  margin-top: 10px; padding: 10px 11px;
+  background: var(--sage-soft); border-radius: 12px;
+}
+.privacy > span { font-size: 14px; line-height: 1.3; font-family: "Noto Color Emoji", sans-serif; }
+.privacy p { margin: 0; font-size: 11.3px; line-height: 1.55; color: var(--sage-d); }
+.privacy b { font-weight: 800; color: #465839; }
+.preview {
+  display: flex; align-items: center; gap: 11px;
+  margin-top: 11px; padding: 9px; background: var(--cream); border-radius: 14px;
+  position: relative;
+}
+.preview img {
+  width: 58px; height: 58px; border-radius: 11px; object-fit: cover;
+  flex: 0 0 auto; border: 1px solid rgba(44, 40, 34, .1);
+}
+.preview-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 1px; }
+.preview-meta b { font-size: 12.5px; font-weight: 800; color: var(--sage-d); }
+.preview-meta span { font-size: 11px; color: var(--muted); line-height: 1.4; }
+.preview .rm {
+  flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--paper); color: var(--muted);
+  font-size: 12px; line-height: 1; display: grid; place-items: center;
+}
+.preview .rm:active { background: var(--terra-soft); color: var(--terra-d); }
+
+.cta-wrap { margin: 16px 0 4px; }
+.cta {
+  width: 100%; height: 56px; border: 0; border-radius: 18px;
+  background: linear-gradient(180deg, #CE7354, var(--terra) 55%, var(--terra-d));
+  color: #FFF9F4; font-family: var(--head); font-size: 16.5px; font-weight: 800;
+  letter-spacing: -.02em; box-shadow: 0 10px 24px rgba(164, 79, 53, .26);
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  transition: transform .12s, box-shadow .16s, opacity .16s;
+}
+.cta:active { transform: translateY(1px) scale(.995); box-shadow: 0 5px 14px rgba(164, 79, 53, .24); }
+.cta:disabled { opacity: .6; }
+.cta .ar { font-weight: 400; font-size: 17px; transform: translateY(-1px); }
+.cta-note { margin: 9px 0 0; text-align: center; font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: .01em; }
+.form-error {
+  margin: 10px 0 0; padding: 10px 12px; border-radius: 12px;
+  background: var(--terra-soft); color: var(--terra-d);
+  font-size: 12.5px; font-weight: 700; line-height: 1.5;
+}
+.trust {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 14px 0 2px; font-size: 10.5px; font-weight: 700; color: var(--faint);
+}
+.trust i { width: 3px; height: 3px; border-radius: 50%; background: var(--faint); display: inline-block; }
+
+/* ---------- 5 result ---------- */
+.res-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 0 4px;
+}
+.ghost {
+  border: 0; background: transparent; color: var(--muted);
+  font-size: 12.5px; font-weight: 800; padding: 7px 8px 7px 4px; border-radius: 10px;
+  letter-spacing: -.02em;
+}
+.ghost:active { background: rgba(44, 40, 34, .06); }
+.date-chip {
+  font-size: 11px; font-weight: 800; color: var(--muted);
+  background: var(--paper); border: 1px solid var(--line-2);
+  border-radius: 999px; padding: 4px 10px;
+}
+.res-hero {
+  display: flex; align-items: center; gap: 15px;
+  padding: 14px 0 15px;
+}
+.portrait {
+  flex: 0 0 auto; width: 122px; height: 122px; border-radius: 34px;
+  overflow: hidden; background: var(--cream);
+  border: 1.5px solid rgba(44, 40, 34, .1);
+  box-shadow: var(--shadow);
+  position: relative;
+}
+.portrait::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .5); pointer-events: none;
+}
+.portrait svg, .portrait img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.res-id { min-width: 0; flex: 1; }
+.res-sp { margin: 0 0 2px; font-size: 11.5px; font-weight: 800; color: var(--muted); letter-spacing: .01em; overflow-wrap: anywhere; }
+.res-name {
+  margin: 0 0 7px; font-family: var(--head); font-size: 30px; font-weight: 800;
+  letter-spacing: -.045em; line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.grade-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  margin: 0; padding: 5px 11px; border-radius: 999px;
+  background: var(--terra-soft); color: var(--terra-d);
+  font-size: 12px; font-weight: 800; letter-spacing: -.01em;
+}
+.grade-pill .st { font-size: 10px; letter-spacing: .06em; color: var(--gold); }
+
+.score-card {
+  display: flex; align-items: center; gap: 16px;
+  background: var(--paper); border: 1px solid var(--line-2);
+  border-radius: var(--r); padding: 16px 16px 15px;
+  box-shadow: var(--shadow-sm);
+}
+.ring {
+  --pct: 0; --col: var(--terra);
+  flex: 0 0 auto; width: 92px; height: 92px; border-radius: 50%;
+  background: conic-gradient(var(--col) calc(var(--pct) * 1%), var(--cream) 0);
+  display: grid; place-items: center; position: relative;
+}
+.ring::before { content: ""; position: absolute; inset: 8px; border-radius: 50%; background: var(--paper); }
+.ring > div { position: relative; text-align: center; line-height: 1; }
+.ring b { font-family: var(--head); font-size: 30px; font-weight: 800; letter-spacing: -.04em; display: block; }
+.ring span { font-size: 9.5px; font-weight: 800; color: var(--faint); letter-spacing: .02em; }
+.score-side { min-width: 0; flex: 1; }
+.score-side .k { margin: 0 0 1px; font-size: 10.5px; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+.score-title { margin: 0 0 3px; font-family: var(--head); font-size: 17.5px; font-weight: 800; letter-spacing: -.03em; }
+.score-sum { margin: 0; font-size: 12px; line-height: 1.55; color: var(--ink-2); }
+
+.blk {
+  background: var(--paper); border: 1px solid var(--line-2);
+  border-radius: var(--r); padding: 17px; margin-top: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.blk-head { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; }
+.blk-head .ico {
+  flex: 0 0 auto; width: 25px; height: 25px; border-radius: 8px;
+  background: var(--sage-soft); color: var(--sage-d);
+  display: grid; place-items: center; font-size: 12.5px;
+  font-family: "Noto Color Emoji", sans-serif;
+}
+.blk-head h3 { margin: 0; font-family: var(--head); font-size: 14.5px; font-weight: 800; letter-spacing: -.03em; }
+.blk-head .tag {
+  margin-left: auto; font-size: 9.5px; font-weight: 800; color: var(--faint);
+  letter-spacing: .04em;
+}
+
+.aura-line { display: flex; align-items: baseline; gap: 7px; flex-wrap: wrap; margin: 0 0 10px; }
+.aura-line b { font-family: var(--head); font-size: 21px; font-weight: 800; letter-spacing: -.04em; }
+.aura-line span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.swatch {
+  width: 15px; height: 15px; border-radius: 5px; display: inline-block;
+  border: 1px solid rgba(44, 40, 34, .12); vertical-align: -2px; margin-right: 5px;
+}
+.bars { display: grid; gap: 6px; }
+.brow { display: grid; grid-template-columns: 34px 1fr 34px; align-items: center; gap: 8px; }
+.brow .bl { font-size: 11px; font-weight: 800; color: var(--ink-2); }
+.brow .bv { font-size: 10.5px; font-weight: 800; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.track { height: 7px; background: var(--cream); border-radius: 999px; overflow: hidden; }
+.fill { height: 100%; border-radius: 999px; }
+.metrics {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px;
+  margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--line);
+}
+.metric { background: var(--cream); border-radius: 10px; padding: 7px 8px 8px; }
+.metric .mk { display: flex; justify-content: space-between; gap: 4px; font-size: 9.5px; font-weight: 800; color: var(--muted); }
+.metric .mk b { color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.metric .track { height: 4px; margin-top: 5px; background: rgba(44, 40, 34, .08); }
+.aura-text { margin: 11px 0 0; font-size: 12.8px; line-height: 1.72; color: var(--ink-2); }
+.aura-note { margin: 9px 0 0; font-size: 10.5px; color: var(--faint); line-height: 1.5; }
+.aura-add {
+  margin-top: 10px; width: 100%; height: 40px; border-radius: 12px;
+  border: 1.5px dashed rgba(194, 104, 74, .4); background: #FFFEFB;
+  color: var(--terra-d); font-size: 12px; font-weight: 800;
+}
+.aura-add:active { background: var(--terra-soft); }
+
+.mind-item {
+  padding: 11px 12px; border-radius: 13px; background: var(--cream);
+  border-left: 3px solid var(--blush);
+}
+.mind-item + .mind-item { margin-top: 7px; }
+.mind-b { margin: 0 0 3px; font-size: 12px; font-weight: 800; color: var(--ink-2); line-height: 1.5; }
+.mind-t { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--terra-d); line-height: 1.55; }
+.mind-note { margin: 10px 0 0; font-size: 12.5px; line-height: 1.7; color: var(--ink-2); }
+.mind-note b { font-weight: 800; }
+
+.mission { display: flex; gap: 10px; align-items: flex-start; }
+.mission + .mission { margin-top: 11px; padding-top: 11px; border-top: 1px dashed var(--line); }
+.mission .no {
+  flex: 0 0 auto; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--sage-soft); color: var(--sage-d);
+  display: grid; place-items: center; font-family: var(--head); font-size: 11px; font-weight: 800;
+}
+.mission .body { min-width: 0; flex: 1; }
+.mission .top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mission .mt { font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.mission .time {
+  font-size: 9.5px; font-weight: 800; color: var(--sage-d);
+  background: var(--sage-soft); border-radius: 999px; padding: 1px 7px; letter-spacing: .02em;
+}
+.mission .why { margin: 3px 0 0; font-size: 11.3px; line-height: 1.55; color: var(--muted); }
+.caution {
+  display: flex; gap: 7px; margin-top: 12px; padding: 9px 10px;
+  background: var(--terra-soft); border-radius: 11px;
+  font-size: 11.3px; line-height: 1.55; color: var(--terra-d); font-weight: 700;
+}
+.caution b { flex: 0 0 auto; font-weight: 800; }
+
+.luck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.luck-item {
+  background: var(--cream); border-radius: 13px; padding: 9px 11px 10px;
+}
+.luck-item .lk {
+  font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: .04em;
+  display: flex; align-items: center; gap: 4px;
+}
+.luck-item .lv { margin-top: 2px; font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.luck-item .lsub { font-size: 10px; color: var(--faint); font-weight: 700; margin-top: 1px; }
+
+.compat {
+  background:
+    radial-gradient(300px 160px at 100% 0%, rgba(194, 104, 74, .13), transparent 70%),
+    var(--paper);
+}
+.compat-top { display: flex; align-items: center; gap: 13px; }
+.compat-score {
+  flex: 0 0 auto; width: 68px; height: 68px; border-radius: 50%;
+  background: var(--terra-soft); color: var(--terra-d);
+  display: grid; place-items: center; text-align: center; line-height: 1;
+}
+.compat-score b { font-family: var(--head); font-size: 24px; font-weight: 800; letter-spacing: -.04em; display: block; }
+.compat-score span { font-size: 8.5px; font-weight: 800; color: var(--terra); letter-spacing: .02em; }
+.compat-copy { min-width: 0; flex: 1; }
+.compat-copy .ck { margin: 0 0 1px; font-size: 9.5px; font-weight: 800; color: var(--muted); letter-spacing: .05em; }
+.compat-copy .ct { margin: 0; font-family: var(--head); font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
+.compat-copy .cs { margin: 2px 0 0; font-size: 11.5px; color: var(--muted); }
+.compat-line { margin: 11px 0 0; font-size: 12.8px; line-height: 1.7; color: var(--ink-2); }
+.compat-tip {
+  margin-top: 9px; padding: 9px 11px; border-radius: 11px;
+  background: var(--sage-soft); color: var(--sage-d);
+  font-size: 11.5px; font-weight: 700; line-height: 1.55;
+}
+
+.share .blk-head .tag { color: var(--terra-d); }
+.card-frame {
+  border-radius: 16px; overflow: hidden; background: var(--cream);
+  border: 1px solid var(--line); box-shadow: 0 8px 24px rgba(93, 70, 45, .1);
+  min-height: 120px; position: relative;
+}
+.card-frame img { display: block; width: 100%; height: auto; }
+.card-frame .loading {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.share-btns { display: grid; grid-template-columns: 1.35fr 1fr; gap: 7px; margin-top: 11px; }
+.btn {
+  height: 46px; border-radius: 13px; border: 1.5px solid var(--line);
+  background: var(--paper); color: var(--ink);
+  font-size: 13px; font-weight: 800; letter-spacing: -.02em;
+}
+.btn:active { background: var(--cream); }
+.btn.primary {
+  border: 0; background: linear-gradient(180deg, #CE7354, var(--terra-d));
+  color: #FFF9F4; box-shadow: 0 6px 16px rgba(164, 79, 53, .22);
+}
+.btn.primary:active { box-shadow: 0 3px 10px rgba(164, 79, 53, .2); }
+.hint.center { text-align: center; }
+
+.disclaimer {
+  margin: 20px 2px 0; text-align: center; font-size: 10.5px; line-height: 1.7; color: var(--faint);
+}
+.disclaimer b { color: var(--muted); }
+
+.toast {
+  position: fixed; left: 50%; bottom: calc(22px + env(safe-area-inset-bottom));
+  transform: translate(-50%, 14px);
+  background: #2C2822; color: #FFF9F2;
+  font-size: 12.5px; font-weight: 700; line-height: 1.45;
+  padding: 10px 16px; border-radius: 999px; text-align: center;
+  box-shadow: 0 8px 24px rgba(44, 40, 34, .28);
+  opacity: 0; pointer-events: none; z-index: 90; max-width: 86vw;
+  transition: opacity .2s, transform .2s;
+}
+.toast.on { opacity: 1; transform: translate(-50%, 0); }
+.seg.dis { opacity: .4; pointer-events: none; }
+input:disabled, select:disabled { opacity: .55; background: #F6F0E4; }
+
+/* ad slots — never shown unless body.ads-on is set at deploy time */
+.ad { display: none; }
+body:not(.ads-on) .ad[data-ad] { display: none !important; }
+
+/* ---------- 7 footer ---------- */
+.foot {
+  max-width: 480px; margin: 26px auto 0; padding: 20px 18px 34px;
+  border-top: 1px solid var(--line-2); text-align: center;
+  color: var(--faint); font-size: 11px;
+}
+.foot a { color: var(--muted); font-weight: 800; text-decoration: none; }
+.foot .dot { margin: 0 6px; color: var(--line); }
+.foot p { margin: 5px 0 0; }
+
+/* ---------- 8 responsive ---------- */
+@media (max-width: 380px) {
+  .app { padding: 0 14px 30px; }
+  .hero h1 { font-size: 28px; }
+  .res-name { font-size: 27px; }
+  .portrait { width: 108px; height: 108px; border-radius: 30px; }
+  .score-card { gap: 12px; padding: 14px; }
+  .ring { width: 82px; height: 82px; }
+  .ring b { font-size: 27px; }
+  .chips { gap: 6px; }
+  .chip { font-size: 12px; height: 42px; }
+  .blk { padding: 15px; }
+}
+@media (min-width: 481px) {
+  .app { padding-bottom: 46px; }
+}
+
+/* ---------- 9 motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .screen.on, .hero, .pet-strip .ps { animation: none !important; }
+  * { transition-duration: .001ms !important; }
+}
+</style>
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="hub-link" href="https://7sec-play.github.io/" aria-label="7초 연구소로 돌아가기">← 7초 연구소</a>
+    <span class="top-brand"><span class="sq">7</span>반려동물 운세</span>
+  </div>
+</header>
+
+<main class="app">
+
+  <!-- ============ HOME ============ -->
+  <section id="home" class="screen on">
+    <div class="hero">
+      <p class="kicker"><span class="dot"></span>7초 연구소 · 반려동물 운세</p>
+      <h1>오늘, 우리 아이의<br><span class="hl">기운</span>을 읽어볼까요?</h1>
+      <p class="lede">이름과 생일, 사진 한 장이면 충분해요. 사진은 <b>폰 안에서만</b> 읽고, 결과는 오늘 하루 동안 그대로예요.</p>
+      <div class="pet-strip" id="petStrip" aria-hidden="true"></div>
+    </div>
+
+    <form id="petForm" novalidate>
+
+      <section class="fcard">
+        <div class="fhead"><span class="step">01</span><h2>누구의 운세를 볼까요?</h2></div>
+        <div class="chips" id="speciesChips" role="radiogroup" aria-label="반려동물 종">
+          <button type="button" class="chip on" data-sp="cat" role="radio" aria-checked="true"><span class="ce">🐱</span>고양이</button>
+          <button type="button" class="chip" data-sp="dog" role="radio" aria-checked="false"><span class="ce">🐶</span>강아지</button>
+          <button type="button" class="chip" data-sp="hamster" role="radio" aria-checked="false"><span class="ce">🐹</span>햄스터</button>
+          <button type="button" class="chip" data-sp="rabbit" role="radio" aria-checked="false"><span class="ce">🐰</span>토끼</button>
+          <button type="button" class="chip" data-sp="bird" role="radio" aria-checked="false"><span class="ce">🦜</span>새</button>
+          <button type="button" class="chip" data-sp="etc" role="radio" aria-checked="false"><span class="ce">🐾</span>직접 입력</button>
+        </div>
+        <div class="subfield" id="speciesDetailWrap" hidden>
+          <label for="speciesDetail" id="speciesDetailLabel">어떤 아이인가요? <span>선택</span></label>
+          <input id="speciesDetail" class="text-in" type="text" maxlength="16" placeholder="예: 앵무새, 거북이" autocomplete="off">
+        </div>
+      </section>
+
+      <section class="fcard">
+        <div class="fhead"><span class="step">02</span><h2>이름</h2></div>
+        <input id="petName" class="text-in" type="text" maxlength="12" placeholder="예: 보리" autocomplete="off" aria-label="반려동물 이름">
+        <p class="hint">이름은 결과와 카드에만 쓰이고 어디에도 저장되지 않아요.</p>
+      </section>
+
+      <section class="fcard">
+        <div class="fhead"><span class="step">03</span><h2>생일 또는 입양일</h2></div>
+
+        <div class="seg" id="dateType" role="tablist" aria-label="날짜 종류">
+          <button type="button" class="on" data-dt="birth" role="tab" aria-selected="true">생일</button>
+          <button type="button" data-dt="adopt" role="tab" aria-selected="false">입양일</button>
+        </div>
+        <div class="seg small" id="calType" role="tablist" aria-label="달력 종류">
+          <button type="button" class="on" data-cal="solar" role="tab" aria-selected="true">양력</button>
+          <button type="button" data-cal="lunar" role="tab" aria-selected="false">음력</button>
+        </div>
+
+        <label class="num-wrap" for="bNum">
+          <input id="bNum" class="num-in" type="text" inputmode="numeric" maxlength="8" placeholder="20210314" autocomplete="off" aria-describedby="bHint">
+          <span>8자리</span>
+        </label>
+
+        <div class="or"><span>또는 직접 고르기</span></div>
+        <div class="date-row" id="dateRow">
+          <select id="bY" aria-label="태어난 해"><option value="">년</option></select>
+          <select id="bM" aria-label="태어난 달"><option value="">월</option></select>
+          <select id="bD" aria-label="태어난 날"><option value="">일</option></select>
+        </div>
+        <label class="chk leap-row" id="leapWrap" hidden><input type="checkbox" id="bLeap"><i></i>윤달이에요</label>
+
+        <label class="chk" id="unknownWrap"><input type="checkbox" id="bUnknown"><i></i>생일을 몰라요 <span>— 이름과 종으로만 볼게요</span></label>
+        <p class="hint" id="bHint">생일을 몰라도 괜찮아요. 체크하면 이름과 종으로 봐 드려요.</p>
+      </section>
+
+      <section class="fcard">
+        <div class="fhead"><span class="step">04</span><h2>보호자 생년월일</h2><span class="opt">선택</span></div>
+        <p class="fhint">입력하면 <b>오늘의 집사 궁합</b>까지 함께 봐 드려요.</p>
+        <div class="seg small" id="gCal" role="tablist" aria-label="보호자 달력 종류">
+          <button type="button" class="on" data-gcal="solar" role="tab" aria-selected="true">양력</button>
+          <button type="button" data-gcal="lunar" role="tab" aria-selected="false">음력</button>
+        </div>
+        <label class="num-wrap" for="gNum">
+          <input id="gNum" class="num-in" type="text" inputmode="numeric" maxlength="8" placeholder="19880709" autocomplete="off" aria-describedby="gHint">
+          <span>8자리</span>
+        </label>
+        <p class="hint" id="gHint">비워 두면 궁합은 건너뛰어요.</p>
+      </section>
+
+      <section class="fcard">
+        <div class="fhead"><span class="step">05</span><h2>사진</h2><span class="opt">선택</span></div>
+        <label class="drop" id="drop" for="photoInput">
+          <span class="drop-ico">📷</span>
+          <b>사진을 올려 주세요</b>
+          <span>털빛과 분위기를 읽어 오늘의 아우라를 봐 드려요</span>
+        </label>
+        <input id="photoInput" type="file" accept="image/*" hidden>
+        <div class="privacy">
+          <span>🔒</span>
+          <p><b>사진은 서버로 전송·저장되지 않고 내 폰 안에서만 분석돼요.</b><br>새로고침하면 사라지고, 카드로 저장할 때만 이미지에 함께 담겨요.</p>
+        </div>
+        <div class="preview" id="photoPreview" hidden>
+          <img id="photoImg" alt="업로드한 반려동물 사진 미리보기">
+          <div class="preview-meta">
+            <b id="photoStatus">사진 분석 완료</b>
+            <span id="photoSub"></span>
+          </div>
+          <button type="button" class="rm" id="photoRemove" aria-label="사진 지우기">✕</button>
+        </div>
+      </section>
+
+      <div class="cta-wrap">
+        <button type="submit" class="cta" id="submitBtn">오늘의 운세 보기 <span class="ar">→</span></button>
+        <p class="cta-note">서버 저장 0% · 설치 없이 무료 · 30초</p>
+        <p class="form-error" id="formError" role="alert" hidden></p>
+      </div>
+    </form>
+
+    <div class="trust"><span>사진은 기기 안에서만</span><i></i><span>로그인 없음</span><i></i><span>오늘 하루 고정</span></div>
+    <div class="ad" data-ad="below-form" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="result" class="screen" aria-live="polite">
+    <div class="res-nav">
+      <button type="button" class="ghost" id="backBtn">← 다시 입력</button>
+      <span class="date-chip" id="resDate"></span>
+    </div>
+
+    <div class="res-hero">
+      <div class="portrait" id="resPortrait"></div>
+      <div class="res-id">
+        <p class="res-sp" id="resSpecies"></p>
+        <h2 class="res-name" id="resName"></h2>
+        <p class="grade-pill" id="resGrade"></p>
+      </div>
+    </div>
+
+    <div class="score-card">
+      <div class="ring" id="scoreRing"><div><b id="scoreNum">0</b><span>/100</span></div></div>
+      <div class="score-side">
+        <p class="k">오늘의 컨디션</p>
+        <p class="score-title" id="scoreTitle"></p>
+        <p class="score-sum" id="scoreSum"></p>
+      </div>
+    </div>
+
+    <section class="blk" id="auraBlock"></section>
+    <section class="blk" id="mindBlock"></section>
+    <section class="blk" id="missionBlock"></section>
+    <section class="blk" id="luckBlock"></section>
+    <section class="blk compat" id="compatBlock" hidden></section>
+
+    <section class="blk share" id="shareBlock">
+      <div class="blk-head"><span class="ico">🖼</span><h3>오늘의 카드</h3><span class="tag">1080×1350</span></div>
+      <div class="card-frame" id="cardFrame">
+        <div class="loading" id="cardLoading">카드를 만드는 중…</div>
+        <img id="cardPreview" alt="오늘의 운세 카드 미리보기" hidden>
+      </div>
+      <div class="share-btns">
+        <button type="button" class="btn primary" id="saveCard">카드 PNG 저장</button>
+        <button type="button" class="btn" id="copyText">텍스트 복사</button>
+      </div>
+      <p class="hint center">인스타 스토리·스레드에 바로 올릴 수 있어요.</p>
+    </section>
+
+    <p class="disclaimer">
+      <b>재미로 보는 운세예요.</b> 아이의 건강 이상이 보이면 수의사 선생님과 상담해 주세요.<br>
+      입력한 정보와 사진은 서버로 전송되지 않고 이 브라우저 안에서만 쓰여요.
+    </p>
+    <div class="ad" data-ad="below-result" aria-hidden="true"></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<footer class="foot">
+  <a href="https://7sec-play.github.io/">7초 연구소</a><span class="dot">·</span><a href="https://7sec-play.github.io/">다른 도구 보기</a>
+  <p>설치 없이 바로 쓰는 무료 도구</p>
+</footer>
+
+<div id="portraits" hidden aria-hidden="true">
+
+  <!-- 고양이 -->
+  <svg id="pv-cat" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="catBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F9ECDD"/><stop offset="1" stop-color="#EFD7BE"/>
+      </linearGradient>
+      <linearGradient id="catFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F6D2A8"/><stop offset="1" stop-color="#E5A96F"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#catBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#E6CBB0" stroke-width="3"/>
+    <ellipse cx="240" cy="470" rx="150" ry="18" fill="#D9A26C" opacity=".18"/>
+    <ellipse cx="240" cy="408" rx="132" ry="92" fill="url(#catFur)"/>
+    <ellipse cx="240" cy="428" rx="74" ry="60" fill="#FBECDA" opacity=".92"/>
+    <path d="M146 206 L126 92 L218 140 Z" fill="#EDB57C" stroke="#DB9A5F" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M334 206 L354 92 L262 140 Z" fill="#EDB57C" stroke="#DB9A5F" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M156 186 L146 124 L198 152 Z" fill="#E9A9A2"/>
+    <path d="M324 186 L334 124 L282 152 Z" fill="#E9A9A2"/>
+    <ellipse cx="240" cy="236" rx="120" ry="110" fill="url(#catFur)"/>
+    <path d="M216 140 q8 20 2 38" stroke="#D2915A" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M240 136 v42" stroke="#D2915A" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M264 140 q-8 20 -2 38" stroke="#D2915A" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <g>
+      <path d="M164 228 q32 -26 64 0 q-32 24 -64 0" fill="#FBF7EC"/>
+      <circle cx="196" cy="227" r="18" fill="#8FAE6B"/>
+      <ellipse cx="196" cy="227" rx="5.5" ry="15" fill="#2E2A24"/>
+      <circle cx="189" cy="219" r="4.5" fill="#FFFFFF" opacity=".92"/>
+      <path d="M164 228 q32 -26 64 0" fill="none" stroke="#B77E4E" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g>
+      <path d="M252 228 q32 -26 64 0 q-32 24 -64 0" fill="#FBF7EC"/>
+      <circle cx="284" cy="227" r="18" fill="#8FAE6B"/>
+      <ellipse cx="284" cy="227" rx="5.5" ry="15" fill="#2E2A24"/>
+      <circle cx="277" cy="219" r="4.5" fill="#FFFFFF" opacity=".92"/>
+      <path d="M252 228 q32 -26 64 0" fill="none" stroke="#B77E4E" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <path d="M231 266 q9 -7 18 0 q-9 11 -18 0" fill="#C97F6D"/>
+    <path d="M240 274 v8" stroke="#9A5B4B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240 282 q-11 10 -21 1" fill="none" stroke="#9A5B4B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240 282 q11 10 21 1" fill="none" stroke="#9A5B4B" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#A9744B" stroke-width="2.6" stroke-linecap="round" opacity=".55">
+      <path d="M206 278 L150 268"/><path d="M206 288 L148 288"/><path d="M206 298 L152 308"/>
+      <path d="M274 278 L330 268"/><path d="M274 288 L332 288"/><path d="M274 298 L328 308"/>
+    </g>
+    <ellipse cx="170" cy="272" rx="18" ry="10" fill="#E9A9A2" opacity=".35"/>
+    <ellipse cx="310" cy="272" rx="18" ry="10" fill="#E9A9A2" opacity=".35"/>
+    <path d="M176 330 q64 26 128 0 l-5 20 q-59 22 -118 0 Z" fill="#7C9270"/>
+    <circle cx="240" cy="352" r="13" fill="#C08A4E"/>
+    <circle cx="240" cy="352" r="5" fill="#E8C99B"/>
+  </svg>
+
+  <!-- 강아지 -->
+  <svg id="pv-dog" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="dogBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EFF3E8"/><stop offset="1" stop-color="#DCE5D2"/>
+      </linearGradient>
+      <linearGradient id="dogFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCAE7C"/><stop offset="1" stop-color="#C08B58"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#dogBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#CBD8C0" stroke-width="3"/>
+    <ellipse cx="240" cy="420" rx="132" ry="84" fill="url(#dogFur)"/>
+    <ellipse cx="240" cy="438" rx="76" ry="52" fill="#F3DFC4" opacity=".9"/>
+    <path d="M158 184 C 116 196 104 262 110 324 C 115 378 148 392 170 360 C 150 320 148 248 158 184 Z" fill="#8A5F42"/>
+    <path d="M322 184 C 364 196 376 262 370 324 C 365 378 332 392 310 360 C 330 320 332 248 322 184 Z" fill="#8A5F42"/>
+    <ellipse cx="240" cy="238" rx="116" ry="110" fill="url(#dogFur)"/>
+    <ellipse cx="196" cy="220" rx="48" ry="44" fill="#B9855C" opacity=".45"/>
+    <ellipse cx="240" cy="286" rx="70" ry="52" fill="#F8EAD6"/>
+    <g>
+      <circle cx="198" cy="224" r="11" fill="#3A2E25"/>
+      <circle cx="194" cy="220" r="4" fill="#FFFFFF" opacity=".9"/>
+      <circle cx="282" cy="224" r="11" fill="#3A2E25"/>
+      <circle cx="278" cy="220" r="4" fill="#FFFFFF" opacity=".9"/>
+    </g>
+    <path d="M184 202 q14 -8 28 -1" fill="none" stroke="#8A5F42" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+    <path d="M268 201 q14 -7 28 1" fill="none" stroke="#8A5F42" stroke-width="3.5" stroke-linecap="round" opacity=".6"/>
+    <path d="M222 268 q18 -15 36 0 q-4 19 -18 19 q-14 0 -18 -19" fill="#4A3A2E"/>
+    <path d="M240 286 v9" stroke="#4A3A2E" stroke-width="3" stroke-linecap="round"/>
+    <path d="M240 295 q-12 12 -23 2" fill="none" stroke="#4A3A2E" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M240 295 q12 12 23 2" fill="none" stroke="#4A3A2E" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M231 301 q9 15 18 0 q-1 20 -9 20 q-8 0 -9 -20" fill="#E08E86"/>
+    <g stroke="#8A5F42" stroke-width="2.6" stroke-linecap="round" opacity=".45">
+      <path d="M206 292 L152 284"/><path d="M206 302 L150 306"/>
+      <path d="M274 292 L328 284"/><path d="M274 302 L330 306"/>
+    </g>
+    <ellipse cx="174" cy="284" rx="17" ry="10" fill="#D98C7C" opacity=".26"/>
+    <ellipse cx="306" cy="284" rx="17" ry="10" fill="#D98C7C" opacity=".26"/>
+    <path d="M174 344 q66 28 132 0 l-5 21 q-61 24 -122 0 Z" fill="#C2684A"/>
+    <circle cx="240" cy="368" r="14" fill="#C08A4E"/>
+    <circle cx="240" cy="368" r="5.5" fill="#F4DFC0"/>
+  </svg>
+
+  <!-- 햄스터 -->
+  <svg id="pv-hamster" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="hamBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FBF1E1"/><stop offset="1" stop-color="#F2DEC3"/>
+      </linearGradient>
+      <linearGradient id="hamFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F0C787"/><stop offset="1" stop-color="#DFA65E"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#hamBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#E7CFAC" stroke-width="3"/>
+    <circle cx="184" cy="202" r="24" fill="#D9A055"/>
+    <circle cx="184" cy="202" r="12" fill="#EEB9A4"/>
+    <circle cx="296" cy="202" r="24" fill="#D9A055"/>
+    <circle cx="296" cy="202" r="12" fill="#EEB9A4"/>
+    <ellipse cx="240" cy="332" rx="150" ry="138" fill="url(#hamFur)"/>
+    <ellipse cx="174" cy="352" rx="50" ry="42" fill="#F4D7AC" opacity=".75"/>
+    <ellipse cx="306" cy="352" rx="50" ry="42" fill="#F4D7AC" opacity=".75"/>
+    <ellipse cx="240" cy="372" rx="94" ry="86" fill="#F9E8CB"/>
+    <ellipse cx="240" cy="344" rx="56" ry="40" fill="#FBF0DA"/>
+    <g>
+      <circle cx="200" cy="304" r="11" fill="#33291F"/>
+      <circle cx="196" cy="300" r="4" fill="#FFFFFF" opacity=".92"/>
+      <circle cx="280" cy="304" r="11" fill="#33291F"/>
+      <circle cx="276" cy="300" r="4" fill="#FFFFFF" opacity=".92"/>
+    </g>
+    <path d="M233 326 q7 -6 14 0 q-7 9 -14 0" fill="#C97F6D"/>
+    <path d="M240 334 v6" stroke="#9A5B4B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M240 340 q-9 8 -16 2" fill="none" stroke="#9A5B4B" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M240 340 q9 8 16 2" fill="none" stroke="#9A5B4B" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="231" y="346" width="8" height="12" rx="3" fill="#FFFBF2"/>
+    <rect x="241" y="346" width="8" height="12" rx="3" fill="#FFFBF2"/>
+    <g stroke="#B98A58" stroke-width="2.4" stroke-linecap="round" opacity=".5">
+      <path d="M210 330 L166 320"/><path d="M210 340 L164 342"/>
+      <path d="M270 330 L314 320"/><path d="M270 340 L316 342"/>
+    </g>
+    <ellipse cx="208" cy="432" rx="20" ry="13" fill="#F2C891" stroke="#D9A055" stroke-width="1.6"/>
+    <ellipse cx="272" cy="432" rx="20" ry="13" fill="#F2C891" stroke="#D9A055" stroke-width="1.6"/>
+    <path d="M154 366 q18 16 38 10" fill="none" stroke="#D9A055" stroke-width="2" opacity=".45"/>
+    <path d="M326 366 q-18 16 -38 10" fill="none" stroke="#D9A055" stroke-width="2" opacity=".45"/>
+    <ellipse cx="240" cy="458" rx="100" ry="14" fill="#D9A055" opacity=".16"/>
+  </svg>
+
+  <!-- 토끼 -->
+  <svg id="pv-rabbit" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="rabBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F1F5EC"/><stop offset="1" stop-color="#E1EAD7"/>
+      </linearGradient>
+      <linearGradient id="rabFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FDF8EE"/><stop offset="1" stop-color="#EADBC7"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#rabBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#CFDCC3" stroke-width="3"/>
+    <ellipse cx="188" cy="150" rx="35" ry="98" transform="rotate(-9 188 150)" fill="url(#rabFur)" stroke="#E0D0BA" stroke-width="3"/>
+    <ellipse cx="188" cy="146" rx="18" ry="72" transform="rotate(-9 188 146)" fill="#F2CFC6"/>
+    <ellipse cx="292" cy="150" rx="35" ry="98" transform="rotate(9 292 150)" fill="url(#rabFur)" stroke="#E0D0BA" stroke-width="3"/>
+    <ellipse cx="292" cy="146" rx="18" ry="72" transform="rotate(9 292 146)" fill="#F2CFC6"/>
+    <ellipse cx="240" cy="414" rx="122" ry="86" fill="url(#rabFur)"/>
+    <ellipse cx="240" cy="434" rx="70" ry="54" fill="#FFFDF7" opacity=".8"/>
+    <circle cx="240" cy="258" r="116" fill="url(#rabFur)"/>
+    <g>
+      <circle cx="200" cy="250" r="10" fill="#3A2E25"/>
+      <circle cx="196" cy="246" r="4" fill="#FFFFFF" opacity=".92"/>
+      <circle cx="280" cy="250" r="10" fill="#3A2E25"/>
+      <circle cx="276" cy="246" r="4" fill="#FFFFFF" opacity=".92"/>
+    </g>
+    <path d="M232 284 q8 -7 16 0 q-8 10 -16 0" fill="#D78F84"/>
+    <path d="M240 292 v7" stroke="#A5665B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M240 299 q-10 10 -19 2" fill="none" stroke="#A5665B" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M240 299 q10 10 19 2" fill="none" stroke="#A5665B" stroke-width="2.8" stroke-linecap="round"/>
+    <g stroke="#B9A184" stroke-width="2.4" stroke-linecap="round" opacity=".55">
+      <path d="M208 296 L158 288"/><path d="M208 306 L156 308"/>
+      <path d="M272 296 L322 288"/><path d="M272 306 L324 308"/>
+    </g>
+    <ellipse cx="176" cy="292" rx="17" ry="9" fill="#E8A9A0" opacity=".4"/>
+    <ellipse cx="304" cy="292" rx="17" ry="9" fill="#E8A9A0" opacity=".4"/>
+    <path d="M176 348 q64 26 128 0 l-5 20 q-59 22 -118 0 Z" fill="#7C9270"/>
+    <circle cx="240" cy="370" r="13" fill="#C08A4E"/>
+    <circle cx="240" cy="370" r="5" fill="#EFDCBC"/>
+  </svg>
+
+  <!-- 새 -->
+  <svg id="pv-bird" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="birdBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EEF4F0"/><stop offset="1" stop-color="#DDEAE2"/>
+      </linearGradient>
+      <linearGradient id="birdFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#9DBA79"/><stop offset="1" stop-color="#7C9A5E"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#birdBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#C9DCCD" stroke-width="3"/>
+    <rect x="104" y="404" width="272" height="18" rx="9" fill="#C08A4E"/>
+    <rect x="104" y="404" width="272" height="7" rx="3.5" fill="#D7A975"/>
+    <path d="M310 372 L392 420 L356 430 L300 394 Z" fill="#6E8F55"/>
+    <ellipse cx="240" cy="330" rx="96" ry="112" fill="url(#birdFur)"/>
+    <ellipse cx="244" cy="352" rx="62" ry="78" fill="#DDEAB8"/>
+    <ellipse cx="198" cy="330" rx="38" ry="62" transform="rotate(14 198 330)" fill="#6E8F55"/>
+    <path d="M198 300 q-26 34 -6 62 q6 -30 22 -54 Z" fill="#5F7F4B" opacity=".7"/>
+    <circle cx="252" cy="224" r="80" fill="url(#birdFur)"/>
+    <path d="M214 154 q10 -18 20 -6" stroke="#6E8F55" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M240 146 q8 -16 16 -4" stroke="#6E8F55" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M266 154 q10 -14 18 -2" stroke="#6E8F55" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="288" cy="212" r="9" fill="#2E2A24"/>
+    <circle cx="285" cy="209" r="3.6" fill="#FFFFFF" opacity=".92"/>
+    <path d="M306 226 L350 240 L306 254 Z" fill="#E0A64E"/>
+    <path d="M306 240 L348 240" stroke="#C28632" stroke-width="2" opacity=".6"/>
+    <circle cx="268" cy="248" r="17" fill="#E8B4B0" opacity=".65"/>
+    <path d="M222 398 v8" stroke="#C08A4E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M254 398 v8" stroke="#C08A4E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M216 406 h14 M248 406 h14" stroke="#A9744B" stroke-width="4" stroke-linecap="round"/>
+    <ellipse cx="240" cy="452" rx="96" ry="12" fill="#7C9A5E" opacity=".15"/>
+  </svg>
+
+  <!-- 기타 -->
+  <svg id="pv-etc" viewBox="0 0 480 480" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="etcBg" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F8F0E1"/><stop offset="1" stop-color="#EDDFC7"/>
+      </linearGradient>
+    </defs>
+    <circle cx="240" cy="244" r="198" fill="url(#etcBg)"/>
+    <circle cx="240" cy="244" r="198" fill="none" stroke="#E2D0B2" stroke-width="3"/>
+    <circle cx="240" cy="244" r="146" fill="none" stroke="#C2684A" stroke-width="2" stroke-dasharray="3 11" opacity=".45"/>
+    <ellipse cx="240" cy="356" rx="86" ry="70" fill="#C2684A" opacity=".92"/>
+    <ellipse cx="150" cy="252" rx="40" ry="52" transform="rotate(-24 150 252)" fill="#C2684A" opacity=".92"/>
+    <ellipse cx="206" cy="190" rx="40" ry="52" transform="rotate(-8 206 190)" fill="#C2684A" opacity=".92"/>
+    <ellipse cx="274" cy="190" rx="40" ry="52" transform="rotate(8 274 190)" fill="#C2684A" opacity=".92"/>
+    <ellipse cx="330" cy="252" rx="40" ry="52" transform="rotate(24 330 252)" fill="#C2684A" opacity=".92"/>
+    <ellipse cx="240" cy="330" rx="54" ry="42" fill="#F7E9DA" opacity=".35"/>
+    <path d="M240 108 l6 18 18 6 -18 6 -6 18 -6 -18 -18 -6 18 -6 Z" fill="#7C9270" opacity=".55"/>
+    <path d="M352 116 l4 12 12 4 -12 4 -4 12 -4 -12 -12 -4 12 -4 Z" fill="#C08A4E" opacity=".55"/>
+    <ellipse cx="240" cy="452" rx="90" ry="12" fill="#C2684A" opacity=".12"/>
+  </svg>
+
+</div>
+
+<script>
+(function () {
+'use strict';
+
+/* ============================================================
+   1. helpers
+   ============================================================ */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
+function hashStr(s) {
+  var h = 2166136261;
+  s = String(s);
+  for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function pick(arr, rnd) { return arr[Math.floor(rnd() * arr.length) % arr.length]; }
+function shuffled(arr, rnd) {
+  var a = arr.slice();
+  for (var i = a.length - 1; i > 0; i--) {
+    var j = Math.floor(rnd() * (i + 1));
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function drawCover(ctx, img, x, y, w, h, focusY) {
+  var iw = img.width || img.naturalWidth || 1;
+  var ih = img.height || img.naturalHeight || 1;
+  var s = Math.max(w / iw, h / ih);
+  var sw = w / s, sh = h / s;
+  var fy = focusY == null ? 0.5 : focusY;
+  ctx.drawImage(img, (iw - sw) / 2, (ih - sh) * fy, sw, sh, x, y, w, h);
+}
+
+/* ============================================================
+   2. 날짜 · 음력 (1900~2050)
+   ============================================================ */
+var NOW = new Date();
+var TODAY = { y: NOW.getFullYear(), m: NOW.getMonth() + 1, d: NOW.getDate() };
+var DATE_KEY = TODAY.y + pad2(TODAY.m) + pad2(TODAY.d);
+var WEEK = ['일', '월', '화', '수', '목', '금', '토'];
+var B36 = '0123456789abcdefghijklmnopqrstuvwxyz';
+var LUNAR_START = 1900;
+var LUNAR_DATA = '01310100101101101802190100101011100002081010010101110001290101001001101502161101001001100002041101100101010001250110101010101402130101011010100002021001101011010001220100101011101202100100101011100001301010010011011602181010010011010002061101001001010001261101100101001502141011010101010002040101011010100001231001011011010202111001010111010002010100101011011702200100100110110002081010010010110001281011001001011502160110101010010002051010110101000001241011010110101402130010101101100002021001010110110001230100100110111202100100100101110001300110010010110602171110010010100002061110101001010001260110110101001502140101101101010002040010101101100001241001010101110302111001001011100001311100100101101702191100100101010002081101010010100001271101101001010602151011011010010002050101011011010001260010101011011402130010010111010002021001001011010001221100100101011202101010100101010001291101010010101702171011010010100002061011010101010001270101011010101502140100110110110002040010010110110001241001001010111302120101001010110001311010100101011802190110100101010002080110101010100001281010110101010602151010101101010002050100101101100001251010010101110402131010010101110002020101001001110001220110100100110302091101100101010001300110101010101702170101011010100002061001101011010001270100101011101502150100101011100002031010010011100001231101001001101402111101001001010001311101010101001802181011010101000002071101011010100001281001011011010602161001010110110002050100100110110001251010010011011402131010010010110002021011001001011a02200110101001010002090110110101000001291011010110101602180010101101100002061001010110110001270100100110111502150100100101110002040110010010110001230110101001010302101110101001010001310110110101001802190101101011010002080010101101100001281001001101110502161001001011100002051100100101100001241110010010101402121101010010100002011101101001010001220101101010101202090101011011000001291010101011011702180010010111010002071001001011010001261100100101011502141010100101010002031011010010100001231011101001010302101011010101010001310101010110101902190100101110100002081010010110110001280101001010111502160101001010110002051010100101010001251011010010101402120110101010100002011010110101010001220101010110101202100100101101100001291010010101110602171010010101110002070101001001110001270110100100110502131101100100110002030101101010100001231010101101010302111001011011010001310100101011101b021901001010111000020810100100110100012811010010011016021511010010010100020411010101001000012411011010101005021210110110101000020110010110110100012201001010110112021001001001101100013010100100101117021710100100101100020610110010010100012610110101001015021401101101010000020210101101101000012310010101101003';
+
+function lunarYearInfo(y) {
+  if (y < 1900 || y > 2050) return null;
+  var s = LUNAR_DATA.substr((y - LUNAR_START) * 18, 18);
+  if (s.length < 18) return null;
+  return { m: +s.substr(0, 2), d: +s.substr(2, 2), bits: s.substr(4, 13), leap: B36.indexOf(s.charAt(17)) };
+}
+function dnum(o) { return Date.UTC(o.y, o.m - 1, o.d); }
+function addDays(o, n) {
+  var t = new Date(dnum(o) + n * 86400000);
+  return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate() };
+}
+function lunarEntries(lm) {
+  var e = [];
+  for (var m = 1; m <= 12; m++) {
+    e.push([m, false]);
+    if (lm === m) e.push([m, true]);
+  }
+  return e;
+}
+function lunarToSolar(y, m, d, leap) {
+  var info = lunarYearInfo(y);
+  if (!info) return null;
+  if (leap && info.leap !== m) return null;
+  var cur = { y: y, m: info.m, d: info.d };
+  var list = lunarEntries(info.leap);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i][0] === m && list[i][1] === !!leap) {
+      var len = info.bits.charAt(i) === '1' ? 30 : 29;
+      if (d > len) return null;
+      return addDays(cur, d - 1);
+    }
+    cur = addDays(cur, info.bits.charAt(i) === '1' ? 30 : 29);
+  }
+  return null;
+}
+function lunarMonthInfo(y, m, leap) {
+  var info = lunarYearInfo(y);
+  if (!info) return null;
+  if (leap && info.leap !== m) return null;
+  var list = lunarEntries(info.leap);
+  for (var i = 0; i < list.length; i++) {
+    if (list[i][0] === m && list[i][1] === !!leap) {
+      return { len: info.bits.charAt(i) === '1' ? 30 : 29, leapMonth: info.leap };
+    }
+  }
+  return null;
+}
+function daysInMonth(y, m) { return new Date(y, m, 0).getDate(); }
+function validSolar(y, m, d) {
+  if (!y || !m || !d) return false;
+  if (y < 1900 || y > 2050 || m < 1 || m > 12 || d < 1) return false;
+  return d <= daysInMonth(y, m);
+}
+function dateNum(o) { return o.y * 10000 + o.m * 100 + o.d; }
+function dateKr(o) { return o.y + '.' + pad2(o.m) + '.' + pad2(o.d); }
+function dateKrFull(o) {
+  var dt = new Date(o.y, o.m - 1, o.d);
+  return dateKr(o) + ' (' + WEEK[dt.getDay()] + ')';
+}
+function daysBetween(a, b) {
+  return Math.round((dnum(b) - dnum(a)) / 86400000);
+}
+function ageText(sol) {
+  var months = (TODAY.y - sol.y) * 12 + (TODAY.m - sol.m);
+  if (TODAY.d < sol.d) months--;
+  if (months < 0) months = 0;
+  if (months < 12) return '생후 ' + months + '개월';
+  var y = Math.floor(months / 12), m = months % 12;
+  return '생후 ' + y + '살' + (m ? ' ' + m + '개월' : '');
+}
+function adoptedText(sol) {
+  var d = daysBetween(sol, TODAY);
+  if (d <= 0) return '오늘 만난 날';
+  if (d < 100) return '함께한 지 ' + d + '일';
+  if (d < 365) return '함께한 지 ' + d + '일';
+  var y = Math.floor(d / 365), mm = Math.round((d % 365) / 30);
+  return '함께한 지 ' + y + '년' + (mm ? ' ' + mm + '개월' : '');
+}
+
+/* ============================================================
+   3. 오행 · 종 데이터
+   ============================================================ */
+var EK = ['wood', 'fire', 'earth', 'metal', 'water'];
+var ELEMENTS = {
+  wood: {
+    name: '목', han: '木', color: '#7C9270', soft: '#E9EFE2', lucky: '세이지 그린',
+    keyword: '초록의 생기',
+    person: '호기심이 먼저 움직이는 편이에요.',
+    aura: '새로운 냄새와 움직임을 좇는 탐색의 기운이 흐르고 있어요.',
+    auraShort: '새것을 향해 코를 내미는 탐색의 기운',
+    care: '오늘은 새로운 냄새 하나를 보여 주세요.'
+  },
+  fire: {
+    name: '화', han: '火', color: '#C2684A', soft: '#F6E4DB', lucky: '테라코타',
+    keyword: '붉은 온기',
+    person: '애정 표현이 분명하고 반응이 빨라요.',
+    aura: '교감과 놀이로 기운이 밝게 타오르는 상태예요.',
+    auraShort: '교감으로 밝게 타오르는 온기의 날',
+    care: '오늘은 짧게라도 눈을 맞추고 놀아 주세요.'
+  },
+  earth: {
+    name: '토', han: '土', color: '#C08A4E', soft: '#F3E8D5', lucky: '샌드 베이지',
+    keyword: '흙의 안정',
+    person: '익숙한 자리와 규칙에서 안심해요.',
+    aura: '포근함과 식탐, 안정의 기운이 중심에 있어요.',
+    auraShort: '포근함과 안정이 중심을 잡은 날',
+    care: '오늘은 식사와 낮잠 시간을 평소대로 지켜 주세요.'
+  },
+  metal: {
+    name: '금', han: '金', color: '#9A958A', soft: '#EFEDE7', lucky: '웜 그레이',
+    keyword: '쇠의 결',
+    person: '깔끔하고 조용한 루틴을 좋아해요.',
+    aura: '정돈과 휴식, 경계의 기운이 또렷해요.',
+    auraShort: '정돈되고 또렷한 결의 날',
+    care: '오늘은 털과 주변을 가볍게 정리해 주세요.'
+  },
+  water: {
+    name: '수', han: '水', color: '#6E8FA3', soft: '#E8EFF3', lucky: '미스트 블루',
+    keyword: '물의 고요',
+    person: '혼자만의 시간으로 충전해요.',
+    aura: '조용히 가라앉아 회복하는 기운이 흐르고 있어요.',
+    auraShort: '조용히 가라앉아 회복하는 날',
+    care: '오늘은 방해하지 말고 조용한 자리를 내주세요.'
+  }
+};
+var GEN = { wood: 'fire', fire: 'earth', earth: 'metal', metal: 'water', water: 'wood' };
+var CTRL = { wood: 'earth', earth: 'water', water: 'fire', fire: 'metal', metal: 'wood' };
+function relation(a, b) {
+  if (a === b) return 'same';
+  if (GEN[a] === b || GEN[b] === a) return 'gen';
+  if (CTRL[a] === b || CTRL[b] === a) return 'control';
+  return 'neutral';
+}
+function seasonElement(m) {
+  if (m >= 3 && m <= 5) return 'wood';
+  if (m >= 6 && m <= 8) return 'fire';
+  if (m >= 9 && m <= 11) return 'metal';
+  return 'water';
+}
+function dayElement(o) { return EK[(o.y * 372 + o.m * 31 + o.d) % 5]; }
+function normalizeScores(base) {
+  var total = 0, k;
+  for (var i = 0; i < EK.length; i++) { k = EK[i]; if (base[k] < 0.4) base[k] = 0.4; total += base[k]; }
+  var pct = {};
+  for (var j = 0; j < EK.length; j++) { k = EK[j]; pct[k] = Math.max(1, Math.round(base[k] / total * 100)); }
+  var sum = 0;
+  for (var q = 0; q < EK.length; q++) sum += pct[EK[q]];
+  var top = EK.slice().sort(function (a, b) { return pct[b] - pct[a]; })[0];
+  pct[top] += 100 - sum;
+  return pct;
+}
+function topElement(pct) {
+  return EK.slice().sort(function (a, b) { return pct[b] - pct[a]; })[0];
+}
+function buildProfile(sol, spKey, name) {
+  var base = { wood: 8, fire: 8, earth: 8, metal: 8, water: 8 };
+  if (sol) {
+    base[seasonElement(sol.m)] += 34;
+    base[dayElement(sol)] += 20;
+  }
+  base[SPECIES[spKey].element] += 16;
+  var h = hashStr(name || '');
+  for (var i = 0; i < 5; i++) base[EK[i]] += (h >>> (i * 3)) % 7;
+  if (!sol) base[EK[h % 5]] += 10;
+  return normalizeScores(base);
+}
+
+var SPECIES = {
+  cat: {
+    label: '고양이', icon: '🐱', element: 'wood', portrait: 'cat',
+    traits: [
+      '혼자만의 영역이 분명한 아이예요.',
+      '작은 변화도 먼저 알아차리는 관찰자예요.',
+      '기분이 좋을 때만 먼저 다가오는 쪽이에요.'
+    ],
+    thoughts: [
+      { b: '창가에 앉아 새소리를 오래 듣는다', t: '오늘은 바깥 소식부터 확인하고 싶어요.' },
+      { b: '밥그릇 앞에 앉아 한 번 쳐다본다', t: '지금은 아니고, 30분 뒤에 몰래 와서 먹을게요.' },
+      { b: '집사 다리 사이로 지나가며 꼬리를 스친다', t: '안아 달라는 건 아니고, 여기 있다는 것만 알려 줄게요.' },
+      { b: '소파 위에서 몸을 길게 늘어뜨린다', t: '오늘은 아무것도 안 해도 괜찮은 날이에요.' },
+      { b: '장난감을 톡 치고 도망간다', t: '먼저 잡아와 봐요. 그게 오늘의 놀이예요.' },
+      { b: '화장실 앞에서 잠깐 멈춰 선다', t: '모래 상태를 한번 봐 주세요. 그게 제 컨디션이에요.' },
+      { b: '귀를 뒤로 접고 낮은 소리로 운다', t: '지금은 조용히 있어 주면 좋겠어요.' },
+      { b: '책상 위 물건을 바닥으로 밀어낸다', t: '집사가 나를 보고 있는지 확인하는 중이에요.' }
+    ],
+    missions: [
+      { time: '아침', t: '깃대나 끈으로 10분 사냥 놀이', why: '사냥 본능을 짧게 채워 주면 밤에 조용해져요.', tag: 'play' },
+      { time: '낮', t: '물그릇을 씻어 새 물로 갈아 주기', why: '고양이는 물맛과 물그릇 위치에 예민해요.', tag: 'care' },
+      { time: '낮', t: '창가 자리를 한 번 비워 주기', why: '바깥 관찰은 고양이 하루의 큰 몫이에요.', tag: 'calm' },
+      { time: '저녁', t: '빗으로 털 3분만 골라 빗기', why: '털뭉치를 줄이는 데 도움이 돼요.', tag: 'care' },
+      { time: '아침', t: '화장실 모래 상태 확인', why: '소변 양과 모래 상태는 컨디션의 신호예요.', tag: 'care' },
+      { time: '밤', t: '숨숨집을 조용히 두는 30분', why: '자극을 줄이는 시간이 필요해요.', tag: 'calm' }
+    ],
+    snacks: ['닭가슴살 한 조각', '동결건조 오리 한 알', '참치캔 국물 한 스푼', '캣그라스 한 줌', '무염 치즈 한 조각'],
+    toys: ['깃대', '딸랑이 공', '종이 상자', '낚싯대', '캣닢 쿠션'],
+    places: ['창가 햇살 자리', '집사 옆 쿠션', '높은 캣타워 위', '조용한 방구석'],
+    cautions: [
+      '오늘은 안아서 오래 붙잡기보다, 아이가 먼저 다가오게 두는 게 좋아요.',
+      '장난감 줄이 손가락으로 향하지 않게, 장난감 끝만 흔들어 주세요.',
+      '우유·양파·포도·백합은 절대 주지 마세요.'
+    ],
+    snackNote: '우유·양파·포도·백합 금지'
+  },
+  dog: {
+    label: '강아지', icon: '🐶', element: 'earth', portrait: 'dog',
+    traits: [
+      '사람의 기분을 먼저 읽는 아이예요.',
+      '함께 있는 것 자체로 충전되는 사회형이에요.',
+      '냄새와 루틴으로 하루를 기억해요.'
+    ],
+    thoughts: [
+      { b: '현관문 쪽을 한참 바라본다', t: '오늘 어디 갈 거예요? 나도 데려가 주세요.' },
+      { b: '산책줄을 물고 와서 놓는다', t: '짧아도 좋아요. 냄새 맡으러 나가고 싶어요.' },
+      { b: '집사 발 위에 턱을 얹는다', t: '말 안 해도 돼요. 그냥 여기 있을게요.' },
+      { b: '간식 봉지 소리에 귀가 쫑긋한다', t: '그 소리, 제가 제일 잘 알아요.' },
+      { b: '부엌문 앞에 앉아 꼬리를 친다', t: '밥 시간 5분 남았어요. 제가 알려 드릴게요.' },
+      { b: '장난감을 물고 와서 앞에 내려놓는다', t: '한 번만 던져 주세요. 아니면 열 번이요.' },
+      { b: '한숨을 크게 쉬고 엎드린다', t: '오늘은 조금 피곤해요. 옆에만 있어 주세요.' },
+      { b: '초인종이 울리자마자 달려간다', t: '누구 왔어요? 제가 먼저 확인할게요.' }
+    ],
+    missions: [
+      { time: '아침', t: '냄새 맡기 산책 15분', why: '걷는 거리보다 냄새 맡는 시간이 머리를 채워요.', tag: 'play' },
+      { time: '낮', t: '노즈워크 간식 숨기기 3곳', why: '코를 쓰는 놀이는 긴장을 낮춰 줘요.', tag: 'play' },
+      { time: '저녁', t: '발바닥과 귀 안쪽 확인', why: '산책 뒤 작은 상처와 습기를 봐 주세요.', tag: 'care' },
+      { time: '아침', t: '물그릇을 씻어 새 물로', why: '물은 하루에 한 번은 새로 갈아 주세요.', tag: 'care' },
+      { time: '밤', t: '턱 괴고 5분 조용히 함께 있기', why: '말없이 곁에 있는 것만으로 안정돼요.', tag: 'calm' },
+      { time: '낮', t: '장난감 하나 숨기고 찾기 놀이', why: '찾는 과정이 짧은 두뇌 운동이 돼요.', tag: 'play' }
+    ],
+    snacks: ['고구마 한 조각', '오리육포 한 조각', '삶은 닭가슴살', '사과 껍질 벗긴 한 조각', '무염 치즈 한 조각'],
+    toys: ['노즈워크 매트', '콩콩이 공', '삑삑이 인형', '터그 로프', '냄새 주머니'],
+    places: ['현관 가까운 자리', '집사 발치', '산책로 그늘', '소파 한쪽'],
+    cautions: [
+      '간식은 하루 양의 10% 안쪽으로. 사람 음식은 오늘 특히 피해 주세요.',
+      '초콜릿·포도·양파·자일리톨은 절대 금지예요.',
+      '더운 날엔 아스팔트 대신 흙길이나 그늘로 걸어 주세요.'
+    ],
+    snackNote: '초콜릿·포도·양파·자일리톨 금지'
+  },
+  hamster: {
+    label: '햄스터', icon: '🐹', element: 'earth', portrait: 'hamster',
+    traits: [
+      '밤에 진짜 하루를 시작하는 아이예요.',
+      '작은 영역 안에서 계획을 세우는 수집가예요.',
+      '놀랄 때 몸이 먼저 굳는 겁 많은 친구예요.'
+    ],
+    thoughts: [
+      { b: '볼주머니를 빵빵하게 채우고 숨숨집으로 간다', t: '비축은 제가 알아서 해요. 그대로 두세요.' },
+      { b: '쳇바퀴를 밤새 한 방향으로 돈다', t: '낮에 조용했으니 밤엔 제 시간이에요.' },
+      { b: '해바라기씨만 골라 먹는다', t: '골라 먹는 건 재미지만, 양은 집사가 정해 주세요.' },
+      { b: '카메라 앞에서 코를 씰룩인다', t: '냄새 먼저 확인하는 중이에요. 조금만 기다려 주세요.' },
+      { b: '톱밥을 입에 물고 이리저리 옮긴다', t: '오늘은 집 정리를 하는 날이에요.' },
+      { b: '손바닥 위에서 잠깐 멈춘다', t: '무섭진 않은데, 아직은 조금 긴장돼요.' },
+      { b: '이빨로 케이지 철망을 딱딱 친다', t: '심심해요. 씹을 것을 하나만 주세요.' },
+      { b: '몸을 납작하게 눌러 잔다', t: '완전히 편한 자리예요. 지금은 깨우지 마세요.' }
+    ],
+    missions: [
+      { time: '아침', t: '새 물과 씨앗 양 확인', why: '비축한 먹이가 남았는지 보는 게 중요해요.', tag: 'care' },
+      { time: '낮', t: '쳇바퀴 축의 먼지 닦기', why: '밤새 도는 아이에게 조용한 바퀴가 필요해요.', tag: 'care' },
+      { time: '낮', t: '숨숨집은 들추지 않고 그대로 두기', why: '낮잠을 깨면 예민해져요.', tag: 'calm' },
+      { time: '저녁', t: '손바닥 간식 1개로 3초 교감', why: '짧고 자주가 안전해요.', tag: 'play' },
+      { time: '아침', t: '케이지 온도 22~25도 확인', why: '급격한 온도 변화에 약해요.', tag: 'care' },
+      { time: '밤', t: '톱밥은 한쪽만 새로 깔기', why: '전체를 갈면 냄새 지도가 사라져요.', tag: 'calm' }
+    ],
+    snacks: ['해바라기씨 2알', '브로콜리 작은 조각', '삶은 계란흰자 조금', '건조 사과 한 조각', '귀리 한 톨'],
+    toys: ['씹는 나뭇가지', '밀짚 볼', '작은 터널', '종이컵 숨기기'],
+    places: ['숨숨집 안쪽', '케이지 구석', '톱밥 더미 옆'],
+    cautions: [
+      '볼주머니에 든 먹이를 억지로 꺼내지 마세요.',
+      '물에 씻기지 마세요. 모래 목욕으로 충분해요.',
+      '씨앗만 골라 먹지 않게, 하루 양을 지켜 주세요.'
+    ],
+    snackNote: '씨앗 과다·초콜릿·양파 금지'
+  },
+  rabbit: {
+    label: '토끼', icon: '🐰', element: 'wood', portrait: 'rabbit',
+    traits: [
+      '조용하지만 경계심이 섬세한 아이예요.',
+      '낮은 자세와 익숙한 냄새에서 안심해요.',
+      '뛰기보다 관찰로 먼저 마음을 여는 편이에요.'
+    ],
+    thoughts: [
+      { b: '두 발로 일어서서 주변을 살핀다', t: '높은 데서 상황을 보고 싶어요.' },
+      { b: '건초를 조금씩 오래 씹는다', t: '이게 제 하루를 지켜 주는 일이에요.' },
+      { b: '발을 쿵쿵 구른다', t: '조금 놀랐어요. 큰 소리를 내지 말아 주세요.' },
+      { b: '숨숨집 입구에서 코만 내민다', t: '나올 준비 중이에요. 재촉하지 마세요.' },
+      { b: '집사 손등을 핥는다', t: '고마워요. 이건 제 방식의 인사예요.' },
+      { b: '바닥에 몸을 길게 뻗는다', t: '지금은 안전하고 편안해요.' },
+      { b: '새 장난감을 피해 구석으로 간다', t: '낯선 건 하루 정도 지켜본 뒤에 만질게요.' },
+      { b: '사료 그릇을 코로 민다', t: '오늘 사료는 조금 바꿔도 될까요?' }
+    ],
+    missions: [
+      { time: '아침', t: '건초 보충하고 남은 건 털어내기', why: '건초는 하루 종일 먹을 수 있어야 해요.', tag: 'care' },
+      { time: '낮', t: '숨숨집 근처에서 조용히 기다리기', why: '먼저 나오는 쪽이 아이예요.', tag: 'calm' },
+      { time: '낮', t: '바닥에 앉아 손등만 내밀어 인사', why: '높은 자세보다 낮은 자세가 편해요.', tag: 'calm' },
+      { time: '저녁', t: '종이컵 하나 놓아 두기', why: '밀고 굴리는 놀이가 스트레스를 풀어요.', tag: 'play' },
+      { time: '아침', t: '물그릇과 사료 양 확인', why: '물과 사료는 매일 같은 시간에 확인해 주세요.', tag: 'care' },
+      { time: '저녁', t: '귀와 눈 주변을 가볍게 살피기', why: '작은 변화를 일찍 알아채는 게 좋아요.', tag: 'care' }
+    ],
+    snacks: ['건초 한 줌', '사과 손톱만큼', '바나나 아주 조금', '상추 한 잎', '셀러리 줄기 한 토막'],
+    toys: ['종이컵 굴리기', '밀짚 매트', '나무 씹기', '작은 터널'],
+    places: ['숨숨집 입구', '밀짚 매트 위', '조용한 구석'],
+    cautions: [
+      '안을 때는 다리를 받쳐 주세요. 등만 잡고 들면 위험해요.',
+      '새 채소는 한 종류만, 손톱만큼부터 시작하세요.',
+      '당근·과일은 간식이에요. 주식은 건초예요.'
+    ],
+    snackNote: '과일·당근은 소량, 주식은 건초'
+  },
+  bird: {
+    label: '새', icon: '🦜', element: 'metal', portrait: 'bird',
+    traits: [
+      '소리와 표정으로 하루를 말하는 아이예요.',
+      '아침 햇빛과 저녁 어둠의 리듬에 민감해요.',
+      '호기심이 많지만 새로운 것 앞에서는 먼저 지켜봐요.'
+    ],
+    thoughts: [
+      { b: '횃대 위에서 한쪽 발을 들고 잔다', t: '편안하다는 뜻이에요. 지금은 쉬게 두세요.' },
+      { b: '거울 앞에서 오래 지저귄다', t: '오늘은 말하고 싶은 게 많아요.' },
+      { b: '깃털을 부풀리고 앉아 있다', t: '조금 추워요. 따뜻한 자리로 옮겨 주세요.' },
+      { b: '사료를 부리에 물었다 놓는다', t: '먹는 것보다 가지고 노는 게 재미있어요.' },
+      { b: '케이지 문 쪽으로 몸을 붙인다', t: '밖을 보고 싶어요. 짧게라도 나가 볼까요?' },
+      { b: '날개를 퍼덕이며 소리친다', t: '에너지가 넘쳐요. 조용한 시간을 조금 줄게요.' },
+      { b: '머리를 옆으로 기울여 본다', t: '새로운 소리가 들려요. 같이 들어볼래요?' },
+      { b: '깃털을 고르게 다듬는다', t: '오늘은 제 몸 상태가 좋아요.' }
+    ],
+    missions: [
+      { time: '밤', t: '케이지 덮개로 10~12시간 어둡게', why: '새는 긴 수면이 필요해요.', tag: 'calm' },
+      { time: '아침', t: '횃대와 그릇을 미지근한 물로 씻기', why: '깨끗한 그릇이 건강을 지켜요.', tag: 'care' },
+      { time: '낮', t: '문 닫고 10분 자유 비행', why: '날개를 쓰는 시간이 정말 필요해요.', tag: 'play' },
+      { time: '낮', t: '이름을 천천히 두 번 불러 주기', why: '같은 목소리가 안정감을 줘요.', tag: 'play' },
+      { time: '저녁', t: '과일은 손톱만큼만', why: '당분 과다를 피해요.', tag: 'care' },
+      { time: '아침', t: '케이지 온도와 환기 확인', why: '직사광선과 찬 바람을 피해 주세요.', tag: 'care' }
+    ],
+    snacks: ['조 한 톨', '메밀 한 알', '사과 손톱만큼', '삶은 계란 노른자 조금', '브로콜리 꽃 한 조각'],
+    toys: ['씹는 나무 구슬', '종이 찢기', '발판 그네', '얕은 물그릇 목욕'],
+    places: ['횃대 높은 곳', '창가 햇살', '케이지 안쪽 구석'],
+    cautions: [
+      '아보카도·초콜릿·카페인은 절대 금지예요.',
+      '프라이팬 코팅 연기와 향초 연기는 새에게 위험해요.',
+      '밤에는 케이지를 덮어 어둡고 조용하게 해 주세요.'
+    ],
+    snackNote: '아보카도·초콜릿·카페인 금지'
+  },
+  etc: {
+    label: '우리 아이', icon: '🐾', element: 'water', portrait: 'etc',
+    traits: [
+      '종마다 다르지만, 오늘은 아이의 리듬을 먼저 살펴보는 게 좋아요.',
+      '익숙한 온도와 냄새에서 안심하는 편이에요.',
+      '작은 변화에도 천천히 적응하는 아이예요.'
+    ],
+    thoughts: [
+      { b: '숨숨집 입구에서 코만 내민다', t: '나올 준비 중이에요. 재촉하지 마세요.' },
+      { b: '집사 손을 살짝 스치고 지나간다', t: '오늘은 이 정도가 인사예요.' },
+      { b: '평소 자리에 몸을 낮게 붙인다', t: '여기가 제일 편해요. 그대로 두세요.' },
+      { b: '먹이를 물었다 놓았다 한다', t: '맛보다 냄새를 확인하는 중이에요.' },
+      { b: '새 물건을 멀리서 바라본다', t: '하루만 지켜보게 해 주세요.' },
+      { b: '조용한 구석에서 몸을 말고 있다', t: '지금은 혼자만의 시간이 필요해요.' }
+    ],
+    missions: [
+      { time: '아침', t: '물그릇을 씻고 새 물로 갈기', why: '물은 하루에 한 번은 새로 준비해 주세요.', tag: 'care' },
+      { time: '낮', t: '조용한 시간 20분 지켜 주기', why: '자극을 줄이면 스스로 안정해요.', tag: 'calm' },
+      { time: '저녁', t: '평소 좋아하는 간식 1개로 교감', why: '새로운 것보다 익숙한 것이 안전해요.', tag: 'play' },
+      { time: '낮', t: '숨숨집·은신처 상태 확인', why: '편히 숨을 곳이 있는지 봐 주세요.', tag: 'care' },
+      { time: '밤', t: '새 물건은 하루 지켜본 뒤 보여 주기', why: '갑작스러운 변화는 부담이 돼요.', tag: 'calm' },
+      { time: '아침', t: '온도와 환기 확인', why: '종에 맞는 온도가 컨디션을 좌우해요.', tag: 'care' }
+    ],
+    snacks: ['평소 먹던 간식 1개', '좋아하는 채소 한 조각', '평소 간식 반 개'],
+    toys: ['평소 좋아하는 장난감', '숨을 수 있는 작은 상자', '냄새를 맡을 수 있는 천'],
+    places: ['숨숨집 근처', '조용한 구석', '익숙한 자리'],
+    cautions: [
+      '새로운 먹이는 주지 말고, 평소 먹던 것만 조금 주세요.',
+      '아이의 종에 맞는 온도와 습도를 확인해 주세요.',
+      '이상한 움직임이나 식욕 변화가 보이면 수의사와 상담하세요.'
+    ],
+    snackNote: '평소 먹던 것만 소량'
+  }
+};
+
+var GRADE_SUM = {
+  great: [
+    '기운이 앞서 있어요. 새로운 놀이를 하나 시도해도 좋아요.',
+    '컨디션이 활짝 열린 날이에요. 평소보다 한 걸음 더 다가가도 좋아요.',
+    '몸도 마음도 가벼워요. 오늘 찍은 사진이 잘 나올 날이에요.'
+  ],
+  good: [
+    '컨디션이 고르게 올라와 있어요. 평소 루틴을 지키면 더 좋아요.',
+    '기분 좋은 흐름이에요. 짧은 놀이 하나면 충분해요.',
+    '안정과 활기가 반반이에요. 익숙한 장난감이 잘 맞아요.'
+  ],
+  calm: [
+    '크게 오르내리지 않는 하루예요. 익숙한 것들이 잘 맞아요.',
+    '조용히 흐르는 날이에요. 같은 시간, 같은 자리가 힘이 돼요.',
+    '평온한 기운이에요. 무리한 변화보다 작은 관찰이 좋아요.'
+  ],
+  slow: [
+    '몸도 마음도 조금 느린 날이에요. 자극을 줄이고 기다려 주세요.',
+    '에너지가 낮은 편이에요. 짧게 놀고 길게 쉬게 해 주세요.',
+    '평소보다 반응이 느릴 수 있어요. 재촉하지 마세요.'
+  ],
+  rest: [
+    '에너지를 아끼는 날이에요. 오늘은 잘 쉬는 게 제일 좋은 케어예요.',
+    '조용히 회복하는 날이에요. 숨숨집과 물그릇만 확인해 주세요.',
+    '몸이 먼저 쉬고 싶어 해요. 오늘은 스킨십도 가볍게요.'
+  ]
+};
+var GRADE_MIND = {
+  great: '오늘은 그 장점이 유난히 또렷하게 드러나는 날이에요.',
+  good: '오늘은 그 결이 편안하게 흘러가요.',
+  calm: '오늘은 익숙한 리듬이 가장 잘 맞아요.',
+  slow: '오늘은 조금 천천히, 평소보다 여유를 줘 보세요.',
+  rest: '오늘은 애정을 재촉하지 말고 곁에만 있어 주세요.'
+};
+var COMPAT = {
+  gen: {
+    title: '서로를 키워 주는 사이',
+    lines: [
+      '집사의 기운이 아이의 기운을 밀어주는 사이예요. 오늘은 집사가 먼저 다가가면 아이가 한 걸음 더 와요.',
+      '한쪽이 다른 쪽을 자라게 하는 흐름이에요. 작은 칭찬과 간식이 잘 먹혀요.',
+      '기운이 자연스럽게 이어져요. 함께 있는 시간이 둘 다에게 충전이 돼요.'
+    ],
+    subs: ['먼저 다가가면 잘 통해요', '함께 있으면 서로 채워져요', '작은 표현이 크게 닿아요']
+  },
+  same: {
+    title: '닮은 기운끼리',
+    lines: [
+      '닮은 기운끼리라 눈치가 빨라요. 말하지 않아도 통하는 날, 대신 둘 다 예민해질 수 있어요.',
+      '같은 결이라 편안하지만, 오늘은 서로의 속도를 조금 양보해 주세요.',
+      '집사와 아이가 같은 온도예요. 함께 조용히 있는 것만으로 충분해요.'
+    ],
+    subs: ['말하지 않아도 통해요', '편하지만 예민할 수 있어요', '같은 온도로 쉬어 가요']
+  },
+  control: {
+    title: '조금 다른 온도',
+    lines: [
+      '기운이 서로 눌리는 날이에요. 훈육은 미루고, 조용히 곁에 있어 주는 게 좋아요.',
+      '오늘은 서로의 방식이 부딪히기 쉬워요. 명령보다 관찰이 잘 맞아요.',
+      '집사는 서두르고 싶고 아이는 천천히 가고 싶은 날이에요. 반 박자만 기다려 주세요.'
+    ],
+    subs: ['오늘은 기다려 주세요', '명령보다 관찰이 좋아요', '반 박자만 천천히']
+  },
+  neutral: {
+    title: '무난하게 흐르는 사이',
+    lines: [
+      '무난하게 흐르는 사이예요. 작은 간식 하나가 관계를 부드럽게 해요.',
+      '특별히 부딪히지 않는 날이에요. 평소 루틴이 그대로 잘 맞아요.',
+      '서로의 자리를 존중하면 편안한 하루예요.'
+    ],
+    subs: ['작은 간식이 도와요', '평소대로가 좋아요', '서로의 자리를 존중해요']
+  }
+};
+var COMPAT_TIP = {
+  cat: '간식은 손에서 주고, 눈을 천천히 깜빡여 보세요.',
+  dog: '산책은 같은 길이라도 냄새 맡는 시간을 넉넉히 주세요.',
+  hamster: '손바닥에 간식을 올리고 아이가 먼저 오게 하세요.',
+  rabbit: '바닥에 앉아 눈높이를 낮추면 훨씬 편해해요.',
+  bird: '조용한 목소리로 이름을 천천히 불러 주세요.',
+  etc: '아이가 좋아하는 거리만큼만 다가가 주세요.'
+};
+var TIME_BY_ELEMENT = {
+  wood: '오전 8~10시', fire: '낮 12~2시', earth: '오후 3~5시',
+  metal: '저녁 6~8시', water: '밤 9시 이후'
+};
+
+/* ============================================================
+   4. 상태 · 초기화
+   ============================================================ */
+var STATE = {
+  sp: 'cat',
+  photoData: null,
+  photoImg: null,
+  analysis: null,
+  model: null,
+  cardCanvas: null,
+  cardToken: 0
+};
+var BIRTH = { type: 'birth', cal: 'solar' };
+var GCAL = 'solar';
+var LOCK = false;
+var PORTRAIT_CACHE = {};
+
+function toast(msg) {
+  var el = $('#toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t = setTimeout(function () { el.classList.remove('on'); }, 2400);
+}
+function track(name, params) {
+  try { if (window.gtag) gtag('event', name, params || {}); } catch (e) {}
+}
+function hasJong(word) {
+  if (!word) return false;
+  var c = word.charCodeAt(word.length - 1);
+  if (c < 0xAC00 || c > 0xD7A3) return false;
+  return (c - 0xAC00) % 28 > 0;
+}
+function topicWord(word) { return word + (hasJong(word) ? '은' : '는'); }
+function subjectWord(word) { return word + (hasJong(word) ? '이' : '가'); }
+
+function fillYears(sel, min, max) {
+  var frag = document.createDocumentFragment();
+  for (var y = max; y >= min; y--) {
+    var o = document.createElement('option');
+    o.value = String(y); o.textContent = y + '년';
+    frag.appendChild(o);
+  }
+  sel.appendChild(frag);
+}
+function fillMonths(sel) {
+  var frag = document.createDocumentFragment();
+  for (var m = 1; m <= 12; m++) {
+    var o = document.createElement('option');
+    o.value = String(m); o.textContent = m + '월';
+    frag.appendChild(o);
+  }
+  sel.appendChild(frag);
+}
+function refreshDays(keep) {
+  var sel = $('#bD');
+  var cur = keep ? sel.value : '';
+  var y = +$('#bY').value, m = +$('#bM').value;
+  var max = 31;
+  if (y && m) {
+    if (BIRTH.cal === 'lunar') {
+      var info = lunarMonthInfo(y, m, $('#bLeap').checked);
+      max = info ? info.len : 30;
+    } else {
+      max = daysInMonth(y, m);
+    }
+  }
+  sel.innerHTML = '<option value="">일</option>';
+  var frag = document.createDocumentFragment();
+  for (var d = 1; d <= max; d++) {
+    var o = document.createElement('option');
+    o.value = String(d); o.textContent = d + '일';
+    frag.appendChild(o);
+  }
+  sel.appendChild(frag);
+  if (cur && +cur <= max) sel.value = cur;
+}
+
+function setHint(msg, cls) {
+  var el = $('#bHint');
+  el.textContent = msg;
+  el.className = 'hint' + (cls ? ' ' + cls : '');
+}
+function readBirthRaw() {
+  if ($('#bUnknown').checked) return { unknown: true };
+  var num = $('#bNum').value.replace(/\D/g, '');
+  var y, m, d;
+  if (num.length === 8) {
+    y = +num.slice(0, 4); m = +num.slice(4, 6); d = +num.slice(6, 8);
+  } else if ($('#bY').value && $('#bM').value && $('#bD').value) {
+    y = +$('#bY').value; m = +$('#bM').value; d = +$('#bD').value;
+  } else {
+    return { incomplete: true };
+  }
+  return {
+    y: y, m: m, d: d, cal: BIRTH.cal, leap: $('#bLeap').checked, type: BIRTH.type
+  };
+}
+function readBirth() {
+  var raw = readBirthRaw();
+  if (raw.unknown) return { unknown: true };
+  if (raw.incomplete) return { error: '생일을 입력하거나 "생일을 몰라요"를 체크해 주세요.' };
+  var sol;
+  if (raw.cal === 'lunar') {
+    sol = lunarToSolar(raw.y, raw.m, raw.d, raw.leap);
+  } else {
+    sol = validSolar(raw.y, raw.m, raw.d) ? { y: raw.y, m: raw.m, d: raw.d } : null;
+  }
+  if (!sol) return { error: raw.cal === 'lunar' ? '음력으로 없는 날짜예요. 윤달 여부도 확인해 주세요.' : '달력에 없는 날짜예요. 연·월·일을 다시 확인해 주세요.' };
+  if (raw.y < 1900 || raw.y > TODAY.y) return { error: '연도를 다시 확인해 주세요.' };
+  if (dateNum(sol) > dateNum(TODAY)) return { error: '아직 오지 않은 날짜예요. 다시 확인해 주세요.' };
+  return { y: raw.y, m: raw.m, d: raw.d, sol: sol, cal: raw.cal, leap: raw.leap, type: raw.type };
+}
+function checkBirthHint() {
+  if ($('#bUnknown').checked) { setHint('생일 모름으로 볼게요. 이름과 종으로 봐 드려요.', 'ok'); return; }
+  var raw = readBirthRaw();
+  if (raw.incomplete) { setHint('생일을 몰라도 괜찮아요. 체크하면 이름과 종으로 봐 드려요.'); return; }
+  if (raw.y < 1900) { setHint('연도를 1900년 이후로 입력해 주세요.', 'err'); return; }
+  if (raw.y > TODAY.y) { setHint('아직 오지 않은 날짜예요.', 'err'); return; }
+  var sol;
+  if (raw.cal === 'lunar') sol = lunarToSolar(raw.y, raw.m, raw.d, raw.leap);
+  else sol = validSolar(raw.y, raw.m, raw.d) ? { y: raw.y, m: raw.m, d: raw.d } : null;
+  if (!sol) { setHint(raw.cal === 'lunar' ? '음력으로 없는 날짜예요. 윤달 여부를 확인해 주세요.' : '달력에 없는 날짜예요.', 'err'); return; }
+  if (dateNum(sol) > dateNum(TODAY)) { setHint('아직 오지 않은 날짜예요.', 'err'); return; }
+  var meta = raw.type === 'adopt' ? adoptedText(sol) : ageText(sol);
+  var head = raw.cal === 'lunar'
+    ? '음력 ' + raw.y + '.' + pad2(raw.m) + '.' + pad2(raw.d) + (raw.leap ? ' (윤달)' : '') + ' → 양력 ' + dateKr(sol)
+    : dateKr(sol) + ' (' + WEEK[new Date(sol.y, sol.m - 1, sol.d).getDay()] + ')';
+  setHint(head + ' · ' + meta, 'ok');
+}
+function applyBirthNum() {
+  var el = $('#bNum');
+  var v = el.value.replace(/\D/g, '').slice(0, 8);
+  if (el.value !== v) el.value = v;
+  if (v.length < 8) { checkBirthHint(); return; }
+  var y = +v.slice(0, 4), m = +v.slice(4, 6), d = +v.slice(6, 8);
+  var yearOpt = $('#bY').querySelector('option[value="' + y + '"]');
+  if (yearOpt && m >= 1 && m <= 12) {
+    LOCK = true;
+    $('#bY').value = String(y);
+    $('#bM').value = String(m);
+    refreshDays(false);
+    $('#bD').value = String(d);
+    LOCK = false;
+  }
+  checkBirthHint();
+}
+function syncNumFromSelects() {
+  if (LOCK) return;
+  if ($('#bY').value && $('#bM').value && $('#bD').value) {
+    $('#bNum').value = $('#bY').value + pad2(+$('#bM').value) + pad2(+$('#bD').value);
+  } else {
+    $('#bNum').value = '';
+  }
+  checkBirthHint();
+}
+function applyUnknown() {
+  var on = $('#bUnknown').checked;
+  $('#bNum').disabled = on;
+  $('#bY').disabled = on; $('#bM').disabled = on; $('#bD').disabled = on;
+  $('#bLeap').disabled = on;
+  $('#dateRow').classList.toggle('dis', on);
+  $('#leapWrap').classList.toggle('dis', on);
+  checkBirthHint();
+}
+
+function readGuardian() {
+  var num = $('#gNum').value.replace(/\D/g, '');
+  if (!num) return null;
+  if (num.length !== 8) return { error: '보호자 생년월일은 8자리로 입력하거나 비워 주세요.' };
+  var y = +num.slice(0, 4), m = +num.slice(4, 6), d = +num.slice(6, 8);
+  var sol;
+  if (GCAL === 'lunar') sol = lunarToSolar(y, m, d, false);
+  else sol = validSolar(y, m, d) ? { y: y, m: m, d: d } : null;
+  if (!sol) return { error: '보호자 생년월일을 다시 확인해 주세요.' };
+  if (dateNum(sol) > dateNum(TODAY)) return { error: '보호자 생년월일이 미래일 수 없어요.' };
+  return { y: y, m: m, d: d, sol: sol, cal: GCAL };
+}
+function checkGuardianHint() {
+  var el = $('#gHint');
+  var raw = $('#gNum').value.replace(/\D/g, '');
+  if (!raw) {
+    el.textContent = '비워 두면 궁합은 건너뛰어요.';
+    el.className = 'hint';
+    return;
+  }
+  if (raw.length !== 8) {
+    el.textContent = '8자리로 입력하거나 비워 주세요.';
+    el.className = 'hint';
+    return;
+  }
+  var y = +raw.slice(0, 4), m = +raw.slice(4, 6), d = +raw.slice(6, 8);
+  var sol;
+  if (GCAL === 'lunar') sol = lunarToSolar(y, m, d, false);
+  else sol = validSolar(y, m, d) ? { y: y, m: m, d: d } : null;
+  if (!sol) { el.textContent = '날짜를 다시 확인해 주세요.'; el.className = 'hint err'; return; }
+  if (dateNum(sol) > dateNum(TODAY)) { el.textContent = '미래 날짜는 넣을 수 없어요.'; el.className = 'hint err'; return; }
+  var e = ELEMENTS[seasonElement(sol.m)];
+  el.textContent = (GCAL === 'lunar' ? '음력 → 양력 ' + dateKr(sol) + ' · ' : dateKr(sol) + ' · ') + e.name + '(' + e.han + ') 기운';
+  el.className = 'hint ok';
+}
+
+/* ============================================================
+   5. 사진 분석 (기기 안에서만)
+   ============================================================ */
+function loadViaUrl(file) {
+  return new Promise(function (res, rej) {
+    var url = URL.createObjectURL(file);
+    var im = new Image();
+    im.onload = function () { URL.revokeObjectURL(url); res(im); };
+    im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('image')); };
+    im.src = url;
+  });
+}
+function loadBitmap(file) {
+  if (window.createImageBitmap) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return loadViaUrl(file); });
+  }
+  return loadViaUrl(file);
+}
+function loadDataImage(data) {
+  return new Promise(function (res, rej) {
+    var im = new Image();
+    im.onload = function () { res(im); };
+    im.onerror = function () { rej(new Error('image')); };
+    im.src = data;
+  });
+}
+function rgbHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+  var l = (mx + mn) / 2, s = 0, h = 0;
+  if (mx !== mn) {
+    var dd = mx - mn;
+    s = l > 0.5 ? dd / (2 - mx - mn) : dd / (mx + mn);
+    if (mx === r) h = (g - b) / dd + (g < b ? 6 : 0);
+    else if (mx === g) h = (b - r) / dd + 2;
+    else h = (r - g) / dd + 4;
+    h *= 60;
+  }
+  return [h, s, l];
+}
+function colorName(h, s, l) {
+  if (l < 0.2) return '깊은 먹빛';
+  if (s < 0.12) return l > 0.78 ? '크림 화이트' : '웜 그레이';
+  if (h < 18 || h >= 345) return '로즈빛';
+  if (h < 42) return '테라코타';
+  if (h < 66) return '따뜻한 살구빛';
+  if (h < 90) return '골드 베이지';
+  if (h < 160) return '세이지 그린';
+  if (h < 200) return '미스트 블루';
+  if (h < 255) return '하늘빛';
+  if (h < 300) return '라벤더빛';
+  return '로즈빛';
+}
+function analyzePixels(data) {
+  var n = 0, bright = 0, sat = 0, warm = 0, rS = 0, gS = 0, bS = 0;
+  var w = { wood: 0.8, fire: 0.8, earth: 0.8, metal: 0.8, water: 0.8 };
+  for (var i = 0; i < data.length; i += 4) {
+    var a = data[i + 3];
+    if (a < 40) continue;
+    var r = data[i], g = data[i + 1], b = data[i + 2];
+    var mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+    var l = (mx + mn) / 2 / 255;
+    var s = mx === 0 ? 0 : (mx - mn) / mx;
+    var hsl = rgbHsl(r, g, b);
+    var h = hsl[0];
+    n++; bright += l; sat += s; warm += (r - b) / 255;
+    rS += r; gS += g; bS += b;
+    if (s < 0.12) {
+      w.metal += (1 - s / 0.12) * (0.5 + l * 0.8);
+      if (l < 0.3) w.water += 0.35;
+    } else {
+      if (h < 38 || h >= 338) w.fire += (0.7 + s * 0.9) * (0.45 + l * 0.55);
+      else if (h < 68) w.earth += (0.6 + s * 0.8) * (0.45 + l * 0.55);
+      else if (h < 165) w.wood += (0.7 + s * 0.9) * (0.4 + l * 0.6);
+      else if (h < 258) w.water += (0.7 + s * 0.9) * (0.4 + (1 - l) * 0.25);
+      else { w.water += 0.35; w.fire += 0.5 * s; }
+      if (l > 0.84 && s < 0.4) w.metal += 0.3;
+    }
+  }
+  if (!n) return null;
+  bright /= n; sat /= n; warm /= n;
+  var mean = (w.wood + w.fire + w.earth + w.metal + w.water) / 5;
+  w.wood = w.wood * 0.62 + mean * 0.38;
+  w.fire = w.fire * 0.62 + mean * 0.38;
+  w.earth = w.earth * 0.62 + mean * 0.38;
+  w.metal = w.metal * 0.62 + mean * 0.38;
+  w.water = w.water * 0.62 + mean * 0.38;
+  var ar = rS / n, ag = gS / n, ab = bS / n;
+  var hsl2 = rgbHsl(ar, ag, ab);
+  var pct = normalizeScores(w);
+  var top = topElement(pct);
+  return {
+    brightness: Math.round(bright * 100),
+    saturation: Math.round(sat * 100),
+    warmth: Math.round(warm * 100),
+    pct: pct,
+    top: top,
+    second: EK.slice().sort(function (a, b) { return pct[b] - pct[a]; })[1],
+    colorName: colorName(hsl2[0], hsl2[1], hsl2[2]),
+    hex: 'rgb(' + Math.round(ar) + ',' + Math.round(ag) + ',' + Math.round(ab) + ')'
+  };
+}
+async function handlePhoto(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type)) { toast('사진 파일만 올릴 수 있어요.'); return; }
+  if (file.size > 15 * 1024 * 1024) { toast('15MB 이하 사진으로 올려 주세요.'); return; }
+  $('#photoPreview').hidden = false;
+  $('#photoStatus').textContent = '사진을 읽는 중…';
+  $('#photoSub').textContent = '기기 안에서만 분석해요';
+  try {
+    var bmp = await loadBitmap(file);
+    var iw = bmp.width || bmp.naturalWidth, ih = bmp.height || bmp.naturalHeight;
+    var small = document.createElement('canvas');
+    small.width = 96; small.height = 96;
+    var sctx = small.getContext('2d', { willReadFrequently: true });
+    drawCover(sctx, bmp, 0, 0, 96, 96);
+    var a = analyzePixels(sctx.getImageData(12, 12, 72, 72).data);
+    if (!a) throw new Error('empty');
+    var scale = Math.min(1, 1200 / Math.max(iw, ih));
+    var big = document.createElement('canvas');
+    big.width = Math.max(1, Math.round(iw * scale));
+    big.height = Math.max(1, Math.round(ih * scale));
+    drawCover(big.getContext('2d'), bmp, 0, 0, big.width, big.height);
+    var data = big.toDataURL('image/jpeg', 0.86);
+    var im = await loadDataImage(data);
+    STATE.photoData = data;
+    STATE.photoImg = im;
+    STATE.analysis = a;
+    $('#photoImg').src = data;
+    $('#photoStatus').textContent = '사진 분석 완료';
+    $('#photoSub').textContent = '밝기 ' + a.brightness + ' · 채도 ' + a.saturation + ' · 온기 ' + (a.warmth >= 0 ? '+' : '') + a.warmth;
+  } catch (e) {
+    STATE.photoData = null; STATE.photoImg = null; STATE.analysis = null;
+    $('#photoPreview').hidden = true;
+    toast('이 사진은 읽지 못했어요. 다른 사진으로 해볼까요?');
+  }
+}
+function clearPhoto() {
+  STATE.photoData = null; STATE.photoImg = null; STATE.analysis = null;
+  $('#photoPreview').hidden = true;
+  $('#photoImg').removeAttribute('src');
+  $('#photoInput').value = '';
+  $('#photoStatus').textContent = '사진 분석 완료';
+  $('#photoSub').textContent = '';
+}
+
+/* ============================================================
+   6. 오늘의 모델
+   ============================================================ */
+function gradeOf(score) {
+  if (score >= 90) return { key: 'great', label: '아주 좋은 날', stars: 5 };
+  if (score >= 80) return { key: 'good', label: '좋은 날', stars: 4 };
+  if (score >= 70) return { key: 'calm', label: '차분한 날', stars: 3 };
+  if (score >= 60) return { key: 'slow', label: '조금 느린 날', stars: 2 };
+  return { key: 'rest', label: '쉬어가는 날', stars: 1 };
+}
+function photoAuraText(a, el) {
+  var bWord = a.brightness >= 62 ? '환하게' : a.brightness >= 40 ? '고르게' : '차분하게';
+  var sWord = a.saturation >= 45 ? '선명한' : a.saturation >= 28 ? '은은한' : '담백한';
+  var wWord = a.warmth >= 8 ? '따뜻한' : a.warmth <= -8 ? '시원한' : '중성';
+  var wAbs = Math.abs(a.warmth);
+  var wPhrase = a.warmth >= 8 ? wWord + ' 쪽으로 ' + wAbs + '% 기울어 '
+    : a.warmth <= -8 ? wWord + ' 쪽으로 ' + wAbs + '% 기울어 '
+    : '따뜻함과 서늘함이 비슷하게 섞여 ';
+  return '사진은 빛을 ' + bWord + ' 머금고(' + a.brightness + '%), 색은 ' + sWord +
+    ' 편이에요(채도 ' + a.saturation + '%). ' + wPhrase + subjectWord(a.colorName) + ' 도드라져요. ' + el.aura;
+}
+function buildModel(birth, guard, name) {
+  var spKey = STATE.sp;
+  var detail = $('#speciesDetail').value.trim();
+  var speciesLabel = SPECIES[spKey].label;
+  if (detail && (spKey === 'bird' || spKey === 'etc')) speciesLabel = detail;
+  var displayName = name || (speciesLabel + ' 아이');
+  var sol = birth.unknown ? null : birth.sol;
+  var profile = buildProfile(sol, spKey, name);
+  var petEl = topElement(profile);
+  var todayEl = seasonElement(TODAY.m);
+  var seed = [
+    DATE_KEY, name, spKey, detail,
+    birth.unknown ? 'unknown' : (birth.sol.y + '' + birth.sol.m + '' + birth.sol.d + birth.cal + (birth.leap ? 'L' : ''))
+  ].join('|');
+
+  var rnd = mulberry32(hashStr(seed + '|score'));
+  var score = 56 + rnd() * 40;
+  var relDay = relation(petEl, todayEl);
+  if (relDay === 'same') score += 4;
+  else if (relDay === 'gen') score += 2;
+  else if (relDay === 'control') score -= 1;
+  if (STATE.analysis) {
+    score += (STATE.analysis.brightness - 52) / 26;
+    if (STATE.analysis.top === todayEl) score += 2;
+  }
+  score = clamp(Math.round(score), 52, 98);
+  var grade = gradeOf(score);
+  var stars = '★★★★★'.slice(0, grade.stars) + '☆☆☆☆☆'.slice(0, 5 - grade.stars);
+
+  var meta, metaLine;
+  if (birth.unknown) meta = '생일 모름';
+  else if (birth.type === 'adopt') meta = adoptedText(birth.sol);
+  else meta = ageText(birth.sol);
+  var birthLine = '';
+  if (!birth.unknown) {
+    birthLine = birth.cal === 'lunar'
+      ? '음력 ' + birth.y + '.' + pad2(birth.m) + '.' + pad2(birth.d)
+      : dateKr(birth.sol) + '생';
+  }
+
+  var summary = pick(GRADE_SUM[grade.key], mulberry32(hashStr(seed + '|sum')));
+  var quotes = shuffled(SPECIES[spKey].thoughts, mulberry32(hashStr(seed + '|mind'))).slice(0, 3);
+  var trait = pick(SPECIES[spKey].traits, mulberry32(hashStr(seed + '|trait')));
+  var mindText = topicWord(displayName) + ' ' + trait + ' ' + ELEMENTS[petEl].person + ' ' + GRADE_MIND[grade.key];
+  var scoreSum = topicWord(displayName) + ' ' + summary;
+
+  var pool = shuffled(SPECIES[spKey].missions, mulberry32(hashStr(seed + '|mission')));
+  if (grade.key === 'rest' || grade.key === 'slow') {
+    pool = pool.filter(function (mm) { return mm.tag === 'calm'; })
+      .concat(pool.filter(function (mm) { return mm.tag !== 'calm'; }));
+  }
+  var missions = pool.slice(0, 3);
+
+  var snack = pick(SPECIES[spKey].snacks, mulberry32(hashStr(seed + '|snack')));
+  var toy = pick(SPECIES[spKey].toys, mulberry32(hashStr(seed + '|toy')));
+  var place = pick(SPECIES[spKey].places, mulberry32(hashStr(seed + '|place')));
+  var caution = pick(SPECIES[spKey].cautions, mulberry32(hashStr(seed + '|caution')));
+
+  var aura;
+  if (STATE.analysis) {
+    var a = STATE.analysis;
+    var top = a.top;
+    aura = {
+      mode: 'photo',
+      top: top,
+      pctMap: a.pct,
+      head: ELEMENTS[top].name + '(' + ELEMENTS[top].han + ') ' + a.pct[top] + '%',
+      headCard: ELEMENTS[top].name + ' ' + a.pct[top] + '%',
+      colorName: a.colorName,
+      hex: a.hex,
+      label: '사진으로 본 오늘의 아우라',
+      text: photoAuraText(a, ELEMENTS[top]),
+      cardText: '빛 ' + a.brightness + '% · 채도 ' + a.saturation + '% · 온기 ' + (a.warmth >= 0 ? '+' : '') + a.warmth + '.\n' + ELEMENTS[top].aura,
+      short: ELEMENTS[top].auraShort + ' · ' + a.colorName,
+      metrics: a
+    };
+  } else {
+    var topB = petEl;
+    var auraLabel = birth.unknown ? '이름과 종으로 본 기운'
+      : (birth.type === 'adopt' ? '함께한 날의 기운' : '타고난 기운');
+    var auraTag = birth.unknown ? '이름·종 기준'
+      : (birth.type === 'adopt' ? '입양일·종 기준' : '생일·종 기준');
+    var auraLead = birth.unknown ? '이름과 종으로 가볍게 본 기운이에요. '
+      : (birth.type === 'adopt' ? '입양일의 계절과 종으로 가볍게 본 기운이에요. ' : '생일의 계절과 종으로 본 타고난 기운이에요. ');
+    aura = {
+      mode: 'birth',
+      top: topB,
+      pctMap: profile,
+      head: ELEMENTS[topB].name + '(' + ELEMENTS[topB].han + ') ' + profile[topB] + '%',
+      headCard: ELEMENTS[topB].name + ' ' + profile[topB] + '%',
+      colorName: ELEMENTS[topB].keyword,
+      hex: ELEMENTS[topB].color,
+      label: auraLabel,
+      tag: auraTag,
+      text: auraLead + ELEMENTS[topB].aura,
+      cardText: ELEMENTS[topB].aura,
+      short: ELEMENTS[topB].keyword + ' · ' + ELEMENTS[topB].lucky,
+      metrics: null
+    };
+  }
+
+  var compat = null;
+  if (guard) {
+    var gEl = seasonElement(guard.sol.m);
+    var rel2 = relation(petEl, gEl);
+    var cr = mulberry32(hashStr(seed + '|compat'));
+    var base = { gen: 91, same: 84, control: 67, neutral: 78 }[rel2];
+    var cs = Math.round(clamp(base + (cr() * 10 - 5), 58, 98));
+    var c = COMPAT[rel2];
+    compat = {
+      score: cs,
+      title: c.title,
+      sub: pick(c.subs, cr),
+      line: pick(c.lines, cr),
+      tip: COMPAT_TIP[spKey],
+      gEl: gEl,
+      petEl: petEl,
+      rel: rel2
+    };
+  }
+
+  var dateLong = dateKr(TODAY) + ' (' + WEEK[new Date(TODAY.y, TODAY.m - 1, TODAY.d).getDay()] + ')';
+
+  var m = {
+    name: displayName,
+    speciesKey: spKey,
+    speciesLabel: speciesLabel,
+    portraitKey: SPECIES[spKey].portrait,
+    photoData: STATE.photoData,
+    photoImg: STATE.photoImg,
+    analysis: STATE.analysis,
+    profile: profile,
+    petEl: petEl,
+    todayEl: todayEl,
+    score: score,
+    grade: grade,
+    stars: stars,
+    gradeLabel: grade.label,
+    scoreSum: scoreSum,
+    mindText: mindText,
+    quotes: quotes,
+    quote: quotes[0],
+    missions: missions,
+    caution: caution,
+    snackNote: SPECIES[spKey].snackNote,
+    luck: {
+      snack: snack, toy: toy, place: place,
+      time: TIME_BY_ELEMENT[petEl],
+      color: ELEMENTS[petEl].lucky
+    },
+    aura: aura,
+    compat: compat,
+    meta: meta,
+    birthLine: birthLine,
+    metaLine: speciesLabel + ' · ' + meta,
+    dateLong: dateLong,
+    accent: ELEMENTS[petEl].color,
+    seed: seed
+  };
+
+  m.text = buildShareText(m);
+  return m;
+}
+function buildShareText(m) {
+  var L = [];
+  L.push('🐾 ' + m.name + ' · ' + m.speciesLabel + ' (' + m.meta + ')');
+  L.push('오늘의 컨디션 ' + m.score + '점 · ' + m.gradeLabel);
+  L.push('');
+  L.push('『' + m.quote.b + '』');
+  L.push('→ ' + m.quote.t);
+  L.push('');
+  L.push('[' + m.aura.label + '] ' + m.aura.head + ' · ' + m.aura.colorName);
+  L.push(m.aura.short);
+  L.push('');
+  L.push('오늘의 작은 케어');
+  for (var i = 0; i < m.missions.length; i++) L.push((i + 1) + '. ' + m.missions[i].t);
+  L.push('');
+  L.push('행운 간식 ' + m.luck.snack + ' / 행운 장난감 ' + m.luck.toy + ' / 행운 시간 ' + m.luck.time);
+  if (m.compat) {
+    L.push('');
+    L.push('집사 궁합 ' + m.compat.score + '점 · ' + m.compat.title);
+    L.push(m.compat.line);
+  }
+  L.push('');
+  L.push('7초 연구소 · 내 반려동물 운세');
+  L.push('https://7sec-play.github.io/pet-luck/');
+  return L.join('\n');
+}
+
+/* ============================================================
+   7. 결과 렌더
+   ============================================================ */
+function portraitNode(key) {
+  var src = document.getElementById('pv-' + key);
+  if (!src) return null;
+  var cl = src.cloneNode(true);
+  cl.removeAttribute('id');
+  return cl;
+}
+function barsHTML(pct) {
+  return '<div class="bars">' + EK.map(function (k) {
+    var e = ELEMENTS[k];
+    return '<div class="brow"><span class="bl">' + e.name + '(' + e.han + ')</span>' +
+      '<div class="track"><div class="fill" style="width:' + pct[k] + '%;background:' + e.color + '"></div></div>' +
+      '<span class="bv">' + pct[k] + '%</span></div>';
+  }).join('') + '</div>';
+}
+function metricHTML(label, val, color) {
+  return '<div class="metric"><div class="mk"><span>' + label + '</span><b>' + val + '</b></div>' +
+    '<div class="track"><div class="fill" style="width:' + clamp(val, 3, 100) + '%;background:' + color + '"></div></div></div>';
+}
+function metricsHTML(a) {
+  if (!a) return '';
+  return '<div class="metrics">' +
+    metricHTML('밝기', a.brightness, '#C08A4E') +
+    metricHTML('채도', a.saturation, '#7C9270') +
+    '<div class="metric"><div class="mk"><span>온기</span><b>' + (a.warmth >= 0 ? '+' : '') + a.warmth + '</b></div>' +
+    '<div class="track"><div class="fill" style="width:' + clamp(Math.abs(a.warmth), 3, 100) + '%;background:' + (a.warmth >= 0 ? '#C2684A' : '#6E8FA3') + '"></div></div></div>' +
+    '</div>';
+}
+function renderResult(m) {
+  $('#resDate').textContent = m.dateLong;
+  var por = $('#resPortrait');
+  por.innerHTML = '';
+  por.setAttribute('role', 'img');
+  por.setAttribute('aria-label', m.photoData ? m.name + ' 사진' : m.speciesLabel + ' 초상화');
+  por.style.background = m.photoData ? '#EFE3D3' : ELEMENTS[m.petEl].soft;
+  if (m.photoData) {
+    var im = new Image();
+    im.src = m.photoData;
+    im.alt = m.name + ' 사진';
+    por.appendChild(im);
+  } else {
+    var node = portraitNode(m.portraitKey);
+    if (node) por.appendChild(node);
+  }
+  $('#resSpecies').textContent = m.speciesLabel + ' · ' + m.meta;
+  $('#resName').textContent = m.name;
+  $('#resGrade').innerHTML = '<span class="st">' + m.stars + '</span>' + esc(m.gradeLabel);
+  var ring = $('#scoreRing');
+  ring.style.setProperty('--pct', m.score);
+  ring.style.setProperty('--col', m.accent);
+  $('#scoreNum').textContent = m.score;
+  $('#scoreTitle').textContent = m.gradeLabel;
+  $('#scoreSum').textContent = m.scoreSum;
+
+  var photo = !!m.photoData;
+  var auraHTML =
+    '<div class="blk-head"><span class="ico">✦</span><h3>' + m.aura.label + '</h3>' +
+    '<span class="tag">' + (photo ? '기기 안 분석' : m.aura.tag) + '</span></div>' +
+    '<p class="aura-line"><span class="swatch" style="background:' + m.aura.hex + '"></span>' +
+    '<b>' + esc(m.aura.head) + '</b><span>' + esc(m.aura.colorName) + '</span></p>' +
+    barsHTML(m.aura.pctMap) +
+    metricsHTML(m.aura.metrics) +
+    '<p class="aura-text">' + esc(m.aura.text) + '</p>' +
+    '<p class="aura-note">' + (photo
+      ? '사진의 색과 빛만 읽은 참고용 풀이예요. 사진은 서버로 전송되지 않았어요.'
+      : '사진을 올리면 오늘의 털빛과 분위기까지 더 구체적으로 볼 수 있어요.') + '</p>' +
+    (photo ? '' : '<button type="button" class="aura-add" id="addPhotoBtn">사진 올려서 오늘의 아우라까지 보기</button>');
+  $('#auraBlock').innerHTML = auraHTML;
+
+  $('#mindBlock').innerHTML =
+    '<div class="blk-head"><span class="ico">💬</span><h3>오늘 우리 아이 속마음</h3><span class="tag">행동 번역</span></div>' +
+    m.quotes.map(function (q) {
+      return '<div class="mind-item"><p class="mind-b">『' + esc(q.b) + '』</p><p class="mind-t">→ ' + esc(q.t) + '</p></div>';
+    }).join('') +
+    '<p class="mind-note">' + esc(m.mindText) + '</p>';
+
+  $('#missionBlock').innerHTML =
+    '<div class="blk-head"><span class="ico">🌿</span><h3>오늘 해줄 작은 케어</h3><span class="tag">3가지</span></div>' +
+    m.missions.map(function (mm, i) {
+      return '<div class="mission"><span class="no">' + (i + 1) + '</span><div class="body">' +
+        '<div class="top"><span class="mt">' + esc(mm.t) + '</span><span class="time">' + esc(mm.time) + '</span></div>' +
+        '<p class="why">' + esc(mm.why) + '</p></div></div>';
+    }).join('') +
+    '<div class="caution"><b>주의</b><span>' + esc(m.caution) + '</span></div>';
+
+  $('#luckBlock').innerHTML =
+    '<div class="blk-head"><span class="ico">🍀</span><h3>오늘의 행운 아이템</h3></div>' +
+    '<div class="luck-grid">' +
+    '<div class="luck-item"><div class="lk">🍗 행운 간식</div><div class="lv">' + esc(m.luck.snack) + '</div><div class="lsub">' + esc(m.snackNote) + '</div></div>' +
+    '<div class="luck-item"><div class="lk">🧸 행운 장난감</div><div class="lv">' + esc(m.luck.toy) + '</div><div class="lsub">평소 것도 좋아요</div></div>' +
+    '<div class="luck-item"><div class="lk">⏰ 행운 시간</div><div class="lv">' + esc(m.luck.time) + '</div><div class="lsub">이 시간에 먼저 다가가요</div></div>' +
+    '<div class="luck-item"><div class="lk">📍 행운 자리</div><div class="lv">' + esc(m.luck.place) + '</div><div class="lsub">행운의 색 · ' + esc(m.luck.color) + '</div></div>' +
+    '</div>';
+
+  var cb = $('#compatBlock');
+  if (m.compat) {
+    cb.hidden = false;
+    cb.innerHTML =
+      '<div class="blk-head"><span class="ico">🤝</span><h3>오늘의 집사 궁합</h3><span class="tag">집사 ' +
+      ELEMENTS[m.compat.gEl].name + '(' + ELEMENTS[m.compat.gEl].han + ') × 아이 ' +
+      ELEMENTS[m.compat.petEl].name + '(' + ELEMENTS[m.compat.petEl].han + ')</span></div>' +
+      '<div class="compat-top"><div class="compat-score"><b>' + m.compat.score + '</b><span>점</span></div>' +
+      '<div class="compat-copy"><p class="ck">오늘의 궁합</p><p class="ct">' + esc(m.compat.title) + '</p>' +
+      '<p class="cs">' + esc(m.compat.sub) + '</p></div></div>' +
+      '<p class="compat-line">' + esc(m.compat.line) + '</p>' +
+      '<div class="compat-tip">' + esc(m.compat.tip) + '</div>';
+  } else {
+    cb.hidden = true;
+    cb.innerHTML = '';
+  }
+
+  $('#cardPreview').hidden = true;
+  $('#cardPreview').removeAttribute('src');
+  $('#cardLoading').hidden = false;
+  $('#cardLoading').textContent = '카드를 만드는 중…';
+  STATE.cardCanvas = null;
+  var token = ++STATE.cardToken;
+  renderCard(m, token);
+
+  document.title = m.name + ' · 오늘의 반려동물 운세 | 7초 연구소';
+}
+function showResult() {
+  $('#home').classList.remove('on');
+  $('#result').classList.add('on');
+  window.scrollTo(0, 0);
+  track('pet_fortune', {
+    species: STATE.sp,
+    has_photo: !!STATE.analysis,
+    has_compat: !!$('#gNum').value,
+    date_known: !$('#bUnknown').checked
+  });
+}
+function showHome() {
+  $('#result').classList.remove('on');
+  $('#home').classList.add('on');
+  document.title = '내 반려동물 운세 · 오늘 우리 아이의 기운 | 7초 연구소';
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================
+   8. 1080×1350 카드
+   ============================================================ */
+function portraitImage(key) {
+  if (PORTRAIT_CACHE[key]) return Promise.resolve(PORTRAIT_CACHE[key]);
+  return new Promise(function (res, rej) {
+    var src = document.getElementById('pv-' + key);
+    if (!src) { rej(new Error('no portrait')); return; }
+    var cl = src.cloneNode(true);
+    cl.removeAttribute('id');
+    cl.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    cl.setAttribute('width', '480');
+    cl.setAttribute('height', '480');
+    var xml = new XMLSerializer().serializeToString(cl);
+    var im = new Image();
+    im.onload = function () { PORTRAIT_CACHE[key] = im; res(im); };
+    im.onerror = function () { rej(new Error('svg')); };
+    im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+  });
+}
+function drawCard(m, portraitImg) {
+  var W = 1080, H = 1350;
+  var cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  var c = cv.getContext('2d');
+  var HEAD = '"NanumSquare","NanumSquareRound","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  var BODY = '"NanumSquareRound","NanumSquare","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+  function font(w, s, f) { return w + ' ' + s + 'px ' + (f || BODY); }
+  function fit(text, maxW, size, min, w, f) {
+    var s = size;
+    while (s > min) {
+      c.font = font(w || '800', s, f);
+      if (c.measureText(text).width <= maxW) break;
+      s -= 2;
+    }
+    return s;
+  }
+  function wrap(text, maxW, maxLines) {
+    var chars = String(text).split('');
+    var lines = [], line = '';
+    for (var i = 0; i < chars.length; i++) {
+      var test = line + chars[i];
+      if (c.measureText(test).width > maxW && line) {
+        var sp = line.lastIndexOf(' ');
+        if (sp > 0 && line.length - sp < 14) {
+          lines.push(line.slice(0, sp));
+          line = line.slice(sp + 1) + chars[i];
+        } else {
+          lines.push(line);
+          line = chars[i];
+        }
+        if (lines.length >= maxLines) {
+          if (i < chars.length - 1) {
+            var last = lines[maxLines - 1];
+            while (last && c.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+            lines[maxLines - 1] = last + '…';
+          }
+          return lines;
+        }
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines.slice(0, maxLines);
+  }
+
+  /* 배경 */
+  c.fillStyle = '#FBF6EC';
+  c.fillRect(0, 0, W, H);
+  var g1 = c.createRadialGradient(1030, 30, 0, 1030, 30, 640);
+  g1.addColorStop(0, 'rgba(194,104,74,.17)');
+  g1.addColorStop(1, 'rgba(194,104,74,0)');
+  c.fillStyle = g1; c.fillRect(0, 0, W, 720);
+  var g2 = c.createRadialGradient(20, 1330, 0, 20, 1330, 580);
+  g2.addColorStop(0, 'rgba(124,146,112,.19)');
+  g2.addColorStop(1, 'rgba(124,146,112,0)');
+  c.fillStyle = g2; c.fillRect(0, 760, W, 590);
+  c.fillStyle = 'rgba(44,40,34,.035)';
+  for (var i = 0; i < 46; i++) {
+    c.beginPath();
+    c.arc((i * 173) % W, (i * 239) % H, 1.6, 0, Math.PI * 2);
+    c.fill();
+  }
+
+  /* 헤더 */
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillStyle = '#A44F35'; c.font = font('800', 22, HEAD);
+  c.fillText('7초 연구소', 72, 84);
+  c.fillStyle = '#867B6C'; c.font = font('700', 19, HEAD);
+  c.textAlign = 'right'; c.fillText(m.dateLong, 1008, 84);
+  c.strokeStyle = 'rgba(44,40,34,.13)'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(72, 104); c.lineTo(1008, 104); c.stroke();
+  c.textAlign = 'left';
+  c.fillStyle = '#2C2822'; c.font = font('800', 32, HEAD);
+  c.fillText('내 반려동물 운세', 72, 148);
+
+  /* 초상화 패널 */
+  var px = 72, py = 172, pw = 936, ph = 402, pr = 30;
+  c.save();
+  roundRect(c, px, py, pw, ph, pr); c.clip();
+  if (m.photoImg) {
+    drawCover(c, m.photoImg, px, py, pw, ph, 0.28);
+  } else {
+    var bg = c.createLinearGradient(0, py, 0, py + ph);
+    bg.addColorStop(0, '#F8EDDE'); bg.addColorStop(1, '#EDDCC6');
+    c.fillStyle = bg; c.fillRect(px, py, pw, ph);
+    c.fillStyle = 'rgba(255,255,255,.38)';
+    c.beginPath(); c.arc(px + 150, py + 104, 150, 0, Math.PI * 2); c.fill();
+    c.fillStyle = 'rgba(255,255,255,.22)';
+    c.beginPath(); c.arc(px + pw - 120, py + ph - 30, 130, 0, Math.PI * 2); c.fill();
+    if (portraitImg) c.drawImage(portraitImg, px + pw / 2 - 180, py + ph / 2 - 180, 360, 360);
+  }
+  var og = c.createLinearGradient(0, py + ph - 230, 0, py + ph);
+  if (m.photoImg) {
+    og.addColorStop(0, 'rgba(28,23,18,0)');
+    og.addColorStop(1, 'rgba(28,23,18,.8)');
+  } else {
+    og.addColorStop(0, 'rgba(247,240,226,0)');
+    og.addColorStop(1, 'rgba(247,240,226,.96)');
+  }
+  c.fillStyle = og; c.fillRect(px, py + ph - 230, pw, 230);
+  c.restore();
+  c.strokeStyle = 'rgba(194,104,74,.34)'; c.lineWidth = 2.5;
+  roundRect(c, px, py, pw, ph, pr); c.stroke();
+
+  var onPhoto = !!m.photoImg;
+  c.textAlign = 'left';
+  c.fillStyle = onPhoto ? '#FFF8F0' : '#2C2822';
+  var ns = fit(m.name, 700, 56, 32, '800', HEAD);
+  c.font = font('800', ns, HEAD);
+  c.fillText(m.name, px + 34, py + ph - 50);
+  c.fillStyle = onPhoto ? 'rgba(255,248,240,.86)' : '#6F6455';
+  c.font = font('700', 22, HEAD);
+  c.fillText(m.metaLine, px + 34, py + ph - 18);
+
+  /* 등급 알약 */
+  c.font = font('800', 21, HEAD);
+  var ptw = c.measureText(m.gradeLabel).width;
+  roundRect(c, px + 28, py + 26, ptw + 40, 44, 22);
+  c.fillStyle = onPhoto ? 'rgba(255,253,249,.94)' : 'rgba(255,253,249,.9)';
+  c.fill();
+  c.fillStyle = '#A44F35';
+  c.fillText(m.gradeLabel, px + 48, py + 55);
+
+  /* 점수 */
+  var sy = 616;
+  c.fillStyle = '#867B6C'; c.font = font('800', 20, HEAD);
+  c.fillText('오늘의 컨디션', 72, sy);
+  c.fillStyle = m.accent; c.font = font('800', 80, HEAD);
+  c.fillText(String(m.score), 72, sy + 78);
+  var sw = c.measureText(String(m.score)).width;
+  c.fillStyle = '#ADA294'; c.font = font('800', 21, HEAD);
+  c.fillText('/100', 72 + sw + 7, sy + 78);
+  c.fillStyle = '#2C2822'; c.font = font('800', 30, HEAD);
+  c.fillText(m.gradeLabel, 336, sy + 42);
+  c.fillStyle = '#C08A4E'; c.font = font('800', 22, HEAD);
+  c.fillText(m.stars, 336, sy + 74);
+  var by = sy + 100;
+  roundRect(c, 72, by, 936, 13, 6.5); c.fillStyle = '#F1E7D4'; c.fill();
+  roundRect(c, 72, by, Math.max(24, 936 * m.score / 100), 13, 6.5); c.fillStyle = m.accent; c.fill();
+  c.fillStyle = '#544C41'; c.font = font('700', 22, HEAD);
+  var sl = wrap(m.scoreSum, 900, 1);
+  c.fillText(sl[0] || '', 72, by + 40);
+
+  /* 구분선 */
+  c.strokeStyle = 'rgba(44,40,34,.13)'; c.lineWidth = 1.5;
+  c.setLineDash([7, 7]);
+  c.beginPath(); c.moveTo(72, 786); c.lineTo(1008, 786); c.stroke();
+  c.setLineDash([]);
+
+  /* 속마음 */
+  var qb = '『' + m.quote.b + '』';
+  var qs = fit(qb, 906, 27, 19, '800', HEAD);
+  c.fillStyle = '#2C2822'; c.font = font('800', qs, HEAD);
+  c.fillText(qb, 72, 822);
+  c.fillStyle = '#A44F35'; c.font = font('700', 24, HEAD);
+  var tl = wrap('→ ' + m.quote.t, 906, 2);
+  c.fillText(tl[0] || '', 72, 858);
+  if (tl[1]) c.fillText(tl[1], 72, 888);
+
+  /* 아우라 */
+  c.fillStyle = '#5E7354'; c.font = font('800', 18, HEAD);
+  c.fillText(m.aura.label, 72, 926);
+  c.fillStyle = m.aura.hex;
+  roundRect(c, 72, 942, 18, 18, 5); c.fill();
+  var cardHead = m.aura.headCard || m.aura.head;
+  c.fillStyle = '#2C2822'; c.font = font('800', 28, HEAD);
+  c.fillText(cardHead, 100, 960);
+  var hw = c.measureText(cardHead).width;
+  c.fillStyle = '#867B6C'; c.font = font('700', 22, HEAD);
+  c.fillText('· ' + m.aura.colorName, 100 + hw + 8, 960);
+  c.fillStyle = '#544C41'; c.font = font('700', 23, HEAD);
+  var al = [];
+  String(m.aura.cardText || m.aura.text).split('\n').forEach(function (part) {
+    al = al.concat(wrap(part, 906, 1));
+  });
+  al = al.slice(0, 2);
+  c.fillText(al[0] || '', 72, 998);
+  if (al[1]) c.fillText(al[1], 72, 1030);
+
+  /* 케어 미션 */
+  c.fillStyle = '#5E7354'; c.font = font('800', 18, HEAD);
+  c.fillText('오늘 해줄 작은 케어', 72, 1068);
+  c.fillStyle = '#2C2822'; c.font = font('800', 25, HEAD);
+  var ml = wrap('· ' + m.missions[0].t, 906, 2);
+  c.fillText(ml[0] || '', 72, 1102);
+  if (ml[1]) c.fillText(ml[1], 72, 1134);
+
+  /* 행운 */
+  var ly = 1170;
+  c.fillStyle = '#867B6C'; c.font = font('800', 17, HEAD);
+  c.fillText('행운 간식', 72, ly);
+  c.fillText('행운 장난감', 384, ly);
+  c.fillText('행운 시간', 696, ly);
+  c.fillStyle = '#2C2822';
+  var v1 = fit(m.luck.snack, 288, 23, 15, '800', HEAD); c.font = font('800', v1, HEAD); c.fillText(m.luck.snack, 72, ly + 32);
+  var v2 = fit(m.luck.toy, 288, 23, 15, '800', HEAD); c.font = font('800', v2, HEAD); c.fillText(m.luck.toy, 384, ly + 32);
+  var v3 = fit(m.luck.time, 288, 23, 15, '800', HEAD); c.font = font('800', v3, HEAD); c.fillText(m.luck.time, 696, ly + 32);
+
+  /* 궁합 */
+  if (m.compat) {
+    roundRect(c, 72, 1222, 936, 50, 14);
+    c.fillStyle = 'rgba(233,239,226,.92)'; c.fill();
+    c.fillStyle = '#5E7354'; c.font = font('800', 21, HEAD);
+    c.fillText('집사 궁합 ' + m.compat.score + '점 · ' + m.compat.title, 94, 1254);
+    c.textAlign = 'right';
+    c.fillStyle = '#7C9270'; c.font = font('700', 18, HEAD);
+    c.fillText('집사 ' + ELEMENTS[m.compat.gEl].name + ' × 아이 ' + ELEMENTS[m.compat.petEl].name, 986, 1254);
+    c.textAlign = 'left';
+  } else {
+    c.fillStyle = '#ADA294'; c.font = font('700', 20, HEAD);
+    c.fillText('오늘 하루, 이 아이의 리듬대로', 72, 1252);
+  }
+
+  /* 푸터 */
+  c.strokeStyle = 'rgba(44,40,34,.1)'; c.lineWidth = 1.5;
+  c.beginPath(); c.moveTo(72, 1290); c.lineTo(1008, 1290); c.stroke();
+  c.fillStyle = '#9C8D76'; c.font = font('700', 18, HEAD);
+  c.textAlign = 'center';
+  c.fillText('사진은 기기 안에서만 분석 · 서버 저장 0%  |  7sec-play.github.io/pet-luck', 540, 1320);
+  c.textAlign = 'left';
+
+  return cv;
+}
+function renderCard(m, token) {
+  var prep = m.photoImg ? Promise.resolve(null) : portraitImage(m.portraitKey);
+  prep.then(function (img) {
+    if (token !== STATE.cardToken) return null;
+    return new Promise(function (res) {
+      setTimeout(function () { res(drawCard(m, img)); }, 20);
+    });
+  }).then(function (cv) {
+    if (!cv || token !== STATE.cardToken) return;
+    STATE.cardCanvas = cv;
+    var url = cv.toDataURL('image/png');
+    var el = $('#cardPreview');
+    el.onload = function () {
+      if (token !== STATE.cardToken) return;
+      el.hidden = false;
+      $('#cardLoading').hidden = true;
+    };
+    el.src = url;
+  }).catch(function () {
+    if (token === STATE.cardToken) $('#cardLoading').textContent = '카드를 만들지 못했어요.';
+  });
+}
+
+/* ============================================================
+   9. 이벤트
+   ============================================================ */
+function showFormError(msg) {
+  var el = $('#formError');
+  el.textContent = msg;
+  el.hidden = false;
+  el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function bind() {
+  /* 종 */
+  $('#speciesChips').addEventListener('click', function (e) {
+    var btn = e.target.closest('.chip');
+    if (!btn) return;
+    var prevSp = STATE.sp;
+    STATE.sp = btn.getAttribute('data-sp');
+    if (STATE.sp !== prevSp) $('#speciesDetail').value = '';
+    $$('.chip', $('#speciesChips')).forEach(function (b) {
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+    var wrap = $('#speciesDetailWrap');
+    var label = $('#speciesDetailLabel');
+    var input = $('#speciesDetail');
+    if (STATE.sp === 'etc') {
+      wrap.hidden = false;
+      label.innerHTML = '어떤 아이인가요? <span>필수</span>';
+      input.placeholder = '예: 거북이, 도마뱀';
+      input.focus();
+    } else if (STATE.sp === 'bird') {
+      wrap.hidden = false;
+      label.innerHTML = '어떤 새인가요? <span>선택</span>';
+      input.placeholder = '예: 앵무새, 문조';
+    } else {
+      wrap.hidden = true;
+      input.value = '';
+    }
+  });
+
+  /* 이름 */
+  $('#petName').addEventListener('input', function () {
+    if (this.value.length > 12) this.value = this.value.slice(0, 12);
+  });
+
+  /* 날짜 종류 */
+  $('#dateType').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-dt]');
+    if (!b) return;
+    BIRTH.type = b.getAttribute('data-dt');
+    $$('button', this).forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    checkBirthHint();
+  });
+
+  /* 양력/음력 */
+  $('#calType').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-cal]');
+    if (!b) return;
+    BIRTH.cal = b.getAttribute('data-cal');
+    if (BIRTH.cal !== 'lunar') $('#bLeap').checked = false;
+    $$('button', this).forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    $('#leapWrap').hidden = BIRTH.cal !== 'lunar';
+    refreshDays(true);
+    checkBirthHint();
+  });
+
+  $('#bNum').addEventListener('input', applyBirthNum);
+  $('#bY').addEventListener('change', function () { refreshDays(false); syncNumFromSelects(); });
+  $('#bM').addEventListener('change', function () { refreshDays(false); syncNumFromSelects(); });
+  $('#bD').addEventListener('change', syncNumFromSelects);
+  $('#bLeap').addEventListener('change', function () { refreshDays(true); syncNumFromSelects(); });
+  $('#bUnknown').addEventListener('change', applyUnknown);
+
+  /* 보호자 */
+  $('#gCal').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-gcal]');
+    if (!b) return;
+    GCAL = b.getAttribute('data-gcal');
+    $$('button', this).forEach(function (x) {
+      var on = x === b;
+      x.classList.toggle('on', on);
+      x.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    checkGuardianHint();
+  });
+  $('#gNum').addEventListener('input', function () {
+    var v = this.value.replace(/\D/g, '').slice(0, 8);
+    if (this.value !== v) this.value = v;
+    checkGuardianHint();
+  });
+
+  /* 사진 */
+  $('#photoInput').addEventListener('change', function () {
+    var f = this.files && this.files[0];
+    this.value = '';
+    if (f) handlePhoto(f);
+  });
+  $('#photoRemove').addEventListener('click', clearPhoto);
+  var drop = $('#drop');
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    drop.addEventListener(ev, function (e) { e.preventDefault(); });
+  });
+  drop.addEventListener('drop', function (e) {
+    e.preventDefault();
+    var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) handlePhoto(f);
+  });
+
+  /* 제출 */
+  $('#petForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#formError').hidden = true;
+    var name = $('#petName').value.trim().replace(/\s+/g, ' ');
+    if (STATE.sp === 'etc' && !$('#speciesDetail').value.trim()) {
+      showFormError('어떤 아이인지 적어 주세요. (예: 거북이)');
+      $('#speciesDetail').focus();
+      return;
+    }
+    var birth = readBirth();
+    if (birth.error) { showFormError(birth.error); return; }
+    var guard = readGuardian();
+    if (guard && guard.error) { showFormError(guard.error); $('#gNum').focus(); return; }
+    var m = buildModel(birth, guard, name);
+    STATE.model = m;
+    renderResult(m);
+    showResult();
+  });
+
+  /* 결과 */
+  $('#backBtn').addEventListener('click', showHome);
+  $('#auraBlock').addEventListener('click', function (e) {
+    if (e.target && e.target.id === 'addPhotoBtn') {
+      showHome();
+      setTimeout(function () { $('#photoInput').click(); }, 260);
+    }
+  });
+
+  $('#saveCard').addEventListener('click', function () {
+    if (!STATE.cardCanvas) { toast('카드를 아직 만들지 못했어요. 잠시만요.'); return; }
+    STATE.cardCanvas.toBlob(function (blob) {
+      if (!blob) { toast('카드를 저장하지 못했어요.'); return; }
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = 'pet-luck-' + DATE_KEY + '.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 5000);
+      toast('카드 이미지를 저장했어요');
+      track('pet_card_save', { species: STATE.sp, has_photo: !!STATE.analysis });
+    }, 'image/png');
+  });
+
+  $('#copyText').addEventListener('click', function () {
+    if (!STATE.model) return;
+    var text = STATE.model.text;
+    function done() {
+      toast('텍스트를 복사했어요');
+      track('pet_text_copy', { species: STATE.sp });
+    }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try {
+        if (document.execCommand('copy')) done();
+        else toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      } catch (err) {
+        toast('복사가 안 됐어요. 길게 눌러 복사해 주세요.');
+      }
+      ta.remove();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else {
+      fallback();
+    }
+  });
+}
+
+/* ============================================================
+   10. 시작
+   ============================================================ */
+function init() {
+  fillYears($('#bY'), 1900, TODAY.y);
+  fillMonths($('#bM'));
+  refreshDays(false);
+
+  var strip = $('#petStrip');
+  ['cat', 'dog', 'hamster', 'rabbit', 'bird'].forEach(function (k) {
+    var span = document.createElement('span');
+    span.className = 'ps';
+    var node = portraitNode(k);
+    if (node) span.appendChild(node);
+    strip.appendChild(span);
+  });
+  var cap = document.createElement('span');
+  cap.className = 'cap';
+  cap.innerHTML = '고양이 · 강아지<br>햄스터 · 토끼 · 새';
+  strip.appendChild(cap);
+
+  bind();
+  checkBirthHint();
+  checkGuardianHint();
+}
+init();
+
+})();
+</script>
+</body>
+</html>
