@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07050f">
-<meta name="description" content="7초 연구소 — 설치 없이 브라우저에서 바로 쓰는 무료 도구. 오늘의 사주·재물운, 염원 타로, 사주로 고르는 맞춤 선물, 사주 로또번호·재물 부적, 마법사 냥이 신탁소, 내 반려동물 운세, 셀카 관상 등 무료로.">
+<meta name="description" content="7초 연구소 — 설치 없이 브라우저에서 바로 쓰는 무료 도구. 24절기 만세력으로 세우는 사주·재물운, 염원 타로, 사주로 고르는 맞춤 선물, 로또번호·재물 부적, 마법사 냥이 신탁소, 내 반려동물 운세, 셀카 관상까지 무료로.">
 <title>7초 연구소 · 설치 없이 바로 쓰는 무료 도구</title>
 <link rel="canonical" href="https://7sec-play.github.io/">
 <meta name="naver-site-verification" content="f1339ad5cca029433e1cae9f847b7cfc5d24c40b" />
@@ -65,6 +65,50 @@
   footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.08); color: var(--dim); font-size: 12.5px; text-align: center; }
   footer p { margin: 6px 0; }
   @media (max-width: 420px) { .wrap { padding: 40px 16px 56px; } h1 { font-size: 26px; } }
+
+  /* ===== 가독성 개선 (2026-12-12): 어두운 배경 위 글씨를 밝고 크게 ===== */
+  :root {
+    --text: #F7F5FF;
+    --muted: #D5D1E6;
+    --dim: #B9B4CC;
+    --line: rgba(232, 196, 122, .3);
+    --card: rgba(255, 255, 255, .06);
+  }
+  body { font-size: 16px; line-height: 1.72; text-rendering: optimizeLegibility; }
+  .mark { font-size: 13.5px; }
+  h1 { font-size: 31px; }
+  header p { color: var(--muted); font-size: 16px; }
+  .card { padding: 23px 20px; }
+  .card .kicker { font-size: 13px; }
+  .card h2 { font-size: 21px; line-height: 1.35; }
+  .card p { color: var(--muted); font-size: 15.5px; line-height: 1.72; }
+  .card .go { font-size: 15px; padding: 10px 18px; }
+  h3 { font-size: 16.5px; }
+  ul { color: var(--muted); font-size: 15.5px; line-height: 1.75; }
+  li { margin-bottom: 8px; }
+  .faq { border-top-color: rgba(255,255,255,.14); }
+  .faq dt { font-size: 15.5px; }
+  .faq dd { color: var(--muted); font-size: 15px; line-height: 1.72; margin-top: 5px; }
+  footer { border-top-color: rgba(255,255,255,.14); color: var(--dim); font-size: 13.5px; line-height: 1.7; }
+  @media (max-width: 420px) { h1 { font-size: 27px; } .card p, ul, .faq dd { font-size: 15.5px; } }
+
+  /* ===== 신뢰 근거 배지 (2026-12-12) ===== */
+  .claim {
+    margin: 14px auto 0 !important; max-width: 32em;
+    font-size: 15.5px !important; line-height: 1.72 !important; color: #EDE9FA !important;
+  }
+  .claim b { color: var(--gold-hi); font-weight: 700; }
+  .proofs {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    margin: 16px 0 0; padding: 0; list-style: none;
+  }
+  .proofs li {
+    margin: 0; padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(232, 196, 122, .38); background: rgba(232, 196, 122, .08);
+    color: #F1E8D2; font-size: 12.8px; font-weight: 600; line-height: 1.4;
+    letter-spacing: -.01em;
+  }
+  .proofs li span { color: #C6BFD8; font-weight: 500; font-size: 12.2px; }
 </style>
 </head>
 <body>
@@ -73,6 +117,12 @@
     <p class="mark">7초 연구소</p>
     <h1>설치 없이, <span>바로 쓰는 무료 도구</span></h1>
     <p>앱을 깔지 않아도 링크만 누르면 열리는 무료 도구 여덟 가지.</p>
+    <p class="claim">대충 짜맞추는 운세가 아니라, <b>절기 기준 만세력과 계산 규칙으로 끝까지 풀어내는</b> 연구소입니다.</p>
+    <ul class="proofs">
+      <li>절기 기준 만세력</li>
+      <li>같은 사주엔 같은 풀이</li>
+      <li>논문에 근거한 심리 처방</li>
+    </ul>
   </header>
 
   <a class="card" href="./lucky-web/">
@@ -152,6 +202,8 @@
   </ul>
 
   <dl class="faq">
+    <dt>운세를 어떻게 계산하나요?</dt>
+    <dd>사주는 만세력으로 세웁니다. 한 해의 시작은 입춘, 달의 경계는 24절기(태양 황경), 하루의 경계는 자시(밤 23시)로 잡습니다. 같은 생년월일시라면 누가 계산해도 같은 명식이 나옵니다. 심리 상담은 CBT·ACT·호흡 기법에 참고 논문을 함께 표기하고, 이름 풀이는 한자 획수를 임의로 맞추지 않고 발음오행으로만 풉니다. (타로·로또처럼 뽑기로 정하는 도구는 뽑을 때마다 달라집니다.)</dd>
     <dt>결과가 사람마다 다른가요?</dt>
     <dd>사주·타로 결과는 입력한 생년월일과 오늘 날짜로 계산됩니다. 같은 날 같은 조건이면 같은 결과가 나오고, 다음 날 다시 보면 달라집니다.</dd>
     <dt>돈을 내야 하나요?</dt>
