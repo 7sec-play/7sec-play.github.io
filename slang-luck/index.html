@@ -601,6 +601,55 @@ body.is-locked { overflow: hidden; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .mq-track { animation: none; }
 }
+
+/* ===== 가독성 개선 (2026-12-12): 크림 배경 위 흐린 회색을 진하게, 본문을 크게 ===== */
+:root {
+  --muted: #555B65;
+  --faint: #6D747E;
+  --ink-2: #33373F;
+}
+body { font-size: 16px; line-height: 1.72; text-rendering: optimizeLegibility; }
+.hub-link { font-size: 12.8px; }
+.hero .lede { font-size: 15px; line-height: 1.72; }
+.datechip { font-size: 12.8px; }
+.mq-pill { font-size: 12.6px; }
+.mq-hint { font-size: 11.8px; }
+.step-head .t small { font-size: 12.4px; }
+.flabel { font-size: 12.8px; }
+.flabel em { font-size: 10.8px; }
+.hint { font-size: 12.4px; }
+.quizline { font-size: 13.6px; }
+.quizline small { font-size: 12.2px; }
+.tiny { font-size: 12.2px; }
+.q-sub { font-size: 13.2px; }
+.opt { font-size: 15px; }
+.quiz-note { font-size: 12.4px; }
+.pill { font-size: 11.8px; }
+.hc-sub { font-size: 13.2px; color: rgba(246, 244, 238, .84); }
+.gauge-h span { font-size: 12.2px; color: rgba(246, 244, 238, .82); }
+.gauge-h b small { font-size: 13px; color: rgba(246, 244, 238, .86); }
+.gauge-note { font-size: 12.4px; color: rgba(246, 244, 238, .86); }
+.el-chip { font-size: 11.8px; color: rgba(246, 244, 238, .96); }
+.hero-card::after { color: rgba(246, 244, 238, .45); }
+.qs-body p { font-size: 12.4px; }
+.qs-link { font-size: 11.8px; }
+.dict-m { font-size: 15px; line-height: 1.72; }
+.dict-ex { font-size: 13.6px; }
+.dict-ex span { font-size: 10px; }
+.line3 > b { font-size: 11.8px; }
+.line3 p { font-size: 14.4px; line-height: 1.7; }
+.ghost-btn { font-size: 14.2px; }
+.link-btn { font-size: 12.6px; }
+.rv-q { font-size: 14px; }
+.rv-line { font-size: 13px; }
+.rv-line .lab { font-size: 10.8px; }
+.rv-m { font-size: 12.4px; }
+.result-note { font-size: 12.2px; }
+.foot-links a { font-size: 12.8px; }
+.foot-note { font-size: 11.8px; }
+.word-body { font-size: 15px; line-height: 1.74; }
+.word-ex p { font-size: 13.6px; }
+.word-foot { font-size: 12.2px; }
 </style>
 </head>
 <body>
