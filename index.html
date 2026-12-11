@@ -109,6 +109,26 @@
     letter-spacing: -.01em;
   }
   .proofs li span { color: #C6BFD8; font-weight: 500; font-size: 12.2px; }
+
+  /* ===== 사주 카드: 버튼 옆 정밀도 문구 (2026-12-12) ===== */
+  .go-row {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 14px; margin-top: 14px;
+  }
+  .go-row .go { margin-top: 0; }
+  .go-note {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600; letter-spacing: -.01em;
+    line-height: 1.45; color: #F0E7D2;
+  }
+  .go-note::before {
+    content: ""; flex: 0 0 auto; width: 2px; height: 15px; border-radius: 2px;
+    background: linear-gradient(180deg, var(--gold-hi), rgba(232, 196, 122, .3));
+  }
+  @media (max-width: 520px) {
+    .go-row { gap: 8px 0; }
+    .go-note { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -129,7 +149,7 @@
     <p class="kicker">지금 열려 있는 도구</p>
     <h2>오늘의 사주 · 재물운 &amp; 염원 타로</h2>
     <p>생년월일과 태어난 시간으로 보는 음양오행 사주, 오늘 들어오는 돈의 흐름, 부족한 기운을 채우는 개운 음식·원석 처방, 고민을 적고 세 장을 뒤집는 염원 타로까지 한 화면에서.</p>
-    <span class="go">무료로 열어보기 →</span>
+    <span class="go-row"><span class="go">내 사주 감정서 열기 →</span><span class="go-note">단 한 글자도 어림잡지 않는 정밀 만세력 감정서</span></span>
   </a>
 
   <a class="card" href="./lucky-web/?tab=gift">
