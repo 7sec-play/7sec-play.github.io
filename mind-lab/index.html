@@ -486,6 +486,77 @@ footer { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--line-2
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
 }
+
+/* ===== 가독성 개선 (2026-12-12): 크림 배경 위 흐린 회색을 진하게, 본문을 크게 ===== */
+:root {
+  --muted: #525E54;
+  --faint: #657166;
+  --ink-2: #37423A;
+}
+body { font-size: 16px; line-height: 1.72; text-rendering: optimizeLegibility; }
+input::placeholder { color: #6C786F; }
+.birth-picker select.is-empty { color: #6C786F; }
+.hub-link { font-size: 12.6px; }
+.lede { font-size: 15.2px; line-height: 1.78; }
+.trust span { font-size: 11.8px; }
+.label { font-size: 13.6px; }
+.label span { font-size: 11.4px; }
+.birth-type-note { font-size: 12.6px; }
+.leap-row { font-size: 13px; }
+.leap-note { font-size: 12.4px; }
+.seg button { font-size: 13.4px; }
+.chip { font-size: 13.4px; }
+.btn.ghost, .btn.sub { font-size: 14.2px; }
+.hint { font-size: 12.8px; }
+.step .t b { font-size: 14px; }
+.step .t p { font-size: 13.4px; }
+.sect-title { font-size: 15px; }
+.back { font-size: 12.6px; }
+.res-meta { font-size: 12.6px; }
+.pil .pl { font-size: 11px; }
+.pil .st small { font-size: 10.8px; opacity: .85; }
+.pil .br small { font-size: 10.4px; opacity: .8; }
+.pil.dim .st, .pil.dim .br { color: #8A9186; }
+.dm-txt b { font-size: 14.2px; }
+.dm-txt span { font-size: 13px; }
+.bar-row .nm { font-size: 12.6px; }
+.bar-row .pc { font-size: 12.2px; }
+.brf { font-size: 13px; }
+.counsel .lead-line { font-size: 14.8px; }
+.counsel p.para { font-size: 15.2px; line-height: 1.88; }
+.check { font-size: 13.6px; }
+.today-line { font-size: 12.6px; }
+.ptab { font-size: 12.4px; }
+.ptab small { font-size: 10px; opacity: .82; }
+.p-kicker { font-size: 11px; }
+.p-sub { font-size: 13.4px; }
+.p-body { font-size: 15.2px; line-height: 1.84; }
+.qbox .qk { font-size: 11px; }
+.qbox p { font-size: 15px; }
+.alt .ak { font-size: 11px; }
+.alt p { font-size: 15px; }
+.mini-h { font-size: 13.2px; }
+.mini-h .num { font-size: 10.8px; }
+.steps-n li { font-size: 14px; }
+.ev { font-size: 12.4px; }
+.ev .evk { font-size: 10.6px; }
+.lvl { font-size: 10px; }
+.ref-card .rh { font-size: 11.2px; }
+.ref-item span { font-size: 11px; }
+.ref-item b { font-size: 13.2px; }
+.ref-note { font-size: 12.4px; }
+.sum .sk { font-size: 11px; color: rgba(242, 240, 230, .82); }
+.sum .sm { font-size: 12.4px; color: rgba(242, 240, 230, .82); }
+.sum .row .rk { font-size: 11px; }
+.sum .row p { font-size: 14.2px; }
+.sum .foot { font-size: 11.2px; color: rgba(242, 240, 230, .74); }
+.about h4 { font-size: 16px; }
+.about p { font-size: 13.8px; }
+.src li { font-size: 12.2px; }
+.crisis { font-size: 12.8px; }
+.foot-links a { font-size: 12.4px; }
+.foot-note { font-size: 11.6px; }
+@media (min-width: 720px) { body { font-size: 16px; } .lede { font-size: 15.6px; } }
 </style>
 </head>
 <body>
