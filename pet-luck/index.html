@@ -641,6 +641,54 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
   .screen.on, .hero, .pet-strip .ps { animation: none !important; }
   * { transition-duration: .001ms !important; }
 }
+
+/* ===== 가독성 개선 (2026-12-12): 크림 배경 위 흐린 글씨를 진하게, 본문을 크게 ===== */
+:root {
+  --muted: #5E5346;
+  --faint: #786C5D;
+  --ink-2: #43392F;
+}
+body { font-size: 16px; line-height: 1.7; text-rendering: optimizeLegibility; }
+.hub-link { font-size: 12.8px; }
+.hero .lede { font-size: 15px; line-height: 1.74; }
+.pet-strip .cap { font-size: 12.6px; }
+.fhead .opt { font-size: 11px; }
+.fhint { font-size: 13.2px; line-height: 1.62; }
+.chip { font-size: 13.4px; }
+.subfield label { font-size: 13px; }
+.hint { font-size: 12.6px; }
+.chk span { font-weight: 600; }
+.drop b { font-size: 14.2px; }
+.drop span:last-child { font-size: 12.6px; }
+.privacy p { font-size: 12.6px; line-height: 1.62; }
+.preview-meta b { font-size: 13.2px; }
+.preview-meta span { font-size: 12px; }
+.cta-note { font-size: 12.2px; }
+.form-error { font-size: 13.4px; }
+.trust { font-size: 11.8px; }
+.res-sp { font-size: 12.6px; }
+.grade-pill .st { font-size: 11.2px; }
+.ring span { font-size: 11px; }
+.score-side .k { font-size: 11.6px; }
+.score-sum { font-size: 13.4px; }
+.aura-line span { font-size: 13.2px; }
+.brow .bl { font-size: 12.2px; }
+.brow .bv { font-size: 11.8px; }
+.metric .mk { font-size: 11px; }
+.aura-text { font-size: 14.2px; }
+.aura-note { font-size: 12px; }
+.mind-b { font-size: 13.2px; }
+.mind-t { font-size: 13.6px; }
+.mind-note { font-size: 13.8px; }
+.mission .mt { font-size: 14.2px; }
+.mission .mk2, .mission .why { font-size: 12.4px; }
+.luck-item .lv { font-size: 14.2px; }
+.luck-item .lsub { font-size: 11.4px; }
+.compat-copy .ck { font-size: 11px; }
+.compat-copy .cs { font-size: 12.6px; }
+.compat-line { font-size: 14px; }
+.disclaimer { font-size: 12px; }
+.foot { font-size: 12.2px; }
 </style>
 </head>
 <body>
