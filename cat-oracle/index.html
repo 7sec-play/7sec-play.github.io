@@ -687,59 +687,90 @@ body:not(.ads-on) .ad[data-ad] { display: none !important; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .05ms !important; }
 }
 
-/* ===== 가독성 개선 (2026-12-12): 크림 배경 위 흐린 글씨를 진하게, 본문을 크게 ===== */
+/* ===== 가독성 2차 (2026-12-12): 더 크게 · 더 진하게 · 또렷하게 ===== */
 :root {
-  --muted: #5F574D;
-  --faint: #6E6558;
-  --ink-2: #3E3933;
+  --ink: #1A1228;
+  --ink-2: #2C203D;
+  --muted: #4A3E58;
+  --faint: #5C5068;
 }
-body { font-size: 16px; line-height: 1.7; text-rendering: optimizeLegibility; }
-.hub-link { font-size: 12.8px; }
-.hero .lede { font-size: 15px; line-height: 1.72; }
-.stage-cap .k { font-size: 10px; color: rgba(247, 239, 225, .82); }
-.stage-cap b { font-size: 14px; }
-.stage-cap small { font-size: 11.6px; color: rgba(247, 239, 225, .92); }
-.stage-season { font-size: 11px; }
-.sumbar .msg { font-size: 12.6px; }
-.sumbar .pct { font-size: 11px; color: rgba(251, 243, 228, .82); }
-.tab-hint, .stage-hint { font-size: 11.8px; }
-.tabs button { font-size: 13px; }
-.tabs button small { font-size: 11px; color: #5D4F78; }
-.flabel { font-size: 12.8px; }
-.flabel em { font-size: 10.8px; }
-.hint { font-size: 12.2px; }
-.tryrow .ttl { font-size: 12px; }
-.tiny { font-size: 12.2px; }
-.rhead { font-size: 12px; }
-.rgrade .lvl { font-size: 11px; }
-.rwho { font-size: 12.6px; }
-.photo-cap .tag { font-size: 10.6px; }
-.photo-cap .trait { font-size: 12.4px; color: rgba(247, 239, 225, .95); }
-.rbeh { font-size: 14px; }
-.rbeh .tagp { font-size: 10.8px; }
-.rbeh em { font-size: 13px; }
-.rquote { font-size: 13.4px; }
-.rquote b { font-size: 11px; }
-.rmission .mt { font-size: 11.4px; }
-.rmission .mtext { font-size: 14.2px; }
-.rlucky .lk { font-size: 11px; }
-.rlucky .lv { font-size: 13.6px; }
-.rshop .sh b { font-size: 12.2px; }
-.rshop .sh small { font-size: 11px; }
-.vlabel { font-size: 11.4px; }
-.vsub { font-size: 14.2px; }
-.vworry { font-size: 13.4px; }
-.vworry b { font-size: 11px; }
-.vwhy { font-size: 13.6px; }
-.vbeh { font-size: 12.2px; }
-.vbehline { font-size: 13.4px; }
-.howto b { font-size: 13.6px; }
-.howto p { font-size: 12.8px; }
-.shopbox p { font-size: 12px; }
-.faq summary { font-size: 13.6px; }
-.faq p { font-size: 12.8px; }
-.foot-links { font-size: 12.2px; }
-.foot-note { font-size: 11.6px; }
+body { font-size: 16.5px; line-height: 1.7; text-rendering: optimizeLegibility; }
+
+/* 상단 · 첫 화면 */
+.hub-link { font-size: 13.6px; color: var(--ink-2); }
+.kicker { font-size: 11.8px; color: var(--ink-2); }
+.hero .lede { font-size: 16px; line-height: 1.72; color: var(--ink-2); }
+.hero .lede b { color: var(--ink); }
+.chips-date { font-size: 12.6px; color: var(--ink-2); }
+
+/* 무대 */
+.stage-cap .k { font-size: 10.8px; color: rgba(250, 243, 231, .92); }
+.stage-cap b { font-size: 15.5px; }
+.stage-cap small { font-size: 12.8px; color: rgba(250, 243, 231, .96); }
+.stage-season { font-size: 12px; }
+.sumbar .msg { font-size: 13.4px; }
+.sumbar .pct { font-size: 12px; color: rgba(251, 243, 228, .92); }
+.tab-hint, .stage-hint { font-size: 12.6px; }
+
+/* 탭 */
+.tabs button { font-size: 15px; }
+.tabs button small { font-size: 12.4px; color: var(--ink-2); }
+.tabs button[aria-selected="true"] small { color: #FFE7B8; }
+
+/* 입력 */
+.flabel { font-size: 14px; }
+.flabel em { font-size: 12px; }
+.hint { font-size: 13px; }
+.tryrow .ttl { font-size: 13.4px; }
+.chip { font-size: 12.6px; padding: 7px 11px; }
+.cta { font-size: 17.5px; }
+.tiny { font-size: 13.4px; line-height: 1.62; color: var(--muted); }
+.tiny b { color: var(--ink-2); }
+
+/* 운세 카드 */
+.rhead { font-size: 13px; }
+.rgrade .lvl { font-size: 12.5px; }
+.rwho { font-size: 14px; }
+.photo-cap .tag { font-size: 12px; }
+.photo-cap .trait { font-size: 13.4px; color: rgba(250, 243, 231, .96); }
+.rbeh { font-size: 15.5px; }
+.rbeh .tagp { font-size: 12px; }
+.rbeh em { font-size: 14.5px; }
+.rquote { font-size: 15.5px; line-height: 1.7; font-weight: 800; color: #2C203D; }
+.rvoice { font-size: 14px; line-height: 1.66; color: #3C2E5C; }
+.rvoice b { font-size: 11.5px; color: #5F4C87; }
+.rmission .mt { font-size: 12.6px; }
+.rmission .mtext { font-size: 15.5px; line-height: 1.62; }
+.rlucky .lk { font-size: 12.4px; }
+.rlucky .lv { font-size: 15px; }
+.rshop .sh b { font-size: 13.4px; }
+.rshop .sh small { font-size: 12px; }
+.kws .kw { font-size: 13px; }
+
+/* 결정 카드 */
+.vlabel { font-size: 12.4px; letter-spacing: .08em; color: var(--muted); }
+.vsub { font-size: 16px; line-height: 1.6; color: var(--ink-2); }
+.vworry { font-size: 15px; line-height: 1.66; color: var(--ink); }
+.vworry b { font-size: 12.6px; letter-spacing: .03em; color: var(--muted); }
+.vwhy { font-size: 15.5px; line-height: 1.7; color: var(--ink-2); }
+.vwhy b { color: var(--ink); font-weight: 800; }
+.vbeh { font-size: 13.5px; color: var(--muted); }
+.vbeh span { font-size: 15px; padding: 3px 7px 3px 10px; }
+.vbehline { font-size: 15.5px; line-height: 1.7; font-weight: 700; color: var(--ink-2); }
+
+/* 버튼 */
+.btn { font-size: 15px; height: 50px; }
+
+/* 하단 안내 */
+.sect-title { font-size: 17px; }
+.howto b { font-size: 15px; }
+.howto p { font-size: 14.5px; line-height: 1.68; color: var(--muted); }
+.shopbox p { font-size: 13.4px; line-height: 1.62; color: var(--muted); }
+.faq summary { font-size: 15px; }
+.faq p { font-size: 14.5px; color: var(--muted); }
+.foot-links { font-size: 13.4px; }
+.foot-note { font-size: 12.6px; }
+#toast { font-size: 13.5px; }
 </style>
 </head>
 <body>
